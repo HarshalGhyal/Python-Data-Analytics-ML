@@ -1,0 +1,2496 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flipkart Mobile Phones Market &amp; Rating Analytics Dashboard</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            fkBlue: '#2874F0',
+            fkBlueDark: '#1A5AC6',
+            fkAmber: '#FFE500',
+            fkOrange: '#FB641B',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .chart-wrapper {
+      position: relative;
+      width: 100%;
+    }
+    .bg-ambient {
+      background-image:
+        radial-gradient(at 0% 0%, rgba(40, 116, 240, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(251, 100, 27, 0.06) 0px, transparent 45%);
+    }
+    .dark .bg-ambient {
+      background-image:
+        radial-gradient(at 0% 0%, rgba(40, 116, 240, 0.14) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(124, 58, 237, 0.10) 0px, transparent 45%);
+    }
+    .card-elevated {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card-elevated:hover {
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.07), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+    }
+    .dark .card-elevated:hover {
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
+    }
+    .flash-ring {
+      animation: flashPulse 1.4s ease-out;
+    }
+    @keyframes flashPulse {
+      0% { box-shadow: 0 0 0 0 rgba(40, 116, 240, 0.55); }
+      70% { box-shadow: 0 0 0 10px rgba(40, 116, 240, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(40, 116, 240, 0); }
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.6);
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .card-elevated { break-inside: avoid; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 bg-ambient text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen antialiased selection:bg-blue-500 selection:text-white">
+
+  <!-- Top Brand Accent Strip -->
+  <div class="h-1 w-full bg-gradient-to-r from-fkBlue via-indigo-500 to-fkOrange"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col gap-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <!-- Flipkart-inspired Badge Icon -->
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-fkBlue to-fkBlueDark flex items-center justify-center shadow-md shadow-blue-500/25 shrink-0">
+            <svg class="w-6 h-6 text-fkAmber" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                Flipkart Mobile Phones Market &amp; Rating Analytics
+              </h1>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-fkBlue dark:bg-blue-950/80 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800">
+                EDA Dashboard
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              Pricing segmentation, brand positioning, and customer satisfaction analysis across top 10 mobile brands
+            </p>
+          </div>
+        </div>
+
+        <!-- Global Controls: Brand Spotlight + Reset + Export/Print + Theme Toggle -->
+        <div class="no-print flex items-center gap-2 flex-wrap">
+          <div class="flex items-center gap-2 bg-slate-100 dark:bg-slate-800/90 px-3 py-1.5 rounded-xl border border-slate-200/80 dark:border-slate-700">
+            <label for="brandSpotlight" class="text-xs font-medium text-slate-600 dark:text-slate-300 whitespace-nowrap">
+              Brand Spotlight:
+            </label>
+            <select id="brandSpotlight" class="bg-transparent text-xs sm:text-sm font-semibold text-fkBlue dark:text-blue-400 focus:outline-none cursor-pointer pr-1">
+              <option value="ALL">All Top 10 Brands</option>
+              <option value="Oneplus">OnePlus</option>
+              <option value="Samsung">Samsung</option>
+              <option value="Vivo">Vivo</option>
+              <option value="Oppo">Oppo</option>
+              <option value="Motorola">Motorola</option>
+              <option value="Realme">Realme</option>
+              <option value="Infinix">Infinix</option>
+              <option value="Redmi">Redmi</option>
+              <option value="Poco">Poco</option>
+              <option value="Ai+">Ai+</option>
+            </select>
+          </div>
+
+          <button id="resetFiltersBtn" title="Reset All Filters" class="hidden px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-100 text-amber-900 hover:bg-amber-200 dark:bg-amber-900/40 dark:text-amber-200 dark:hover:bg-amber-900/60 transition cursor-pointer">
+            Reset View
+          </button>
+
+          <button id="printBtn" title="Print or Save as PDF" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition shadow-sm cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            <span class="hidden sm:inline">Print / PDF</span>
+          </button>
+
+          <button id="themeToggle" aria-label="Toggle Dark Mode" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition shadow-sm cursor-pointer">
+            <svg id="sunIcon" class="w-4 h-4 text-amber-400 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg id="moonIcon" class="w-4 h-4 text-slate-700 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Brand Filter Pill Bar -->
+      <div class="no-print flex items-center gap-1.5 overflow-x-auto pb-0.5" id="brandPillBar" aria-label="Quick Brand Filter Pills">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Active Spotlight Status Banner (shown when a brand is spotlighted) -->
+  <div id="spotlightBanner" class="hidden border-b border-orange-200/80 dark:border-orange-900/60 bg-gradient-to-r from-orange-50 via-amber-50/70 to-blue-50/70 dark:from-orange-950/40 dark:via-slate-900 dark:to-blue-950/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-fkOrange animate-pulse"></span>
+        <span class="font-semibold text-slate-800 dark:text-slate-100">
+          Spotlight Active: <span id="bannerBrandName" class="text-fkOrange font-bold"></span>
+        </span>
+        <span id="bannerBrandMeta" class="text-slate-600 dark:text-slate-300 tabular-nums"></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="bannerJumpExplorer" class="font-semibold text-fkBlue dark:text-blue-400 hover:underline cursor-pointer">
+          View Brand Profile ↓
+        </button>
+        <span class="text-slate-300 dark:text-slate-700">|</span>
+        <button id="bannerClearBtn" class="font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer">
+          Show All Brands ✕
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Dashboard Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Row 1: 4 Interactive Executive KPI Cards -->
+    <section aria-label="Key Performance Indicators" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- KPI 1 -->
+      <button type="button" id="kpiCard1" title="Click to spotlight OnePlus" class="text-left bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm card-elevated hover:-translate-y-0.5 hover:border-fkBlue/50 cursor-pointer relative overflow-hidden group">
+        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-fkBlue to-indigo-500 opacity-80"></div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Highest Avg Brand Price</span>
+          <span class="p-2 rounded-lg bg-blue-50 dark:bg-blue-950/70 text-fkBlue dark:text-blue-400 group-hover:scale-105 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+            </svg>
+          </span>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span class="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums">~₹41,900</span>
+          <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-blue-100 text-fkBlue dark:bg-blue-900/60 dark:text-blue-300">OnePlus</span>
+        </div>
+        <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">
+          Leads top 10 brands, followed by Samsung (~₹38,600) &amp; Vivo (~₹34,100).
+        </p>
+        <span class="mt-2 inline-block text-[11px] font-semibold text-fkBlue dark:text-blue-400 opacity-0 group-hover:opacity-100 transition">
+          Click to spotlight OnePlus →
+        </span>
+      </button>
+
+      <!-- KPI 2 -->
+      <button type="button" id="kpiCard2" title="Click to spotlight Ai+" class="text-left bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm card-elevated hover:-translate-y-0.5 hover:border-emerald-500/50 cursor-pointer relative overflow-hidden group">
+        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 to-teal-400 opacity-80"></div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Most Affordable Avg Brand</span>
+          <span class="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 group-hover:scale-105 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+            </svg>
+          </span>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span class="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums">~₹14,600</span>
+          <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300">Ai+</span>
+        </div>
+        <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">
+          Budget-focused positioning alongside Poco (~₹19,300) &amp; Redmi (~₹22,600).
+        </p>
+        <span class="mt-2 inline-block text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 opacity-0 group-hover:opacity-100 transition">
+          Click to spotlight Ai+ →
+        </span>
+      </button>
+
+      <!-- KPI 3 -->
+      <button type="button" id="kpiCard3" title="Click to inspect price-tier rating trend" class="text-left bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm card-elevated hover:-translate-y-0.5 hover:border-amber-500/50 cursor-pointer relative overflow-hidden group">
+        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 to-fkOrange opacity-85"></div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Rating Trend by Price Tier</span>
+          <span class="p-2 rounded-lg bg-amber-50 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400 group-hover:scale-105 transition">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+            </svg>
+          </span>
+        </div>
+        <div class="flex items-center gap-2 tabular-nums">
+          <span class="text-2xl font-extrabold text-slate-900 dark:text-white">3.90</span>
+          <svg class="w-4 h-4 text-fkOrange" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+          <span class="text-2xl font-extrabold text-fkBlue dark:text-blue-400">4.50</span>
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">median</span>
+        </div>
+        <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">
+          Cheapest 25% (3.90) vs. Most Expensive 25% (4.50); +0.60★ quality lift.
+        </p>
+        <span class="mt-2 inline-block text-[11px] font-semibold text-amber-600 dark:text-amber-400 opacity-0 group-hover:opacity-100 transition">
+          Click to view quartile trend →
+        </span>
+      </button>
+
+      <!-- KPI 4 -->
+      <button type="button" id="kpiCard4" title="Click to toggle Log10 Bimodal View" class="text-left bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm card-elevated hover:-translate-y-0.5 hover:border-purple-500/50 cursor-pointer relative overflow-hidden group">
+        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-600 to-fuchsia-500 opacity-80"></div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Price Distribution Pattern</span>
+          <span class="p-2 rounded-lg bg-purple-50 dark:bg-purple-950/70 text-purple-600 dark:text-purple-400 group-hover:scale-105 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+          </span>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span class="text-2xl font-extrabold text-slate-900 dark:text-white">Bimodal</span>
+          <span class="text-xs font-semibold text-purple-600 dark:text-purple-400 tabular-nums">up to ₹1.75L</span>
+        </div>
+        <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">
+          Entry spike (~₹1k–₹2k) + Mainstream smartphone cluster (~₹12k–₹35k).
+        </p>
+        <span class="mt-2 inline-block text-[11px] font-semibold text-purple-600 dark:text-purple-400 opacity-0 group-hover:opacity-100 transition">
+          Click to reveal Log10 modes →
+        </span>
+      </button>
+    </section>
+
+    <!-- Row 2: Chart 1 (Average Selling Price by Brand) & Chart 4 (Selling Price Distribution Raw vs Log10) -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Chart 1: Average Selling Price by Brand (Top 10 Brands) -->
+      <div id="chart1Card" class="lg:col-span-6 bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm card-elevated flex flex-col justify-between">
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-base font-bold text-slate-900 dark:text-white">
+                Average Selling Price by Brand (Top 10)
+              </h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">
+                Click any bar to spotlight that brand across the dashboard
+              </p>
+            </div>
+            <div class="no-print flex items-center gap-1.5 flex-wrap self-start">
+              <button id="toggleMarketAvgBtn" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-purple-200 dark:border-purple-800 bg-purple-50 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300 transition cursor-pointer" title="Toggle ₹28,630 Market Avg line">
+                Avg Line: On
+              </button>
+              <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
+                <button id="sortDescBtn" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-fkBlue dark:text-blue-300 shadow-sm transition cursor-pointer">
+                  High → Low
+                </button>
+                <button id="sortAscBtn" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition cursor-pointer">
+                  Low → High
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="chart-wrapper h-72 sm:h-80">
+            <canvas id="brandPriceChart"></canvas>
+          </div>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+          <span>2.87× price gap between OnePlus and Ai+</span>
+          <span class="font-medium text-slate-700 dark:text-slate-300 tabular-nums">Market Avg: ₹28,630 • INR (₹)</span>
+        </div>
+      </div>
+
+      <!-- Chart 4: Selling Price Distribution (Raw INR vs Log10 Scale Toggle) -->
+      <div id="chart4Card" class="lg:col-span-6 bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm card-elevated flex flex-col justify-between">
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-base font-bold text-slate-900 dark:text-white">
+                Selling Price Distribution (Market Skew)
+              </h2>
+              <p id="histSubtitle" class="text-xs text-slate-500 dark:text-slate-400">
+                Heavy right-skew with entry-level spike (~161 phones in ₹0–₹6k bin)
+              </p>
+            </div>
+            <div class="no-print flex items-center gap-1.5 flex-wrap self-start">
+              <button id="toggleHistCalloutsBtn" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-amber-200 dark:border-amber-800 bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 transition cursor-pointer" title="Toggle Mode Annotations">
+                Peaks: On
+              </button>
+              <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
+                <button id="rawPriceBtn" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-fkBlue dark:text-blue-300 shadow-sm transition cursor-pointer">
+                  Raw INR
+                </button>
+                <button id="logPriceBtn" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition cursor-pointer">
+                  Log10 Scale
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="chart-wrapper h-72 sm:h-80">
+            <canvas id="priceHistChart"></canvas>
+          </div>
+          <!-- Interactive clicked-bin pill -->
+          <div id="histBinInspector" class="mt-2.5 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 text-xs text-slate-600 dark:text-slate-300 flex items-center justify-between">
+            <span>Tip: Click any histogram bar to inspect its exact share of plotted bins.</span>
+            <span id="histBinBadge" class="font-semibold text-fkBlue dark:text-blue-400 tabular-nums"></span>
+          </div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+          <span id="histFooterNote">Secondary smartphone mode: ₹15,000–₹25,000 (~115 phones/bin)</span>
+          <span class="font-medium text-purple-600 dark:text-purple-400">Bimodal Market</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 3: Chart 2 (Selling Price vs Rating Scatter) & Chart 3 (Rating Distribution by Price Group) -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Chart 2: Selling Price vs. Rating Scatter Plot -->
+      <div id="chart2Card" class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm card-elevated flex flex-col justify-between">
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-base font-bold text-slate-900 dark:text-white">
+                Selling Price vs. Customer Rating
+              </h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">
+                Steep quality climb from ₹1k–₹15k, plateauing at 4.4–4.7★ above ₹25k
+              </p>
+            </div>
+            <div class="no-print flex items-center gap-1.5 flex-wrap">
+              <button data-tier="ALL" class="tier-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-fkBlue text-white transition cursor-pointer">
+                All
+              </button>
+              <button data-tier="Budget" class="tier-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer">
+                &lt;₹15k
+              </button>
+              <button data-tier="Mid-Range" class="tier-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer">
+                ₹15k–₹45k
+              </button>
+              <button data-tier="Flagship" class="tier-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer">
+                &gt;₹45k
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Scatter Controls & Live Filtered Stats -->
+          <div class="no-print flex flex-wrap items-center justify-between gap-2 mb-3 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 text-xs">
+            <div class="flex items-center gap-2 flex-wrap">
+              <button id="toggleThresholdsBtn" class="px-2.5 py-1 rounded-lg font-semibold bg-blue-100 text-fkBlue dark:bg-blue-950/70 dark:text-blue-300 transition cursor-pointer">
+                ₹15k / ₹25k Zones: On
+              </button>
+              <button id="isolateBrandScatterBtn" class="hidden px-2.5 py-1 rounded-lg font-semibold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 transition cursor-pointer">
+                Isolate Brand: Off
+              </button>
+            </div>
+            <div id="scatterLiveSummary" class="text-slate-600 dark:text-slate-300 font-medium tabular-nums">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div class="chart-wrapper h-72 sm:h-80">
+            <canvas id="scatterChart"></canvas>
+          </div>
+
+          <!-- Pinned model inspector -->
+          <div id="pinnedModelBar" class="hidden mt-2.5 px-3 py-1.5 rounded-xl bg-orange-50 dark:bg-orange-950/30 border border-orange-200/80 dark:border-orange-900/50 text-xs flex items-center justify-between gap-2">
+            <span id="pinnedModelText" class="font-medium text-slate-800 dark:text-slate-200 tabular-nums"></span>
+            <button id="clearPinnedModelBtn" class="text-fkOrange font-semibold hover:underline cursor-pointer">Clear</button>
+          </div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+          <span>Highest rating: <strong class="text-slate-700 dark:text-slate-200">4.9★</strong> (~₹53,000) | Lowest outlier: <strong class="text-slate-700 dark:text-slate-200">2.0★</strong> (~₹7,500)</span>
+          <span class="text-fkBlue dark:text-blue-400 font-medium">Diminishing returns &gt; ₹50k</span>
+        </div>
+      </div>
+
+      <!-- Chart 3: Rating Distribution by Price Group (Quartile Boxplot View) -->
+      <div id="chart3Card" class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm card-elevated flex flex-col justify-between">
+        <div>
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-base font-bold text-slate-900 dark:text-white">
+                Rating by Price Group (Quartiles)
+              </h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">
+                IQR box (25th–75th pct), median line, whiskers &amp; extreme outliers
+              </p>
+            </div>
+            <div class="no-print flex items-center gap-1.5">
+              <button id="toggleTierTrendBtn" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-100 text-amber-900 dark:bg-amber-950/70 dark:text-amber-300 transition cursor-pointer" title="Show median climb trend line">
+                Trend: On
+              </button>
+            </div>
+          </div>
+          <div class="chart-wrapper h-72 sm:h-80">
+            <canvas id="priceTierBoxChart"></canvas>
+          </div>
+
+          <!-- Interactive Quartile Selector Strip -->
+          <div id="tierBoxInspector" class="mt-3 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 text-xs">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-semibold text-slate-700 dark:text-slate-200" id="tierInspectorTitle">Click any quartile box above to inspect spread</span>
+              <span class="font-bold text-fkBlue dark:text-blue-400 tabular-nums" id="tierInspectorBadge">3.90 → 4.50 ★</span>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums" id="tierInspectorDetails">
+              Cheapest 25% median is 3.90★ (IQR 0.40★) vs Most expensive 25% median 4.50★ (IQR 0.20★).
+            </p>
+          </div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+          <span>IQR tightens dramatically in High-mid (4.3–4.4★)</span>
+          <span class="font-medium text-emerald-600 dark:text-emerald-400">Higher consistency</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 4: Chart 5 (Rating Comparison Across Top 10 Brands Boxplot) -->
+    <section id="chart5Card" class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm card-elevated">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-base font-bold text-slate-900 dark:text-white">
+            Rating Distribution Across Top 10 Brands
+          </h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Click any box to spotlight that brand • Compare median ratings, IQR consistency, whiskers, and low-rating outliers
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="no-print inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
+            <button data-boxsort="ORIGINAL" class="boxsort-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-fkBlue dark:text-blue-300 shadow-sm transition cursor-pointer">
+              Original Order
+            </button>
+            <button data-boxsort="MEDIAN" class="boxsort-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition cursor-pointer">
+              By Median ★
+            </button>
+            <button data-boxsort="CONSISTENCY" class="boxsort-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition cursor-pointer">
+              Tightest IQR
+            </button>
+          </div>
+
+          <div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-sm bg-fkBlue/80 inline-block"></span> IQR (Q1–Q3)
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-0.5 bg-fkAmber inline-block"></span> Median
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full border-2 border-fkOrange inline-block"></span> Outliers
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="chart-wrapper h-80">
+        <canvas id="brandRatingBoxChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Row 5: Interactive Brand Explorer (with Head-to-Head Compare) & Analytical Takeaways -->
+    <section id="explorerSection" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Interactive Brand Profile & Comparator Card -->
+      <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm card-elevated flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3 flex-wrap">
+            <span class="text-xs font-bold uppercase tracking-wider text-fkBlue dark:text-blue-400">Interactive Brand Explorer</span>
+            <span id="explorerBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-fkBlue dark:bg-blue-950 dark:text-blue-300">
+              Market Overview
+            </span>
+          </div>
+          <h3 id="explorerTitle" class="text-lg font-bold text-slate-900 dark:text-white mb-2">
+            All Top 10 Brands Portfolio
+          </h3>
+          <p id="explorerDesc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+            Select any brand from the top dropdown, pill bar, or charts to inspect its pricing tier, rating median, spread behavior, and compare it head-to-head against another brand.
+          </p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700/70 tabular-nums">
+            <div>
+              <span class="block text-[11px] font-medium text-slate-500 dark:text-slate-400">Avg Price</span>
+              <span id="explorerPrice" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">₹28,630</span>
+            </div>
+            <div>
+              <span class="block text-[11px] font-medium text-slate-500 dark:text-slate-400">Median Rating</span>
+              <span id="explorerMedian" class="text-sm sm:text-base font-bold text-fkBlue dark:text-blue-400">4.35 ★</span>
+            </div>
+            <div>
+              <span class="block text-[11px] font-medium text-slate-500 dark:text-slate-400">Rating Spread</span>
+              <span id="explorerSpread" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">2.0 – 4.9</span>
+            </div>
+            <div>
+              <span class="block text-[11px] font-medium text-slate-500 dark:text-slate-400">IQR / Delta</span>
+              <span id="explorerIqr" class="text-sm sm:text-base font-bold text-emerald-600 dark:text-emerald-400">Top 10</span>
+            </div>
+          </div>
+
+          <!-- Visual Rating Range Track (2.5★ to 5.0★) + Head-to-Head Compare -->
+          <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+            <div class="no-print flex items-center justify-between gap-2 mb-3">
+              <label for="compareBrandSelect" class="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                Head-to-Head Compare:
+              </label>
+              <select id="compareBrandSelect" class="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1 text-xs font-semibold text-slate-800 dark:text-slate-200 focus:outline-none cursor-pointer">
+                <option value="NONE">Select Brand to Compare...</option>
+                <option value="Oneplus">OnePlus</option>
+                <option value="Samsung">Samsung</option>
+                <option value="Vivo">Vivo</option>
+                <option value="Oppo">Oppo</option>
+                <option value="Motorola">Motorola</option>
+                <option value="Realme">Realme</option>
+                <option value="Infinix">Infinix</option>
+                <option value="Redmi">Redmi</option>
+                <option value="Poco">Poco</option>
+                <option value="Ai+">Ai+</option>
+              </select>
+            </div>
+            <div id="visualCompareContainer" class="space-y-2.5">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Analytical Takeaways Grid -->
+      <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm card-elevated">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-fkOrange"></span>
+            Key Analytical Findings from the Dataset
+          </h3>
+          <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 hidden sm:inline">Click any card to focus its charts</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <button type="button" id="insightBtn1" class="text-left p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 hover:border-fkBlue/60 hover:bg-blue-50/40 dark:hover:bg-blue-950/20 transition cursor-pointer group">
+            <h4 class="text-xs font-bold uppercase tracking-wide text-fkBlue dark:text-blue-400 mb-1.5 flex items-center justify-between">
+              <span>1. Why Samsung Has the Widest Spread</span>
+              <span class="opacity-0 group-hover:opacity-100 transition">→</span>
+            </h4>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              Samsung spans the entire market—from ~₹1,000 keypad/entry phones (outliers down to <strong>2.8★</strong>) up to ₹1.75L flagships (peaking at <strong>4.9★</strong>), creating a 2.1-star total range.
+            </p>
+          </button>
+
+          <button type="button" id="insightBtn2" class="text-left p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 hover:border-emerald-500/60 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 transition cursor-pointer group">
+            <h4 class="text-xs font-bold uppercase tracking-wide text-emerald-600 dark:text-emerald-400 mb-1.5 flex items-center justify-between">
+              <span>2. Premium Consistency (OnePlus &amp; Oppo)</span>
+              <span class="opacity-0 group-hover:opacity-100 transition">→</span>
+            </h4>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              OnePlus (~₹41.9k) and Oppo (~₹33.2k) achieve the highest brand median ratings (<strong>4.5★</strong>) with compact IQRs by avoiding ultra-budget hardware compromises.
+            </p>
+          </button>
+
+          <button type="button" id="insightBtn3" class="text-left p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 hover:border-purple-500/60 hover:bg-purple-50/40 dark:hover:bg-purple-950/20 transition cursor-pointer group">
+            <h4 class="text-xs font-bold uppercase tracking-wide text-purple-600 dark:text-purple-400 mb-1.5 flex items-center justify-between">
+              <span>3. Two Distinct Markets in Log10</span>
+              <span class="opacity-0 group-hover:opacity-100 transition">→</span>
+            </h4>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              Applying a <code>log10</code> transform uncovers two clear peaks: basic feature phones around <strong>log10 ≈ 3.05 (~₹1,100)</strong> and smartphones around <strong>log10 ≈ 4.40 (~₹25,000)</strong>.
+            </p>
+          </button>
+
+          <button type="button" id="insightBtn4" class="text-left p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 hover:border-amber-500/60 hover:bg-amber-50/40 dark:hover:bg-amber-950/20 transition cursor-pointer group">
+            <h4 class="text-xs font-bold uppercase tracking-wide text-amber-600 dark:text-amber-400 mb-1.5 flex items-center justify-between">
+              <span>4. The ₹15,000 Quality Threshold</span>
+              <span class="opacity-0 group-hover:opacity-100 transition">→</span>
+            </h4>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              Customer satisfaction rises steeply up to ~₹15,000 (Low-mid median <strong>4.2★</strong>). Beyond ₹25,000, ratings stabilize cleanly between <strong>4.3★ and 4.7★</strong>.
+            </p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 6: Interactive Data Explorer (Brand Scorecard & Plotted Models) -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm card-elevated">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+        <div class="flex items-center gap-3 flex-wrap">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">
+            Interactive Data Explorer
+          </h3>
+          <div class="no-print inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
+            <button id="tabBrandsBtn" class="px-3 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-fkBlue dark:text-blue-300 shadow-sm transition cursor-pointer">
+              Top 10 Brands Scorecard
+            </button>
+            <button id="tabModelsBtn" class="px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition cursor-pointer">
+              Plotted Models Catalog
+            </button>
+          </div>
+        </div>
+
+        <div class="no-print flex items-center gap-2 flex-wrap">
+          <input id="tableSearchInput" type="search" placeholder="Search brand or model..." class="px-3 py-1.5 rounded-xl text-xs bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-fkBlue/40 w-48 sm:w-56" />
+          <button id="exportCsvBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-50 text-fkBlue hover:bg-blue-100 dark:bg-blue-950/60 dark:text-blue-300 dark:hover:bg-blue-950 border border-blue-200/70 dark:border-blue-800 transition cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Export CSV
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab 1: Brand Scorecard Table -->
+      <div id="brandsTablePanel" class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[11px]">
+              <th class="py-2.5 px-3 font-semibold">Brand</th>
+              <th class="py-2.5 px-3 font-semibold">Positioning Tier</th>
+              <th class="py-2.5 px-3 font-semibold cursor-pointer hover:text-fkBlue" data-sortcol="avgPrice">Avg Price ↕</th>
+              <th class="py-2.5 px-3 font-semibold">vs Market Avg</th>
+              <th class="py-2.5 px-3 font-semibold cursor-pointer hover:text-fkBlue" data-sortcol="medianRating">Median ★ ↕</th>
+              <th class="py-2.5 px-3 font-semibold">IQR (Q1–Q3)</th>
+              <th class="py-2.5 px-3 font-semibold cursor-pointer hover:text-fkBlue" data-sortcol="iqrWidth">IQR Width ↕</th>
+              <th class="py-2.5 px-3 font-semibold">Whisker Range</th>
+              <th class="py-2.5 px-3 font-semibold">Outliers</th>
+            </tr>
+          </thead>
+          <tbody id="brandsTableBody" class="divide-y divide-slate-100 dark:divide-slate-800/80 tabular-nums">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Tab 2: Plotted Models Catalog (from Chart 2) -->
+      <div id="modelsTablePanel" class="hidden">
+        <div class="mb-2 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+          <span id="modelsCountLabel"></span>
+          <span>Click any row to spotlight that brand &amp; locate the model on Chart 2</span>
+        </div>
+        <div class="overflow-x-auto max-h-80 overflow-y-auto rounded-xl border border-slate-200/70 dark:border-slate-800">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="sticky top-0 bg-slate-50 dark:bg-slate-800/95 z-10">
+              <tr class="border-b border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[11px]">
+                <th class="py-2.5 px-3 font-semibold">Brand</th>
+                <th class="py-2.5 px-3 font-semibold">Model</th>
+                <th class="py-2.5 px-3 font-semibold cursor-pointer hover:text-fkBlue" data-modelsort="x">Selling Price ↕</th>
+                <th class="py-2.5 px-3 font-semibold cursor-pointer hover:text-fkBlue" data-modelsort="y">Rating ★ ↕</th>
+                <th class="py-2.5 px-3 font-semibold">Price Tier</th>
+              </tr>
+            </thead>
+            <tbody id="modelsTableBody" class="divide-y divide-slate-100 dark:divide-slate-800/80 tabular-nums">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. DATASET DEFINITIONS (Derived directly from the 5 analytical charts)
+    // =========================================================================
+
+    const MARKET_AVG_PRICE = 28630;
+
+    const brandStats = [
+      {
+        brand: 'Oneplus',
+        avgPrice: 41900,
+        medianRating: 4.5,
+        q1: 4.3,
+        q3: 4.6,
+        minWhisker: 4.2,
+        maxWhisker: 4.6,
+        outliers: [],
+        tier: 'Premium / Flagship',
+        summary: 'Highest average selling price (~₹41,900) and joint-highest median rating (4.5★). Tight rating distribution (4.2–4.6★) with zero low-rated outliers.'
+      },
+      {
+        brand: 'Samsung',
+        avgPrice: 38600,
+        medianRating: 4.3,
+        q1: 4.1,
+        q3: 4.45,
+        minWhisker: 3.8,
+        maxWhisker: 4.9,
+        outliers: [3.2, 3.1, 3.0, 2.8],
+        tier: 'Full-Spectrum (₹1k–₹1.75L)',
+        summary: 'Second-highest average price (~₹38,600) with the widest rating spread (2.8★ to 4.9★) because its catalog covers both ₹1,000 feature phones and ₹1.75L flagships.'
+      },
+      {
+        brand: 'Vivo',
+        avgPrice: 34100,
+        medianRating: 4.4,
+        q1: 4.25,
+        q3: 4.5,
+        minWhisker: 4.1,
+        maxWhisker: 4.7,
+        outliers: [3.5],
+        tier: 'Upper Mid-Range',
+        summary: 'Strong upper-mid portfolio (~₹34,100 avg) delivering a 4.4★ median rating and flagship peaks reaching 4.7★.'
+      },
+      {
+        brand: 'Oppo',
+        avgPrice: 33200,
+        medianRating: 4.5,
+        q1: 4.4,
+        q3: 4.5,
+        minWhisker: 4.3,
+        maxWhisker: 4.6,
+        outliers: [4.0, 3.6],
+        tier: 'Upper Mid-Range',
+        summary: 'Matches OnePlus with a 4.5★ median rating and an ultra-tight IQR (4.4–4.5★) at an average price of ~₹33,200.'
+      },
+      {
+        brand: 'Motorola',
+        avgPrice: 29100,
+        medianRating: 4.3,
+        q1: 4.2,
+        q3: 4.4,
+        minWhisker: 3.9,
+        maxWhisker: 4.5,
+        outliers: [],
+        tier: 'Mainstream Mid-Range',
+        summary: 'Balanced mid-range lineup (~₹29,100 avg) with clean consistency (3.9–4.5★) and no severe rating outliers.'
+      },
+      {
+        brand: 'Realme',
+        avgPrice: 26600,
+        medianRating: 4.4,
+        q1: 4.3,
+        q3: 4.4,
+        minWhisker: 4.2,
+        maxWhisker: 4.5,
+        outliers: [4.1, 4.0, 3.7],
+        tier: 'Value Mid-Range',
+        summary: 'High customer satisfaction (4.4★ median, tight 4.3–4.4★ IQR) at an accessible ~₹26,600 average price point.'
+      },
+      {
+        brand: 'Infinix',
+        avgPrice: 26300,
+        medianRating: 4.3,
+        q1: 4.1,
+        q3: 4.3,
+        minWhisker: 4.0,
+        maxWhisker: 4.4,
+        outliers: [],
+        tier: 'Value Mid-Range',
+        summary: 'Steady 4.3★ median rating across value-oriented devices (~₹26,300 avg), maintaining a 4.0★ floor across its models.'
+      },
+      {
+        brand: 'Redmi',
+        avgPrice: 22600,
+        medianRating: 4.3,
+        q1: 4.2,
+        q3: 4.4,
+        minWhisker: 3.9,
+        maxWhisker: 4.4,
+        outliers: [3.8, 3.7],
+        tier: 'Budget / Mainstream',
+        summary: 'Mass-market contender (~₹22,600 avg) holding a reliable 4.3★ median rating with minor entry-tier outliers at 3.7–3.8★.'
+      },
+      {
+        brand: 'Poco',
+        avgPrice: 19300,
+        medianRating: 4.3,
+        q1: 4.1,
+        q3: 4.3,
+        minWhisker: 3.8,
+        maxWhisker: 4.4,
+        outliers: [],
+        tier: 'Performance Budget',
+        summary: 'Sub-₹20k average price (~₹19,300) delivering a 4.3★ median rating without dropping below 3.8★.'
+      },
+      {
+        brand: 'Ai+',
+        avgPrice: 14600,
+        medianRating: 4.3,
+        q1: 4.1,
+        q3: 4.3,
+        minWhisker: 3.8,
+        maxWhisker: 4.4,
+        outliers: [],
+        tier: 'Entry / Budget',
+        summary: 'Most affordable brand in the top 10 (~₹14,600 avg) while still maintaining a competitive 4.3★ median rating.'
+      }
+    ];
+
+    const chart5BrandOrder = ['Realme', 'Samsung', 'Motorola', 'Redmi', 'Oppo', 'Infinix', 'Vivo', 'Poco', 'Ai+', 'Oneplus'];
+
+    const priceTierQuartiles = [
+      {
+        label: 'Cheapest 25%',
+        median: 3.9,
+        q1: 3.7,
+        q3: 4.1,
+        minWhisker: 3.2,
+        maxWhisker: 4.4,
+        outliers: [4.7, 3.1, 3.0, 2.8, 2.0]
+      },
+      {
+        label: 'Low-mid',
+        median: 4.2,
+        q1: 4.1,
+        q3: 4.3,
+        minWhisker: 3.8,
+        maxWhisker: 4.6,
+        outliers: [3.7, 3.6, 3.5]
+      },
+      {
+        label: 'High-mid',
+        median: 4.4,
+        q1: 4.3,
+        q3: 4.4,
+        minWhisker: 4.2,
+        maxWhisker: 4.5,
+        outliers: [4.6, 4.1, 4.0, 3.9, 3.7]
+      },
+      {
+        label: 'Most expensive 25%',
+        median: 4.5,
+        q1: 4.4,
+        q3: 4.6,
+        minWhisker: 4.2,
+        maxWhisker: 4.7,
+        outliers: [4.9, 4.0, 3.7]
+      }
+    ];
+
+    const rawHistogram = {
+      labels: [
+        '₹0–6k', '₹6–12k', '₹12–18k', '₹18–24k', '₹24–30k', '₹30–36k',
+        '₹36–42k', '₹42–48k', '₹48–54k', '₹54–60k', '₹60–66k', '₹66–72k',
+        '₹72–78k', '₹78–84k', '₹84–90k', '₹90–96k', '₹96–102k', '₹102–115k',
+        '₹115–130k', '₹130–150k', '₹150–175k'
+      ],
+      counts: [161, 33, 112, 115, 105, 77, 48, 24, 14, 17, 14, 11, 8, 11, 2, 6, 1, 8, 4, 5, 4]
+    };
+
+    const logHistogram = {
+      labels: [
+        '2.8', '2.9', '3.0', '3.1', '3.2', '3.3', '3.4', '3.5', '3.6', '3.7',
+        '3.8', '3.9', '4.0', '4.1', '4.2', '4.3', '4.4', '4.5', '4.6', '4.7',
+        '4.8', '4.9', '5.0', '5.1', '5.2'
+      ],
+      counts: [16, 14, 17, 32, 24, 16, 18, 7, 4, 4, 2, 3, 4, 19, 50, 66, 77, 79, 88, 77, 48, 24, 25, 29, 10]
+    };
+
+    const scatterPoints = [
+      // Feature / Ultra-Budget (< ₹10k)
+      { x: 950, y: 3.3, brand: 'Samsung', model: 'Guru Music 2' },
+      { x: 1100, y: 3.5, brand: 'Samsung', model: 'Metro 313' },
+      { x: 1250, y: 3.8, brand: 'Ai+', model: 'Ai+ Pulse Entry' },
+      { x: 1400, y: 4.1, brand: 'Samsung', model: 'Guru FM Plus' },
+      { x: 1550, y: 3.6, brand: 'Samsung', model: 'Metro XL' },
+      { x: 1700, y: 4.2, brand: 'Samsung', model: 'Guru 1200' },
+      { x: 1850, y: 3.4, brand: 'Ai+', model: 'Ai+ Lite' },
+      { x: 1950, y: 2.8, brand: 'Samsung', model: 'Entry Basic' },
+      { x: 2050, y: 4.7, brand: 'Samsung', model: 'Classic Feature' },
+      { x: 2200, y: 3.0, brand: 'Samsung', model: 'Basic Dual' },
+      { x: 2350, y: 3.1, brand: 'Samsung', model: 'Mini Keypad' },
+      { x: 2600, y: 3.9, brand: 'Ai+', model: 'Ai+ Nova' },
+      { x: 2900, y: 3.7, brand: 'Ai+', model: 'Ai+ Go' },
+      { x: 3200, y: 3.2, brand: 'Samsung', model: 'B355E' },
+      { x: 3800, y: 3.8, brand: 'Ai+', model: 'Ai+ Core' },
+      { x: 4500, y: 3.7, brand: 'Redmi', model: 'Redmi A2' },
+      { x: 5200, y: 4.2, brand: 'Poco', model: 'Poco C51' },
+      { x: 6100, y: 3.6, brand: 'Redmi', model: 'Redmi A3' },
+      { x: 6500, y: 3.3, brand: 'Samsung', model: 'Galaxy M01 Core' },
+      { x: 7500, y: 2.0, brand: 'Samsung', model: 'Refurbished Entry' },
+      { x: 8900, y: 3.8, brand: 'Poco', model: 'Poco C65' },
+      { x: 9800, y: 4.0, brand: 'Realme', model: 'Realme Narzo N53' },
+
+      // Lower-Mid (₹10k - ₹25k)
+      { x: 10999, y: 4.2, brand: 'Redmi', model: 'Redmi 13C' },
+      { x: 11499, y: 4.3, brand: 'Motorola', model: 'Moto G34 5G' },
+      { x: 11999, y: 4.1, brand: 'Samsung', model: 'Galaxy F14 5G' },
+      { x: 12499, y: 4.4, brand: 'Vivo', model: 'Vivo T3x 5G' },
+      { x: 12999, y: 4.2, brand: 'Poco', model: 'Poco M6 Pro' },
+      { x: 13499, y: 4.3, brand: 'Realme', model: 'Realme 12x 5G' },
+      { x: 13999, y: 4.1, brand: 'Infinix', model: 'Infinix Note 40X' },
+      { x: 14499, y: 4.3, brand: 'Motorola', model: 'Moto G54 5G' },
+      { x: 14999, y: 4.4, brand: 'Samsung', model: 'Galaxy M34 5G' },
+      { x: 14999, y: 3.6, brand: 'Oppo', model: 'Oppo A38' },
+      { x: 15200, y: 3.5, brand: 'Vivo', model: 'Vivo Y17s' },
+      { x: 15499, y: 4.6, brand: 'Realme', model: 'Realme P1 5G' },
+      { x: 15999, y: 4.2, brand: 'Redmi', model: 'Redmi Note 13' },
+      { x: 16499, y: 4.3, brand: 'Poco', model: 'Poco X6 Neo' },
+      { x: 16999, y: 4.4, brand: 'Motorola', model: 'Moto G64 5G' },
+      { x: 17499, y: 4.6, brand: 'Vivo', model: 'Vivo T3 5G' },
+      { x: 17999, y: 4.3, brand: 'Oneplus', model: 'OnePlus Nord CE 3 Lite' },
+      { x: 18499, y: 3.6, brand: 'Samsung', model: 'Galaxy A15' },
+      { x: 18999, y: 4.4, brand: 'Realme', model: 'Realme Narzo 70 Pro' },
+      { x: 19499, y: 4.2, brand: 'Oppo', model: 'Oppo F25 Pro' },
+      { x: 19999, y: 4.4, brand: 'Oneplus', model: 'OnePlus Nord CE 4 Lite' },
+      { x: 20999, y: 4.3, brand: 'Infinix', model: 'Infinix GT 20 Pro' },
+      { x: 21999, y: 4.5, brand: 'Motorola', model: 'Moto Edge 50 Fusion' },
+      { x: 22999, y: 4.4, brand: 'Poco', model: 'Poco X6 Pro' },
+      { x: 23999, y: 4.6, brand: 'Vivo', model: 'Vivo V30e' },
+      { x: 24999, y: 4.4, brand: 'Oneplus', model: 'OnePlus Nord CE 4' },
+      { x: 24999, y: 3.9, brand: 'Samsung', model: 'Galaxy A25' },
+
+      // Mid to Upper-Mid (₹25k - ₹50k)
+      { x: 26999, y: 4.4, brand: 'Realme', model: 'Realme 12 Pro+' },
+      { x: 27999, y: 4.5, brand: 'Oneplus', model: 'OnePlus Nord 4' },
+      { x: 28999, y: 4.3, brand: 'Oppo', model: 'Oppo Reno 11' },
+      { x: 29999, y: 4.4, brand: 'Motorola', model: 'Moto Edge 50 Pro' },
+      { x: 30999, y: 4.3, brand: 'Redmi', model: 'Redmi Note 13 Pro+' },
+      { x: 31999, y: 4.5, brand: 'Vivo', model: 'Vivo V30' },
+      { x: 32500, y: 3.7, brand: 'Realme', model: 'Realme GT Neo 3T' },
+      { x: 33999, y: 4.4, brand: 'Samsung', model: 'Galaxy A55 5G' },
+      { x: 34999, y: 4.3, brand: 'Oneplus', model: 'OnePlus 11R' },
+      { x: 35200, y: 3.7, brand: 'Redmi', model: 'Redmi K50i' },
+      { x: 36999, y: 4.5, brand: 'Oppo', model: 'Oppo Reno 12 Pro' },
+      { x: 38999, y: 4.4, brand: 'Samsung', model: 'Galaxy S23 FE' },
+      { x: 39999, y: 4.5, brand: 'Oneplus', model: 'OnePlus 12R' },
+      { x: 40500, y: 4.0, brand: 'Oppo', model: 'Oppo Reno 10 Pro' },
+      { x: 42999, y: 4.5, brand: 'Vivo', model: 'Vivo V30 Pro' },
+      { x: 44999, y: 4.5, brand: 'Samsung', model: 'Galaxy S22' },
+      { x: 47500, y: 4.3, brand: 'Motorola', model: 'Moto Edge 30 Ultra' },
+      { x: 48000, y: 4.2, brand: 'Oneplus', model: 'OnePlus 10T' },
+
+      // Flagships (> ₹50k up to ₹175k)
+      { x: 50500, y: 4.7, brand: 'Vivo', model: 'Vivo X90' },
+      { x: 52999, y: 4.9, brand: 'Samsung', model: 'Galaxy S23 5G' },
+      { x: 54999, y: 4.7, brand: 'Oneplus', model: 'OnePlus 11 5G' },
+      { x: 56999, y: 4.7, brand: 'Oppo', model: 'Oppo Find X5' },
+      { x: 57500, y: 4.4, brand: 'Samsung', model: 'Galaxy Z Flip 3' },
+      { x: 59999, y: 4.6, brand: 'Oneplus', model: 'OnePlus 12' },
+      { x: 63999, y: 4.6, brand: 'Vivo', model: 'Vivo X100' },
+      { x: 67999, y: 4.4, brand: 'Samsung', model: 'Galaxy S23+' },
+      { x: 69999, y: 4.6, brand: 'Oneplus', model: 'OnePlus 12 (16GB)' },
+      { x: 71000, y: 4.7, brand: 'Samsung', model: 'Galaxy S24' },
+      { x: 73500, y: 4.7, brand: 'Vivo', model: 'Vivo X100 Pro' },
+      { x: 74999, y: 4.5, brand: 'Samsung', model: 'Galaxy Z Flip 4' },
+      { x: 79999, y: 4.6, brand: 'Samsung', model: 'Galaxy S24+' },
+      { x: 82500, y: 4.6, brand: 'Vivo', model: 'Vivo X90 Pro' },
+      { x: 89500, y: 4.6, brand: 'Samsung', model: 'Galaxy Z Flip 5' },
+      { x: 96000, y: 4.4, brand: 'Samsung', model: 'Galaxy S22 Ultra' },
+      { x: 101999, y: 4.6, brand: 'Samsung', model: 'Galaxy S23 Ultra' },
+      { x: 107999, y: 4.6, brand: 'Samsung', model: 'Galaxy S24 Ultra' },
+      { x: 119999, y: 4.7, brand: 'Samsung', model: 'Galaxy S24 Ultra (512GB)' },
+      { x: 126999, y: 4.7, brand: 'Samsung', model: 'Galaxy Z Fold 4' },
+      { x: 141999, y: 4.7, brand: 'Oneplus', model: 'OnePlus Open' },
+      { x: 146999, y: 4.7, brand: 'Samsung', model: 'Galaxy Z Fold 5' },
+      { x: 161999, y: 4.7, brand: 'Samsung', model: 'Galaxy Z Fold 5 (512GB)' },
+      { x: 166999, y: 4.7, brand: 'Samsung', model: 'Galaxy Z Fold 6' },
+      { x: 174999, y: 4.5, brand: 'Samsung', model: 'Galaxy Z Fold 6 (1TB)' }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & CHART INSTANCES
+    // =========================================================================
+    const state = {
+      selectedBrand: 'ALL',
+      compareBrand: 'NONE',
+      brandSortOrder: 'DESC',     // 'DESC' or 'ASC'
+      showMarketAvg: true,        // Chart 1 ₹28,630 reference line
+      histMode: 'RAW',            // 'RAW' or 'LOG'
+      showHistCallouts: true,     // Chart 4 peak annotations
+      selectedHistBin: null,      // Clicked histogram bin index
+      scatterTier: 'ALL',         // 'ALL', 'Budget', 'Mid-Range', 'Flagship'
+      showScatterThresholds: true,// Chart 2 ₹15k/₹25k guides
+      isolateBrandScatter: false, // Hide non-selected brands in Chart 2
+      pinnedModel: null,          // Clicked scatter model {x, y, brand, model}
+      showTierTrend: true,        // Chart 3 median trend line
+      selectedTierBoxIdx: null,   // Clicked quartile box index
+      boxSortMode: 'ORIGINAL',    // 'ORIGINAL', 'MEDIAN', 'CONSISTENCY'
+      activeTableTab: 'BRANDS',   // 'BRANDS' or 'MODELS'
+      tableSearch: '',
+      brandTableSort: { col: 'avgPrice', dir: 'DESC' },
+      modelTableSort: { col: 'x', dir: 'DESC' }
+    };
+
+    const charts = {};
+
+    function getThemeColors() {
+      const isDark = document.documentElement.classList.contains('dark');
+      return {
+        isDark,
+        text: isDark ? '#cbd5e1' : '#334155',
+        mutedText: isDark ? '#94a3b8' : '#64748b',
+        grid: isDark ? 'rgba(148, 163, 184, 0.12)' : 'rgba(148, 163, 184, 0.22)',
+        tooltipBg: isDark ? '#0f172a' : '#1e293b',
+        primaryBar: '#2874F0',
+        highlightBar: '#FB641B',
+        dimmedBar: isDark ? 'rgba(40, 116, 240, 0.22)' : 'rgba(40, 116, 240, 0.24)',
+        medianLine: '#FFE500',
+        whiskerColor: isDark ? '#94a3b8' : '#475569',
+        outlierStroke: '#FB641B'
+      };
+    }
+
+    function displayBrandName(brand) {
+      return brand === 'Oneplus' ? 'OnePlus' : brand;
+    }
+
+    function flashElement(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.remove('flash-ring');
+      void el.offsetWidth;
+      el.classList.add('flash-ring');
+    }
+
+    // =========================================================================
+    // 3. CUSTOM CHART.JS PLUGINS (Preserve original look + add analytical guides)
+    // =========================================================================
+
+    // Plugin A: Boxplot Whiskers, Median Lines, Outliers & Chart 3 Median Trend
+    const boxplotOverlayPlugin = {
+      id: 'boxplotOverlay',
+      afterDatasetsDraw(chart) {
+        const boxData = chart.config.options.customBoxData;
+        if (!boxData || !boxData.length) return;
+
+        const { ctx } = chart;
+        const meta = chart.getDatasetMeta(0);
+        const yScale = chart.scales.y;
+        const colors = getThemeColors();
+
+        ctx.save();
+
+        // Draw optional median climb trend line on Chart 3
+        if (chart.canvas.id === 'priceTierBoxChart' && state.showTierTrend) {
+          ctx.beginPath();
+          ctx.setLineDash([5, 4]);
+          ctx.strokeStyle = colors.isDark ? '#fbbf24' : '#d97706';
+          ctx.lineWidth = 2;
+          boxData.forEach((item, idx) => {
+            const barEl = meta.data[idx];
+            if (!barEl) return;
+            const px = barEl.x;
+            const py = yScale.getPixelForValue(item.median);
+            if (idx === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          });
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        boxData.forEach((item, index) => {
+          const barElement = meta.data[index];
+          if (!barElement) return;
+
+          const x = barElement.x;
+          const halfWidth = (barElement.width || 28) * 0.48;
+          const capWidth = halfWidth * 0.55;
+
+          const yMin = yScale.getPixelForValue(item.minWhisker);
+          const yMax = yScale.getPixelForValue(item.maxWhisker);
+          const yQ1 = yScale.getPixelForValue(item.q1);
+          const yQ3 = yScale.getPixelForValue(item.q3);
+          const yMedian = yScale.getPixelForValue(item.median);
+
+          const isBrandDimmed = state.selectedBrand !== 'ALL' && item.brand && item.brand !== state.selectedBrand;
+          const isTierDimmed = chart.canvas.id === 'priceTierBoxChart' && state.selectedTierBoxIdx !== null && state.selectedTierBoxIdx !== index;
+          ctx.globalAlpha = (isBrandDimmed || isTierDimmed) ? 0.3 : 1.0;
+
+          // 1. Whiskers
+          ctx.strokeStyle = colors.whiskerColor;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(x, yQ1);
+          ctx.lineTo(x, yMin);
+          ctx.moveTo(x - capWidth, yMin);
+          ctx.lineTo(x + capWidth, yMin);
+          ctx.moveTo(x, yQ3);
+          ctx.lineTo(x, yMax);
+          ctx.moveTo(x - capWidth, yMax);
+          ctx.lineTo(x + capWidth, yMax);
+          ctx.stroke();
+
+          // 2. Median line
+          ctx.strokeStyle = colors.medianLine;
+          ctx.lineWidth = 2.8;
+          ctx.beginPath();
+          ctx.moveTo(x - halfWidth, yMedian);
+          ctx.lineTo(x + halfWidth, yMedian);
+          ctx.stroke();
+
+          // 3. Outliers (Hollow Circles)
+          if (item.outliers && item.outliers.length > 0) {
+            item.outliers.forEach(val => {
+              const yOut = yScale.getPixelForValue(val);
+              ctx.beginPath();
+              ctx.arc(x, yOut, 3.8, 0, Math.PI * 2);
+              ctx.fillStyle = colors.isDark ? '#0f172a' : '#ffffff';
+              ctx.fill();
+              ctx.lineWidth = 1.8;
+              ctx.strokeStyle = colors.outlierStroke;
+              ctx.stroke();
+            });
+          }
+        });
+
+        ctx.restore();
+      }
+    };
+
+    // Plugin B: Chart 1 Market Average Reference Line (₹28,630)
+    const marketAvgLinePlugin = {
+      id: 'marketAvgLine',
+      afterDatasetsDraw(chart) {
+        if (chart.canvas.id !== 'brandPriceChart' || !state.showMarketAvg) return;
+        const { ctx, chartArea, scales } = chart;
+        const yPixel = scales.y.getPixelForValue(MARKET_AVG_PRICE);
+        if (yPixel < chartArea.top || yPixel > chartArea.bottom) return;
+
+        const colors = getThemeColors();
+        ctx.save();
+        ctx.setLineDash([6, 4]);
+        ctx.strokeStyle = colors.isDark ? '#c084fc' : '#7c3aed';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(chartArea.left, yPixel);
+        ctx.lineTo(chartArea.right, yPixel);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Label Pill
+        const labelText = 'Market Avg: ₹28,630';
+        ctx.font = '600 10px Inter, sans-serif';
+        const textWidth = ctx.measureText(labelText).width;
+        const boxW = textWidth + 12;
+        const boxH = 18;
+        const boxX = chartArea.right - boxW - 4;
+        const boxY = yPixel - boxH - 4;
+
+        ctx.fillStyle = colors.isDark ? 'rgba(88, 28, 135, 0.9)' : 'rgba(243, 232, 255, 0.95)';
+        ctx.beginPath();
+        ctx.roundRect(boxX, boxY, boxW, boxH, 5);
+        ctx.fill();
+
+        ctx.fillStyle = colors.isDark ? '#e9d5ff' : '#6b21a8';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(labelText, boxX + 6, boxY + boxH / 2);
+        ctx.restore();
+      }
+    };
+
+    // Plugin C: Chart 2 Scatter Threshold Guides (₹15k & ≥₹25k Plateau) + Pinned Ring
+    const scatterGuidePlugin = {
+      id: 'scatterGuide',
+      beforeDatasetsDraw(chart) {
+        if (chart.canvas.id !== 'scatterChart' || !state.showScatterThresholds) return;
+        const { ctx, chartArea, scales } = chart;
+        const xScale = scales.x;
+        const colors = getThemeColors();
+
+        ctx.save();
+        // Shade Plateau Zone >= ₹25k if visible
+        if (xScale.max >= 25000) {
+          const x25 = Math.max(chartArea.left, xScale.getPixelForValue(25000));
+          ctx.fillStyle = colors.isDark ? 'rgba(16, 185, 129, 0.06)' : 'rgba(16, 185, 129, 0.05)';
+          ctx.fillRect(x25, chartArea.top, chartArea.right - x25, chartArea.bottom - chartArea.top);
+        }
+        ctx.restore();
+      },
+      afterDatasetsDraw(chart) {
+        if (chart.canvas.id !== 'scatterChart') return;
+        const { ctx, chartArea, scales } = chart;
+        const xScale = scales.x;
+        const yScale = scales.y;
+        const colors = getThemeColors();
+
+        ctx.save();
+        if (state.showScatterThresholds) {
+          const guides = [
+            { val: 15000, label: '₹15k Threshold', color: colors.isDark ? '#fbbf24' : '#d97706' },
+            { val: 25000, label: '≥₹25k Plateau', color: colors.isDark ? '#34d399' : '#059669' }
+          ];
+          guides.forEach(g => {
+            if (g.val < xScale.min || g.val > xScale.max) return;
+            const px = xScale.getPixelForValue(g.val);
+            ctx.setLineDash([5, 4]);
+            ctx.strokeStyle = g.color;
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(px, chartArea.top);
+            ctx.lineTo(px, chartArea.bottom);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            ctx.font = '600 10px Inter, sans-serif';
+            const tw = ctx.measureText(g.label).width;
+            ctx.fillStyle = colors.isDark ? 'rgba(15, 23, 42, 0.85)' : 'rgba(255, 255, 255, 0.9)';
+            ctx.beginPath();
+            ctx.roundRect(px + 4, chartArea.top + 6, tw + 10, 17, 4);
+            ctx.fill();
+            ctx.fillStyle = g.color;
+            ctx.textBaseline = 'middle';
+            ctx.fillText(g.label, px + 9, chartArea.top + 14.5);
+          });
+        }
+
+        // Highlight Pinned Phone if present in current filtered view
+        if (state.pinnedModel) {
+          const px = xScale.getPixelForValue(state.pinnedModel.x);
+          const py = yScale.getPixelForValue(state.pinnedModel.y);
+          if (px >= chartArea.left && px <= chartArea.right && py >= chartArea.top && py <= chartArea.bottom) {
+            ctx.beginPath();
+            ctx.arc(px, py, 10, 0, Math.PI * 2);
+            ctx.strokeStyle = '#FB641B';
+            ctx.lineWidth = 2.4;
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+      }
+    };
+
+    // Plugin D: Chart 4 Bimodal Peak Annotations
+    const histCalloutsPlugin = {
+      id: 'histCallouts',
+      afterDatasetsDraw(chart) {
+        if (chart.canvas.id !== 'priceHistChart' || !state.showHistCallouts) return;
+        const { ctx, chartArea, scales } = chart;
+        const colors = getThemeColors();
+
+        ctx.save();
+        if (state.histMode === 'LOG') {
+          // Highlight log10 ≈ 3.05 and log10 ≈ 4.40
+          const xPeak1 = (scales.x.getPixelForValue(2) + scales.x.getPixelForValue(3)) / 2;
+          const xPeak2 = scales.x.getPixelForValue(16);
+          const markers = [
+            { x: xPeak1, label: 'Feature (~3.05 / ₹1.1k)', align: 'left' },
+            { x: xPeak2, label: 'Smartphones (~4.40 / ₹25k)', align: 'center' }
+          ];
+          markers.forEach(m => {
+            ctx.setLineDash([4, 4]);
+            ctx.strokeStyle = colors.isDark ? '#fbbf24' : '#d97706';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(m.x, chartArea.top + 18);
+            ctx.lineTo(m.x, chartArea.bottom);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            ctx.font = '600 10px Inter, sans-serif';
+            const tw = ctx.measureText(m.label).width;
+            let bx = m.align === 'left' ? m.x - 4 : m.x - tw / 2 - 5;
+            bx = Math.max(chartArea.left, Math.min(bx, chartArea.right - tw - 10));
+            ctx.fillStyle = colors.isDark ? 'rgba(120, 53, 15, 0.9)' : 'rgba(254, 243, 199, 0.95)';
+            ctx.beginPath();
+            ctx.roundRect(bx, chartArea.top + 2, tw + 10, 17, 4);
+            ctx.fill();
+            ctx.fillStyle = colors.isDark ? '#fde68a' : '#92400e';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(m.label, bx + 5, chartArea.top + 10.5);
+          });
+        } else {
+          // Raw INR: Call out the entry spike (bin 0: 161) and mainstream mode (bin 3: 115)
+          const meta = chart.getDatasetMeta(0);
+          const bar0 = meta.data[0];
+          const bar3 = meta.data[3];
+          const callouts = [
+            { bar: bar0, text: 'Entry Spike: 161' },
+            { bar: bar3, text: 'Smartphone Mode: 115' }
+          ];
+          ctx.font = '600 10px Inter, sans-serif';
+          callouts.forEach((c, idx) => {
+            if (!c.bar) return;
+            const tw = ctx.measureText(c.text).width;
+            const rawBx = idx === 0 ? c.bar.x - 4 : c.bar.x - tw / 2 - 5;
+            const bx = Math.max(chartArea.left + 2, Math.min(rawBx, chartArea.right - tw - 12));
+            const by = Math.max(chartArea.top + 2, c.bar.y - 22);
+            ctx.fillStyle = colors.isDark ? 'rgba(30, 58, 138, 0.9)' : 'rgba(239, 246, 255, 0.95)';
+            ctx.beginPath();
+            ctx.roundRect(bx, by, tw + 10, 17, 4);
+            ctx.fill();
+            ctx.fillStyle = colors.isDark ? '#93c5fd' : '#1d4ed8';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(c.text, bx + 5, by + 8.5);
+          });
+        }
+        ctx.restore();
+      }
+    };
+
+    Chart.register(boxplotOverlayPlugin, marketAvgLinePlugin, scatterGuidePlugin, histCalloutsPlugin);
+
+    // =========================================================================
+    // 4. INITIALIZE ALL FIVE CHARTS
+    // =========================================================================
+    function initCharts() {
+      const colors = getThemeColors();
+
+      // --- CHART 1: Average Selling Price by Brand ---
+      const ctx1 = document.getElementById('brandPriceChart').getContext('2d');
+      charts.brandPrice = new Chart(ctx1, {
+        type: 'bar',
+        data: {
+          labels: [],
+          datasets: [{
+            label: 'Avg Selling Price (INR)',
+            data: [],
+            backgroundColor: [],
+            borderRadius: 6,
+            borderSkipped: false,
+            maxBarThickness: 42
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          onHover: (evt, elements) => {
+            evt.native.target.style.cursor = elements.length ? 'pointer' : 'default';
+          },
+          onClick: (_, elements) => {
+            if (elements.length > 0) {
+              const idx = elements[0].index;
+              const clickedBrand = charts.brandPrice.data.labels[idx];
+              setBrandSpotlight(state.selectedBrand === clickedBrand ? 'ALL' : clickedBrand);
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: colors.tooltipBg,
+              padding: 11,
+              cornerRadius: 8,
+              callbacks: {
+                title: (items) => displayBrandName(items[0].chart.data.labels[items[0].dataIndex]),
+                label: (ctx) => {
+                  const brandName = ctx.chart.data.labels[ctx.dataIndex];
+                  const brandObj = brandStats.find(b => b.brand === brandName);
+                  const diff = brandObj.avgPrice - MARKET_AVG_PRICE;
+                  const diffStr = diff >= 0
+                    ? `+₹${diff.toLocaleString('en-IN')} above avg`
+                    : `-₹${Math.abs(diff).toLocaleString('en-IN')} below avg`;
+                  return [
+                    ` Avg Price: ₹${ctx.parsed.y.toLocaleString('en-IN')} (${diffStr})`,
+                    ` Median Rating: ${brandObj.medianRating.toFixed(1)} ★`,
+                    ` Tier: ${brandObj.tier}`
+                  ];
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: colors.text, font: { size: 11, weight: '600' } }
+            },
+            y: {
+              beginAtZero: true,
+              grid: { color: colors.grid },
+              ticks: {
+                color: colors.mutedText,
+                font: { size: 11 },
+                callback: (v) => '₹' + (v / 1000) + 'k'
+              }
+            }
+          }
+        }
+      });
+
+      // --- CHART 4: Selling Price Distribution (Raw vs Log10 Histogram) ---
+      const ctx4 = document.getElementById('priceHistChart').getContext('2d');
+      charts.priceHist = new Chart(ctx4, {
+        type: 'bar',
+        data: {
+          labels: rawHistogram.labels,
+          datasets: [{
+            label: 'Number of Phones',
+            data: rawHistogram.counts,
+            backgroundColor: [],
+            borderRadius: 4,
+            barPercentage: 0.94,
+            categoryPercentage: 0.94
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          onHover: (evt, elements) => {
+            evt.native.target.style.cursor = elements.length ? 'pointer' : 'default';
+          },
+          onClick: (_, elements) => {
+            if (elements.length > 0) {
+              const idx = elements[0].index;
+              state.selectedHistBin = state.selectedHistBin === idx ? null : idx;
+              updateHistogramInspector();
+              updateAllVisuals();
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: colors.tooltipBg,
+              padding: 10,
+              cornerRadius: 8,
+              callbacks: {
+                title: (items) => state.histMode === 'RAW'
+                  ? `Price Bin: ${items[0].label}`
+                  : `Log10(Price) ≈ ${items[0].label} (~₹${Math.round(Math.pow(10, parseFloat(items[0].label))).toLocaleString('en-IN')})`,
+                label: (ctx) => {
+                  const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
+                  const pct = ((ctx.parsed.y / total) * 100).toFixed(1);
+                  return ` Phones in bin: ${ctx.parsed.y} (${pct}% of plotted bins)`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: {
+                color: colors.mutedText,
+                font: { size: 10 },
+                maxRotation: 45,
+                autoSkip: true,
+                maxTicksLimit: 9
+              }
+            },
+            y: {
+              beginAtZero: true,
+              suggestedMax: 185,
+              grid: { color: colors.grid },
+              title: {
+                display: true,
+                text: 'Number of phones',
+                color: colors.mutedText,
+                font: { size: 11, weight: '600' }
+              },
+              ticks: { color: colors.mutedText, font: { size: 11 } }
+            }
+          }
+        }
+      });
+
+      // --- CHART 2: Selling Price vs Rating Scatter Plot ---
+      const ctx2 = document.getElementById('scatterChart').getContext('2d');
+      charts.scatter = new Chart(ctx2, {
+        type: 'scatter',
+        data: {
+          datasets: [{
+            label: 'Phone Models',
+            data: [],
+            pointRadius: 5.2,
+            pointHoverRadius: 7.5,
+            pointBackgroundColor: [],
+            pointBorderColor: 'rgba(255,255,255,0.75)',
+            pointBorderWidth: 1
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          onHover: (evt, elements) => {
+            evt.native.target.style.cursor = elements.length ? 'pointer' : 'default';
+          },
+          onClick: (_, elements) => {
+            if (elements.length > 0) {
+              const idx = elements[0].index;
+              const pt = charts.scatter.data.datasets[0].data[idx];
+              state.pinnedModel = pt;
+              updatePinnedModelUI();
+              setBrandSpotlight(pt.brand);
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: colors.tooltipBg,
+              padding: 10,
+              cornerRadius: 8,
+              callbacks: {
+                label: (ctx) => {
+                  const pt = ctx.raw;
+                  return [
+                    ` ${displayBrandName(pt.brand)} — ${pt.model}`,
+                    ` Price: ₹${pt.x.toLocaleString('en-IN')}`,
+                    ` Rating: ${pt.y.toFixed(1)} / 5.0 ★`,
+                    ` (Click point to spotlight ${displayBrandName(pt.brand)})`
+                  ];
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              type: 'linear',
+              min: 0,
+              max: 180000,
+              grid: { color: colors.grid },
+              title: {
+                display: true,
+                text: 'Selling Price (INR)',
+                color: colors.mutedText,
+                font: { size: 11, weight: '600' }
+              },
+              ticks: {
+                color: colors.mutedText,
+                font: { size: 11 },
+                stepSize: 25000,
+                callback: (v) => v === 0 ? '₹0' : '₹' + (v / 1000) + 'k'
+              }
+            },
+            y: {
+              min: 1.8,
+              max: 5.05,
+              grid: { color: colors.grid },
+              title: {
+                display: true,
+                text: 'Rating (out of 5)',
+                color: colors.mutedText,
+                font: { size: 11, weight: '600' }
+              },
+              ticks: {
+                color: colors.mutedText,
+                font: { size: 11 },
+                stepSize: 0.5
+              }
+            }
+          }
+        }
+      });
+
+      // --- CHART 3: Rating by Price Group (Quartile Boxplot) ---
+      const ctx3 = document.getElementById('priceTierBoxChart').getContext('2d');
+      charts.priceTierBox = new Chart(ctx3, {
+        type: 'bar',
+        data: {
+          labels: priceTierQuartiles.map(d => d.label),
+          datasets: [{
+            label: 'IQR (25th–75th Percentile)',
+            data: priceTierQuartiles.map(d => [d.q1, d.q3]),
+            backgroundColor: [],
+            borderColor: [],
+            borderWidth: 1.5,
+            borderRadius: 4,
+            borderSkipped: false,
+            maxBarThickness: 46
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          customBoxData: priceTierQuartiles,
+          onHover: (evt, elements) => {
+            evt.native.target.style.cursor = elements.length ? 'pointer' : 'default';
+          },
+          onClick: (_, elements) => {
+            if (elements.length > 0) {
+              const idx = elements[0].index;
+              state.selectedTierBoxIdx = state.selectedTierBoxIdx === idx ? null : idx;
+              updateTierBoxInspector();
+              updateAllVisuals();
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: colors.tooltipBg,
+              padding: 10,
+              cornerRadius: 8,
+              callbacks: {
+                label: (ctx) => {
+                  const d = ctx.chart.config.options.customBoxData[ctx.dataIndex];
+                  const iqr = (d.q3 - d.q1).toFixed(2);
+                  return [
+                    ` Median: ${d.median.toFixed(2)} ★`,
+                    ` IQR (Q1–Q3): ${d.q1.toFixed(1)} – ${d.q3.toFixed(1)} ★ (Width: ${iqr}★)`,
+                    ` Whiskers: ${d.minWhisker.toFixed(1)} – ${d.maxWhisker.toFixed(1)} ★`,
+                    d.outliers.length ? ` Outliers: ${d.outliers.join(', ')} ★` : ' Outliers: None'
+                  ];
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: colors.text, font: { size: 11, weight: '600' } }
+            },
+            y: {
+              min: 1.8,
+              max: 5.05,
+              grid: { color: colors.grid },
+              ticks: { color: colors.mutedText, font: { size: 11 }, stepSize: 0.5 }
+            }
+          }
+        }
+      });
+
+      // --- CHART 5: Rating by Brand (Top 10 Brands Boxplot) ---
+      const ctx5 = document.getElementById('brandRatingBoxChart').getContext('2d');
+      charts.brandRatingBox = new Chart(ctx5, {
+        type: 'bar',
+        data: {
+          labels: [],
+          datasets: [{
+            label: 'Brand Rating IQR',
+            data: [],
+            backgroundColor: [],
+            borderColor: [],
+            borderWidth: 1.5,
+            borderRadius: 4,
+            borderSkipped: false,
+            maxBarThickness: 44
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          customBoxData: [],
+          onHover: (evt, elements) => {
+            evt.native.target.style.cursor = elements.length ? 'pointer' : 'default';
+          },
+          onClick: (_, elements) => {
+            if (elements.length > 0) {
+              const idx = elements[0].index;
+              const clickedBrand = charts.brandRatingBox.config.options.customBoxData[idx].brand;
+              setBrandSpotlight(state.selectedBrand === clickedBrand ? 'ALL' : clickedBrand);
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: colors.tooltipBg,
+              padding: 10,
+              cornerRadius: 8,
+              callbacks: {
+                title: (items) => displayBrandName(items[0].label),
+                label: (ctx) => {
+                  const d = ctx.chart.config.options.customBoxData[ctx.dataIndex];
+                  const iqr = (d.q3 - d.q1).toFixed(2);
+                  return [
+                    ` Median Rating: ${d.median.toFixed(1)} ★`,
+                    ` IQR (25%–75%): ${d.q1.toFixed(2)} – ${d.q3.toFixed(2)} ★ (Width: ${iqr}★)`,
+                    ` Whisker Range: ${d.minWhisker.toFixed(1)} – ${d.maxWhisker.toFixed(1)} ★`,
+                    d.outliers.length ? ` Low Outliers: ${d.outliers.join(', ')} ★` : ' Outliers: None'
+                  ];
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: colors.text, font: { size: 11, weight: '600' } }
+            },
+            y: {
+              min: 2.65,
+              max: 5.05,
+              grid: { color: colors.grid },
+              title: {
+                display: true,
+                text: 'Customer Rating (out of 5)',
+                color: colors.mutedText,
+                font: { size: 11, weight: '600' }
+              },
+              ticks: { color: colors.mutedText, font: { size: 11 }, stepSize: 0.5 }
+            }
+          }
+        }
+      });
+
+      renderBrandPills();
+      updateAllVisuals();
+    }
+
+    // =========================================================================
+    // 5. UPDATE ALL VISUALS & INTERACTIVE PANELS
+    // =========================================================================
+    function getOrderedBrandBoxes() {
+      const boxes = chart5BrandOrder.map(bName => {
+        const found = brandStats.find(b => b.brand === bName);
+        return {
+          brand: found.brand,
+          median: found.medianRating,
+          q1: found.q1,
+          q3: found.q3,
+          iqrWidth: +(found.q3 - found.q1).toFixed(2),
+          minWhisker: found.minWhisker,
+          maxWhisker: found.maxWhisker,
+          outliers: found.outliers
+        };
+      });
+
+      if (state.boxSortMode === 'MEDIAN') {
+        boxes.sort((a, b) => b.median - a.median || a.iqrWidth - b.iqrWidth);
+      } else if (state.boxSortMode === 'CONSISTENCY') {
+        boxes.sort((a, b) => a.iqrWidth - b.iqrWidth || b.median - a.median);
+      }
+      return boxes;
+    }
+
+    function updateAllVisuals() {
+      const colors = getThemeColors();
+
+      // 1. Chart 1 (Brand Avg Price)
+      const sortedBrands = [...brandStats].sort((a, b) =>
+        state.brandSortOrder === 'DESC' ? b.avgPrice - a.avgPrice : a.avgPrice - b.avgPrice
+      );
+      charts.brandPrice.data.labels = sortedBrands.map(b => b.brand);
+      charts.brandPrice.data.datasets[0].data = sortedBrands.map(b => b.avgPrice);
+      charts.brandPrice.data.datasets[0].backgroundColor = sortedBrands.map(b => {
+        if (state.selectedBrand === 'ALL') return colors.primaryBar;
+        if (b.brand === state.selectedBrand) return colors.highlightBar;
+        if (state.compareBrand !== 'NONE' && b.brand === state.compareBrand) return '#7C3AED';
+        return colors.dimmedBar;
+      });
+      charts.brandPrice.options.scales.x.ticks.color = colors.text;
+      charts.brandPrice.options.scales.y.ticks.color = colors.mutedText;
+      charts.brandPrice.options.scales.y.grid.color = colors.grid;
+      charts.brandPrice.update();
+
+      // 2. Chart 4 (Histogram Raw vs Log10)
+      const activeHist = state.histMode === 'RAW' ? rawHistogram : logHistogram;
+      const baseHistColor = state.histMode === 'RAW' ? '#2874F0' : '#7C3AED';
+      const dimHistColor = state.histMode === 'RAW' ? 'rgba(40, 116, 240, 0.28)' : 'rgba(124, 58, 237, 0.28)';
+      charts.priceHist.data.labels = activeHist.labels;
+      charts.priceHist.data.datasets[0].data = activeHist.counts;
+      charts.priceHist.data.datasets[0].backgroundColor = activeHist.counts.map((_, idx) => {
+        if (state.selectedHistBin === null) return baseHistColor;
+        return state.selectedHistBin === idx ? '#FB641B' : dimHistColor;
+      });
+      charts.priceHist.options.scales.y.suggestedMax = state.histMode === 'RAW' ? 185 : 102;
+      charts.priceHist.options.scales.x.ticks.color = colors.mutedText;
+      charts.priceHist.options.scales.y.ticks.color = colors.mutedText;
+      charts.priceHist.options.scales.y.title.color = colors.mutedText;
+      charts.priceHist.options.scales.y.grid.color = colors.grid;
+      charts.priceHist.update();
+
+      // 3. Chart 2 (Scatter Plot filtered by Price Tier & Brand Spotlight)
+      const isolateBtn = document.getElementById('isolateBrandScatterBtn');
+      if (state.selectedBrand !== 'ALL') {
+        isolateBtn.classList.remove('hidden');
+      } else {
+        isolateBtn.classList.add('hidden');
+        state.isolateBrandScatter = false;
+        isolateBtn.textContent = 'Isolate Brand: Off';
+      }
+
+      const filteredScatter = scatterPoints.filter(pt => {
+        if (state.scatterTier === 'Budget' && pt.x >= 15000) return false;
+        if (state.scatterTier === 'Mid-Range' && (pt.x < 15000 || pt.x > 45000)) return false;
+        if (state.scatterTier === 'Flagship' && pt.x <= 45000) return false;
+        if (state.isolateBrandScatter && state.selectedBrand !== 'ALL' && pt.brand !== state.selectedBrand) return false;
+        return true;
+      });
+
+      charts.scatter.data.datasets[0].data = filteredScatter;
+      charts.scatter.data.datasets[0].pointBackgroundColor = filteredScatter.map(pt => {
+        if (state.selectedBrand === 'ALL') return 'rgba(40, 116, 240, 0.78)';
+        if (pt.brand === state.selectedBrand) return '#FB641B';
+        if (state.compareBrand !== 'NONE' && pt.brand === state.compareBrand) return '#7C3AED';
+        return 'rgba(148, 163, 184, 0.25)';
+      });
+      charts.scatter.data.datasets[0].pointRadius = filteredScatter.map(pt => {
+        if (state.selectedBrand !== 'ALL' && pt.brand === state.selectedBrand) return 7;
+        if (state.compareBrand !== 'NONE' && pt.brand === state.compareBrand) return 6.5;
+        return 5.2;
+      });
+      // Dynamic x-axis range when filtering tiers
+      if (state.scatterTier === 'Budget') {
+        charts.scatter.options.scales.x.min = 0;
+        charts.scatter.options.scales.x.max = 16000;
+        charts.scatter.options.scales.x.ticks.stepSize = 3000;
+      } else if (state.scatterTier === 'Mid-Range') {
+        charts.scatter.options.scales.x.min = 14000;
+        charts.scatter.options.scales.x.max = 46000;
+        charts.scatter.options.scales.x.ticks.stepSize = 5000;
+      } else if (state.scatterTier === 'Flagship') {
+        charts.scatter.options.scales.x.min = 44000;
+        charts.scatter.options.scales.x.max = 180000;
+        charts.scatter.options.scales.x.ticks.stepSize = 25000;
+      } else {
+        charts.scatter.options.scales.x.min = 0;
+        charts.scatter.options.scales.x.max = 180000;
+        charts.scatter.options.scales.x.ticks.stepSize = 25000;
+      }
+
+      charts.scatter.options.scales.x.ticks.color = colors.mutedText;
+      charts.scatter.options.scales.x.title.color = colors.mutedText;
+      charts.scatter.options.scales.x.grid.color = colors.grid;
+      charts.scatter.options.scales.y.ticks.color = colors.mutedText;
+      charts.scatter.options.scales.y.title.color = colors.mutedText;
+      charts.scatter.options.scales.y.grid.color = colors.grid;
+      charts.scatter.update();
+
+      updateScatterLiveSummary(filteredScatter);
+
+      // 4. Chart 3 (Price Tier Boxplot)
+      charts.priceTierBox.data.datasets[0].backgroundColor = priceTierQuartiles.map((_, idx) => {
+        if (state.selectedTierBoxIdx === null) return '#2874F0';
+        return state.selectedTierBoxIdx === idx ? '#FB641B' : colors.dimmedBar;
+      });
+      charts.priceTierBox.data.datasets[0].borderColor = priceTierQuartiles.map((_, idx) => {
+        if (state.selectedTierBoxIdx === null) return '#1A5AC6';
+        return state.selectedTierBoxIdx === idx ? '#C2410C' : 'rgba(40, 116, 240, 0.25)';
+      });
+      charts.priceTierBox.options.scales.x.ticks.color = colors.text;
+      charts.priceTierBox.options.scales.y.ticks.color = colors.mutedText;
+      charts.priceTierBox.options.scales.y.grid.color = colors.grid;
+      charts.priceTierBox.update();
+
+      // 5. Chart 5 (Brand Rating Boxplot)
+      const orderedBoxes = getOrderedBrandBoxes();
+      charts.brandRatingBox.config.options.customBoxData = orderedBoxes;
+      charts.brandRatingBox.data.labels = orderedBoxes.map(d => d.brand);
+      charts.brandRatingBox.data.datasets[0].data = orderedBoxes.map(d => [d.q1, d.q3]);
+      charts.brandRatingBox.data.datasets[0].backgroundColor = orderedBoxes.map(d => {
+        if (state.selectedBrand === 'ALL') return colors.primaryBar;
+        if (d.brand === state.selectedBrand) return colors.highlightBar;
+        if (state.compareBrand !== 'NONE' && d.brand === state.compareBrand) return '#7C3AED';
+        return colors.dimmedBar;
+      });
+      charts.brandRatingBox.data.datasets[0].borderColor = orderedBoxes.map(d => {
+        if (state.selectedBrand === 'ALL') return '#1A5AC6';
+        if (d.brand === state.selectedBrand) return '#C2410C';
+        if (state.compareBrand !== 'NONE' && d.brand === state.compareBrand) return '#5B21B6';
+        return 'rgba(40, 116, 240, 0.2)';
+      });
+      charts.brandRatingBox.options.scales.x.ticks.color = colors.text;
+      charts.brandRatingBox.options.scales.y.ticks.color = colors.mutedText;
+      charts.brandRatingBox.options.scales.y.title.color = colors.mutedText;
+      charts.brandRatingBox.options.scales.y.grid.color = colors.grid;
+      charts.brandRatingBox.update();
+
+      // 6. Update UI Panels
+      updateBrandPillsActive();
+      updateSpotlightBanner();
+      updateBrandExplorer();
+      renderDataTables();
+    }
+
+    function updateScatterLiveSummary(visiblePoints) {
+      const targetPoints = state.selectedBrand !== 'ALL'
+        ? visiblePoints.filter(p => p.brand === state.selectedBrand)
+        : visiblePoints;
+      const el = document.getElementById('scatterLiveSummary');
+      if (!targetPoints.length) {
+        el.textContent = '0 plotted models in this filter';
+        return;
+      }
+      const avgRating = (targetPoints.reduce((s, p) => s + p.y, 0) / targetPoints.length).toFixed(2);
+      const avgPrice = Math.round(targetPoints.reduce((s, p) => s + p.x, 0) / targetPoints.length);
+      const prefix = state.selectedBrand !== 'ALL' ? `${displayBrandName(state.selectedBrand)}: ` : '';
+      el.textContent = `${prefix}${targetPoints.length} plotted models • Avg ₹${avgPrice.toLocaleString('en-IN')} • ${avgRating}★`;
+    }
+
+    function updateHistogramInspector() {
+      const activeHist = state.histMode === 'RAW' ? rawHistogram : logHistogram;
+      const box = document.getElementById('histBinInspector');
+      const badge = document.getElementById('histBinBadge');
+      if (state.selectedHistBin === null) {
+        box.firstElementChild.textContent = 'Tip: Click any histogram bar to inspect its exact share of plotted bins.';
+        badge.textContent = '';
+        return;
+      }
+      const label = activeHist.labels[state.selectedHistBin];
+      const count = activeHist.counts[state.selectedHistBin];
+      const total = activeHist.counts.reduce((a, b) => a + b, 0);
+      const pct = ((count / total) * 100).toFixed(1);
+      if (state.histMode === 'RAW') {
+        box.firstElementChild.textContent = `Selected Bin ${label}: ${count} phones (${pct}% of ${total} total binned phones).`;
+      } else {
+        const approxInr = Math.round(Math.pow(10, parseFloat(label))).toLocaleString('en-IN');
+        box.firstElementChild.textContent = `Log10 ≈ ${label} (~₹${approxInr}): ${count} phones (${pct}% of ${total} binned phones).`;
+      }
+      badge.textContent = `${pct}%`;
+    }
+
+    function updateTierBoxInspector() {
+      const title = document.getElementById('tierInspectorTitle');
+      const badge = document.getElementById('tierInspectorBadge');
+      const details = document.getElementById('tierInspectorDetails');
+
+      if (state.selectedTierBoxIdx === null) {
+        title.textContent = 'Click any quartile box above to inspect spread';
+        badge.textContent = '3.90 → 4.50 ★';
+        details.textContent = 'Cheapest 25% median is 3.90★ (IQR 0.40★) vs Most expensive 25% median 4.50★ (IQR 0.20★).';
+        return;
+      }
+      const d = priceTierQuartiles[state.selectedTierBoxIdx];
+      const iqr = (d.q3 - d.q1).toFixed(2);
+      title.textContent = `${d.label} Tier Breakdown`;
+      badge.textContent = `Median ${d.median.toFixed(2)} ★`;
+      details.textContent = `IQR: ${d.q1.toFixed(1)}–${d.q3.toFixed(1)}★ (width ${iqr}★) • Whiskers: ${d.minWhisker.toFixed(1)}–${d.maxWhisker.toFixed(1)}★ • Outliers: ${d.outliers.join(', ')}★`;
+    }
+
+    function updatePinnedModelUI() {
+      const bar = document.getElementById('pinnedModelBar');
+      const txt = document.getElementById('pinnedModelText');
+      if (!state.pinnedModel) {
+        bar.classList.add('hidden');
+        return;
+      }
+      bar.classList.remove('hidden');
+      txt.textContent = `Pinned Model: ${displayBrandName(state.pinnedModel.brand)} ${state.pinnedModel.model} — ₹${state.pinnedModel.x.toLocaleString('en-IN')} • ${state.pinnedModel.y.toFixed(1)} ★`;
+    }
+
+    function renderRangeTrackHTML(info, colorHex, labelTag) {
+      const minBound = 2.5;
+      const maxBound = 5.0;
+      const span = maxBound - minBound;
+      const toPct = (v) => Math.max(0, Math.min(100, ((v - minBound) / span) * 100));
+
+      const wLeft = toPct(info.minWhisker);
+      const wWidth = toPct(info.maxWhisker) - wLeft;
+      const qLeft = toPct(info.q1);
+      const qWidth = Math.max(2, toPct(info.q3) - qLeft);
+      const mLeft = toPct(info.medianRating);
+
+      const outlierDots = info.outliers.map(o =>
+        `<span title="Outlier: ${o.toFixed(1)}★" style="left:${toPct(o)}%" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2 h-2 rounded-full border-2 border-fkOrange bg-white dark:bg-slate-900"></span>`
+      ).join('');
+
+      return `
+        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+          <div class="flex items-center justify-between text-xs mb-1.5 tabular-nums">
+            <span class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:${colorHex}"></span>
+              ${displayBrandName(info.brand)}
+              ${labelTag ? `<span class="text-[10px] font-semibold text-slate-400">(${labelTag})</span>` : ''}
+            </span>
+            <span class="text-slate-600 dark:text-slate-300">
+              ₹${info.avgPrice.toLocaleString('en-IN')} • <strong>${info.medianRating.toFixed(1)}★</strong> (IQR ${(info.q3 - info.q1).toFixed(2)})
+            </span>
+          </div>
+          <div class="relative h-5 flex items-center">
+            <div class="w-full h-1 bg-slate-200 dark:bg-slate-700 rounded-full"></div>
+            <div style="left:${wLeft}%; width:${wWidth}%" class="absolute h-0.5 bg-slate-500 dark:bg-slate-400"></div>
+            <div style="left:${qLeft}%; width:${qWidth}%; background:${colorHex}" class="absolute h-3 rounded-sm opacity-90"></div>
+            <div style="left:${mLeft}%" class="absolute h-4 w-0.5 bg-fkAmber -translate-x-1/2 shadow"></div>
+            ${outlierDots}
+          </div>
+          <div class="flex justify-between text-[10px] text-slate-400 tabular-nums mt-0.5">
+            <span>2.5★</span><span>3.5★</span><span>4.5★</span><span>5.0★</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateBrandExplorer() {
+      const badge = document.getElementById('explorerBadge');
+      const title = document.getElementById('explorerTitle');
+      const desc = document.getElementById('explorerDesc');
+      const priceEl = document.getElementById('explorerPrice');
+      const medianEl = document.getElementById('explorerMedian');
+      const spreadEl = document.getElementById('explorerSpread');
+      const iqrEl = document.getElementById('explorerIqr');
+      const resetBtn = document.getElementById('resetFiltersBtn');
+      const visualContainer = document.getElementById('visualCompareContainer');
+
+      const hasAnyFilter = state.selectedBrand !== 'ALL' || state.compareBrand !== 'NONE' || state.scatterTier !== 'ALL' || state.selectedHistBin !== null || state.selectedTierBoxIdx !== null || state.pinnedModel !== null;
+      resetBtn.classList.toggle('hidden', !hasAnyFilter);
+
+      if (state.selectedBrand === 'ALL') {
+        badge.textContent = 'Market Overview';
+        title.textContent = 'All Top 10 Brands Portfolio';
+        desc.textContent = 'Select any brand from the top dropdown, quick pills, or chart bars to inspect its pricing tier, rating median, spread behavior, and compare head-to-head.';
+        priceEl.textContent = '₹28,630';
+        medianEl.textContent = '4.35 ★';
+        spreadEl.textContent = '2.0 – 4.9';
+        iqrEl.textContent = '10 Brands';
+
+        if (state.compareBrand !== 'NONE') {
+          const cmpInfo = brandStats.find(b => b.brand === state.compareBrand);
+          visualContainer.innerHTML = renderRangeTrackHTML(cmpInfo, '#7C3AED', 'Comparison');
+        } else {
+          visualContainer.innerHTML = `
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              Select a brand above (or click any chart bar) to visualize its rating range track and compare it with another brand.
+            </p>
+          `;
+        }
+      } else {
+        const info = brandStats.find(b => b.brand === state.selectedBrand);
+        const minVal = info.outliers.length ? Math.min(info.minWhisker, ...info.outliers) : info.minWhisker;
+        const iqrVal = (info.q3 - info.q1).toFixed(2);
+        const diff = info.avgPrice - MARKET_AVG_PRICE;
+        const diffPct = ((diff / MARKET_AVG_PRICE) * 100).toFixed(1);
+
+        badge.textContent = info.tier;
+        title.textContent = `${displayBrandName(info.brand)} Market Profile`;
+        desc.textContent = info.summary;
+        priceEl.textContent = `~₹${info.avgPrice.toLocaleString('en-IN')}`;
+        medianEl.textContent = `${info.medianRating.toFixed(1)} ★`;
+        spreadEl.textContent = `${minVal.toFixed(1)} – ${info.maxWhisker.toFixed(1)}`;
+        iqrEl.textContent = `${iqrVal}★ (${diff >= 0 ? '+' : ''}${diffPct}%)`;
+
+        let html = renderRangeTrackHTML(info, '#FB641B', 'Spotlight');
+        if (state.compareBrand !== 'NONE' && state.compareBrand !== state.selectedBrand) {
+          const cmpInfo = brandStats.find(b => b.brand === state.compareBrand);
+          const priceGap = info.avgPrice - cmpInfo.avgPrice;
+          const medGap = +(info.medianRating - cmpInfo.medianRating).toFixed(1);
+          html += renderRangeTrackHTML(cmpInfo, '#7C3AED', 'Compare');
+          html += `
+            <div class="px-3 py-2 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/70 dark:border-blue-900/50 text-[11px] text-slate-700 dark:text-slate-300 tabular-nums">
+              <strong>Delta (${displayBrandName(info.brand)} vs ${displayBrandName(cmpInfo.brand)}):</strong>
+              ${priceGap >= 0 ? '+' : '-'}₹${Math.abs(priceGap).toLocaleString('en-IN')} avg price •
+              ${medGap >= 0 ? '+' : ''}${medGap.toFixed(1)}★ median rating
+            </div>
+          `;
+        }
+        visualContainer.innerHTML = html;
+      }
+    }
+
+    function updateSpotlightBanner() {
+      const banner = document.getElementById('spotlightBanner');
+      if (state.selectedBrand === 'ALL') {
+        banner.classList.add('hidden');
+        return;
+      }
+      const info = brandStats.find(b => b.brand === state.selectedBrand);
+      document.getElementById('bannerBrandName').textContent = displayBrandName(info.brand);
+      document.getElementById('bannerBrandMeta').textContent =
+        `— Avg ~₹${info.avgPrice.toLocaleString('en-IN')} • Median ${info.medianRating.toFixed(1)}★ • IQR ${info.q1.toFixed(2)}–${info.q3.toFixed(2)}★ (${info.tier})`;
+      banner.classList.remove('hidden');
+    }
+
+    function renderBrandPills() {
+      const bar = document.getElementById('brandPillBar');
+      const brands = ['ALL', ...brandStats.map(b => b.brand)];
+      bar.innerHTML = brands.map(b => {
+        const label = b === 'ALL' ? 'All Top 10' : displayBrandName(b);
+        return `<button type="button" data-pill="${b}" class="brand-pill px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer"></button>`;
+      }).join('');
+
+      bar.querySelectorAll('.brand-pill').forEach(btn => {
+        const b = btn.getAttribute('data-pill');
+        btn.textContent = b === 'ALL' ? 'All Top 10' : displayBrandName(b);
+        btn.addEventListener('click', () => {
+          setBrandSpotlight(b === state.selectedBrand && b !== 'ALL' ? 'ALL' : b);
+        });
+      });
+      updateBrandPillsActive();
+    }
+
+    function updateBrandPillsActive() {
+      document.querySelectorAll('.brand-pill').forEach(btn => {
+        const b = btn.getAttribute('data-pill');
+        const active = b === state.selectedBrand;
+        if (active) {
+          btn.className = 'brand-pill px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer bg-fkBlue text-white shadow-sm';
+        } else {
+          btn.className = 'brand-pill px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+        }
+      });
+    }
+
+    function renderDataTables() {
+      const query = state.tableSearch.trim().toLowerCase();
+
+      // 1. Brand Scorecard Table
+      const enrichedBrands = brandStats
+        .map(b => ({ ...b, iqrWidth: +(b.q3 - b.q1).toFixed(2) }))
+        .filter(b => !query || b.brand.toLowerCase().includes(query) || b.tier.toLowerCase().includes(query));
+
+      const { col: bCol, dir: bDir } = state.brandTableSort;
+      enrichedBrands.sort((a, b) => bDir === 'DESC' ? b[bCol] - a[bCol] : a[bCol] - b[bCol]);
+
+      const brandsBody = document.getElementById('brandsTableBody');
+      brandsBody.innerHTML = enrichedBrands.map(b => {
+        const isSel = state.selectedBrand === b.brand;
+        const diff = b.avgPrice - MARKET_AVG_PRICE;
+        const diffLabel = `${diff >= 0 ? '+' : '-'}₹${Math.abs(diff).toLocaleString('en-IN')}`;
+        const diffColor = diff >= 0 ? 'text-blue-600 dark:text-blue-400' : 'text-emerald-600 dark:text-emerald-400';
+        return `
+          <tr data-rowbrand="${b.brand}" class="cursor-pointer transition ${isSel ? 'bg-orange-50/90 dark:bg-orange-950/30 font-semibold' : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'}">
+            <td class="py-2.5 px-3 font-bold text-slate-900 dark:text-white">${displayBrandName(b.brand)}</td>
+            <td class="py-2.5 px-3 text-slate-600 dark:text-slate-300">${b.tier}</td>
+            <td class="py-2.5 px-3 font-semibold text-slate-900 dark:text-white">₹${b.avgPrice.toLocaleString('en-IN')}</td>
+            <td class="py-2.5 px-3 font-medium ${diffColor}">${diffLabel}</td>
+            <td class="py-2.5 px-3 font-bold text-fkBlue dark:text-blue-400">${b.medianRating.toFixed(1)} ★</td>
+            <td class="py-2.5 px-3 text-slate-600 dark:text-slate-300">${b.q1.toFixed(2)} – ${b.q3.toFixed(2)}</td>
+            <td class="py-2.5 px-3 text-slate-700 dark:text-slate-200">${b.iqrWidth.toFixed(2)} ★</td>
+            <td class="py-2.5 px-3 text-slate-600 dark:text-slate-300">${b.minWhisker.toFixed(1)} – ${b.maxWhisker.toFixed(1)}</td>
+            <td class="py-2.5 px-3 text-fkOrange">${b.outliers.length ? b.outliers.join(', ') + ' ★' : '—'}</td>
+          </tr>
+        `;
+      }).join('');
+
+      brandsBody.querySelectorAll('tr').forEach(tr => {
+        tr.addEventListener('click', () => {
+          const b = tr.getAttribute('data-rowbrand');
+          setBrandSpotlight(state.selectedBrand === b ? 'ALL' : b);
+        });
+      });
+
+      // 2. Plotted Models Catalog Table
+      const filteredModels = scatterPoints.filter(p => {
+        if (state.selectedBrand !== 'ALL' && p.brand !== state.selectedBrand) return false;
+        if (state.scatterTier === 'Budget' && p.x >= 15000) return false;
+        if (state.scatterTier === 'Mid-Range' && (p.x < 15000 || p.x > 45000)) return false;
+        if (state.scatterTier === 'Flagship' && p.x <= 45000) return false;
+        if (query && !p.model.toLowerCase().includes(query) && !p.brand.toLowerCase().includes(query)) return false;
+        return true;
+      });
+
+      const { col: mCol, dir: mDir } = state.modelTableSort;
+      filteredModels.sort((a, b) => mDir === 'DESC' ? b[mCol] - a[mCol] : a[mCol] - b[mCol]);
+
+      document.getElementById('modelsCountLabel').textContent =
+        `Showing ${filteredModels.length} of ${scatterPoints.length} plotted phone models`;
+
+      const modelsBody = document.getElementById('modelsTableBody');
+      modelsBody.innerHTML = filteredModels.map((p, i) => {
+        const tierLabel = p.x < 15000 ? 'Budget (<₹15k)' : p.x <= 45000 ? 'Mid-Range' : 'Flagship (>₹45k)';
+        const tierCls = p.x < 15000
+          ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+          : p.x <= 45000
+            ? 'bg-blue-100 text-fkBlue dark:bg-blue-950/60 dark:text-blue-300'
+            : 'bg-purple-100 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300';
+        return `
+          <tr data-modelidx="${i}" class="cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+            <td class="py-2 px-3 font-semibold text-slate-800 dark:text-slate-200">${displayBrandName(p.brand)}</td>
+            <td class="py-2 px-3 text-slate-700 dark:text-slate-300">${p.model}</td>
+            <td class="py-2 px-3 font-semibold text-slate-900 dark:text-white">₹${p.x.toLocaleString('en-IN')}</td>
+            <td class="py-2 px-3 font-bold text-amber-600 dark:text-amber-400">${p.y.toFixed(1)} ★</td>
+            <td class="py-2 px-3"><span class="px-2 py-0.5 rounded-md text-[10px] font-semibold ${tierCls}">${tierLabel}</span></td>
+          </tr>
+        `;
+      }).join('');
+
+      modelsBody.querySelectorAll('tr').forEach(tr => {
+        tr.addEventListener('click', () => {
+          const pt = filteredModels[parseInt(tr.getAttribute('data-modelidx'), 10)];
+          state.pinnedModel = pt;
+          updatePinnedModelUI();
+          setBrandSpotlight(pt.brand);
+          flashElement('chart2Card');
+        });
+      });
+    }
+
+    function setBrandSpotlight(brand) {
+      state.selectedBrand = brand;
+      document.getElementById('brandSpotlight').value = brand;
+      updateAllVisuals();
+    }
+
+    function resetAllFilters() {
+      state.selectedBrand = 'ALL';
+      state.compareBrand = 'NONE';
+      state.scatterTier = 'ALL';
+      state.selectedHistBin = null;
+      state.selectedTierBoxIdx = null;
+      state.pinnedModel = null;
+      state.isolateBrandScatter = false;
+      state.tableSearch = '';
+
+      document.getElementById('brandSpotlight').value = 'ALL';
+      document.getElementById('compareBrandSelect').value = 'NONE';
+      document.getElementById('tableSearchInput').value = '';
+      document.getElementById('isolateBrandScatterBtn').textContent = 'Isolate Brand: Off';
+
+      document.querySelectorAll('.tier-btn').forEach(b => {
+        const isAll = b.getAttribute('data-tier') === 'ALL';
+        b.className = isAll
+          ? 'tier-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-fkBlue text-white transition cursor-pointer'
+          : 'tier-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer';
+      });
+
+      updateHistogramInspector();
+      updateTierBoxInspector();
+      updatePinnedModelUI();
+      updateAllVisuals();
+    }
+
+    // =========================================================================
+    // 6. EVENT LISTENERS
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      initCharts();
+
+      // Header Controls
+      document.getElementById('brandSpotlight').addEventListener('change', (e) => {
+        setBrandSpotlight(e.target.value);
+      });
+      document.getElementById('resetFiltersBtn').addEventListener('click', resetAllFilters);
+      document.getElementById('bannerClearBtn').addEventListener('click', () => setBrandSpotlight('ALL'));
+      document.getElementById('bannerJumpExplorer').addEventListener('click', () => flashElement('explorerSection'));
+      document.getElementById('printBtn').addEventListener('click', () => window.print());
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+        updateAllVisuals();
+      });
+
+      // KPI Click Interactions
+      document.getElementById('kpiCard1').addEventListener('click', () => {
+        setBrandSpotlight('Oneplus');
+        flashElement('chart1Card');
+      });
+      document.getElementById('kpiCard2').addEventListener('click', () => {
+        setBrandSpotlight('Ai+');
+        flashElement('chart1Card');
+      });
+      document.getElementById('kpiCard3').addEventListener('click', () => {
+        state.showTierTrend = true;
+        document.getElementById('toggleTierTrendBtn').textContent = 'Trend: On';
+        updateAllVisuals();
+        flashElement('chart3Card');
+      });
+      document.getElementById('kpiCard4').addEventListener('click', () => {
+        document.getElementById('logPriceBtn').click();
+        flashElement('chart4Card');
+      });
+
+      // Chart 1 Controls
+      const sortDescBtn = document.getElementById('sortDescBtn');
+      const sortAscBtn = document.getElementById('sortAscBtn');
+      sortDescBtn.addEventListener('click', () => {
+        state.brandSortOrder = 'DESC';
+        sortDescBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-fkBlue dark:text-blue-300 shadow-sm transition cursor-pointer';
+        sortAscBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition cursor-pointer';
+        updateAllVisuals();
+      });
+      sortAscBtn.addEventListener('click', () => {
+        state.brandSortOrder = 'ASC';
+        sortAscBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-fkBlue dark:text-blue-300 shadow-sm transition cursor-pointer';
+        sortDescBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition cursor-pointer';
+        updateAllVisuals();
+      });
+      document.getElementById('toggleMarketAvgBtn').addEventListener('click', (e) => {
+        state.showMarketAvg = !state.showMarketAvg;
+        e.target.textContent = state.showMarketAvg ? 'Avg Line: On' : 'Avg Line: Off';
+        updateAllVisuals();
+      });
+
+      // Chart 4 Histogram Controls
+      const rawPriceBtn = document.getElementById('rawPriceBtn');
+      const logPriceBtn = document.getElementById('logPriceBtn');
+      const histSubtitle = document.getElementById('histSubtitle');
+      const histFooterNote = document.getElementById('histFooterNote');
+
+      rawPriceBtn.addEventListener('click', () => {
+        state.histMode = 'RAW';
+        state.selectedHistBin = null;
+        rawPriceBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-fkBlue dark:text-blue-300 shadow-sm transition cursor-pointer';
+        logPriceBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition cursor-pointer';
+        histSubtitle.textContent = 'Heavy right-skew with entry-level spike (~161 phones in ₹0–₹6k bin)';
+        histFooterNote.textContent = 'Secondary smartphone mode: ₹15,000–₹25,000 (~115 phones/bin)';
+        updateHistogramInspector();
+        updateAllVisuals();
+      });
+
+      logPriceBtn.addEventListener('click', () => {
+        state.histMode = 'LOG';
+        state.selectedHistBin = null;
+        logPriceBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-purple-600 dark:text-purple-300 shadow-sm transition cursor-pointer';
+        rawPriceBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition cursor-pointer';
+        histSubtitle.textContent = 'Log10 transform reveals two distinct peaks: entry phones (3.05) & smartphones (4.40)';
+        histFooterNote.textContent = 'log10(3.05) ≈ ₹1,120 feature phones | log10(4.40) ≈ ₹25,100 smartphones';
+        updateHistogramInspector();
+        updateAllVisuals();
+      });
+
+      document.getElementById('toggleHistCalloutsBtn').addEventListener('click', (e) => {
+        state.showHistCallouts = !state.showHistCallouts;
+        e.target.textContent = state.showHistCallouts ? 'Peaks: On' : 'Peaks: Off';
+        updateAllVisuals();
+      });
+
+      // Chart 2 Scatter Controls
+      document.querySelectorAll('.tier-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.scatterTier = btn.getAttribute('data-tier');
+          document.querySelectorAll('.tier-btn').forEach(b => {
+            b.className = 'tier-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer';
+          });
+          btn.className = 'tier-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-fkBlue text-white transition cursor-pointer';
+          updateAllVisuals();
+        });
+      });
+
+      document.getElementById('toggleThresholdsBtn').addEventListener('click', (e) => {
+        state.showScatterThresholds = !state.showScatterThresholds;
+        e.target.textContent = state.showScatterThresholds ? '₹15k / ₹25k Zones: On' : '₹15k / ₹25k Zones: Off';
+        updateAllVisuals();
+      });
+
+      document.getElementById('isolateBrandScatterBtn').addEventListener('click', (e) => {
+        state.isolateBrandScatter = !state.isolateBrandScatter;
+        e.target.textContent = state.isolateBrandScatter ? 'Isolate Brand: On' : 'Isolate Brand: Off';
+        updateAllVisuals();
+      });
+
+      document.getElementById('clearPinnedModelBtn').addEventListener('click', () => {
+        state.pinnedModel = null;
+        updatePinnedModelUI();
+        updateAllVisuals();
+      });
+
+      // Chart 3 Controls
+      document.getElementById('toggleTierTrendBtn').addEventListener('click', (e) => {
+        state.showTierTrend = !state.showTierTrend;
+        e.target.textContent = state.showTierTrend ? 'Trend: On' : 'Trend: Off';
+        updateAllVisuals();
+      });
+
+      // Chart 5 Box Sort Controls
+      document.querySelectorAll('.boxsort-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.boxSortMode = btn.getAttribute('data-boxsort');
+          document.querySelectorAll('.boxsort-btn').forEach(b => {
+            b.className = 'boxsort-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition cursor-pointer';
+          });
+          btn.className = 'boxsort-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-fkBlue dark:text-blue-300 shadow-sm transition cursor-pointer';
+          updateAllVisuals();
+        });
+      });
+
+      // Compare Brand Dropdown
+      document.getElementById('compareBrandSelect').addEventListener('change', (e) => {
+        state.compareBrand = e.target.value;
+        updateAllVisuals();
+      });
+
+      // Interactive Takeaway Card Clicks
+      document.getElementById('insightBtn1').addEventListener('click', () => {
+        setBrandSpotlight('Samsung');
+        flashElement('chart5Card');
+      });
+      document.getElementById('insightBtn2').addEventListener('click', () => {
+        state.compareBrand = 'Oppo';
+        document.getElementById('compareBrandSelect').value = 'Oppo';
+        setBrandSpotlight('Oneplus');
+        flashElement('explorerSection');
+      });
+      document.getElementById('insightBtn3').addEventListener('click', () => {
+        state.showHistCallouts = true;
+        document.getElementById('toggleHistCalloutsBtn').textContent = 'Peaks: On';
+        logPriceBtn.click();
+        flashElement('chart4Card');
+      });
+      document.getElementById('insightBtn4').addEventListener('click', () => {
+        state.showScatterThresholds = true;
+        document.getElementById('toggleThresholdsBtn').textContent = '₹15k / ₹25k Zones: On';
+        updateAllVisuals();
+        flashElement('chart2Card');
+      });
+
+      // Data Explorer Tabs, Search, Sorting & CSV Export
+      const tabBrandsBtn = document.getElementById('tabBrandsBtn');
+      const tabModelsBtn = document.getElementById('tabModelsBtn');
+      const brandsPanel = document.getElementById('brandsTablePanel');
+      const modelsPanel = document.getElementById('modelsTablePanel');
+
+      tabBrandsBtn.addEventListener('click', () => {
+        state.activeTableTab = 'BRANDS';
+        tabBrandsBtn.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-fkBlue dark:text-blue-300 shadow-sm transition cursor-pointer';
+        tabModelsBtn.className = 'px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition cursor-pointer';
+        brandsPanel.classList.remove('hidden');
+        modelsPanel.classList.add('hidden');
+      });
+
+      tabModelsBtn.addEventListener('click', () => {
+        state.activeTableTab = 'MODELS';
+        tabModelsBtn.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-fkBlue dark:text-blue-300 shadow-sm transition cursor-pointer';
+        tabBrandsBtn.className = 'px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition cursor-pointer';
+        modelsPanel.classList.remove('hidden');
+        brandsPanel.classList.add('hidden');
+      });
+
+      document.getElementById('tableSearchInput').addEventListener('input', (e) => {
+        state.tableSearch = e.target.value;
+        renderDataTables();
+      });
+
+      document.querySelectorAll('[data-sortcol]').forEach(th => {
+        th.addEventListener('click', () => {
+          const col = th.getAttribute('data-sortcol');
+          if (state.brandTableSort.col === col) {
+            state.brandTableSort.dir = state.brandTableSort.dir === 'DESC' ? 'ASC' : 'DESC';
+          } else {
+            state.brandTableSort.col = col;
+            state.brandTableSort.dir = col === 'iqrWidth' ? 'ASC' : 'DESC';
+          }
+          renderDataTables();
+        });
+      });
+
+      document.querySelectorAll('[data-modelsort]').forEach(th => {
+        th.addEventListener('click', () => {
+          const col = th.getAttribute('data-modelsort');
+          if (state.modelTableSort.col === col) {
+            state.modelTableSort.dir = state.modelTableSort.dir === 'DESC' ? 'ASC' : 'DESC';
+          } else {
+            state.modelTableSort.col = col;
+            state.modelTableSort.dir = 'DESC';
+          }
+          renderDataTables();
+        });
+      });
+
+      document.getElementById('exportCsvBtn').addEventListener('click', () => {
+        let csvContent = '';
+        let filename = '';
+        if (state.activeTableTab === 'BRANDS') {
+          filename = 'flipkart_top10_brands_scorecard.csv';
+          csvContent = 'Brand,Tier,Avg_Price_INR,Median_Rating,Q1,Q3,IQR_Width,Min_Whisker,Max_Whisker,Outliers\n' +
+            brandStats.map(b => [
+              displayBrandName(b.brand),
+              `"${b.tier}"`,
+              b.avgPrice,
+              b.medianRating,
+              b.q1,
+              b.q3,
+              (b.q3 - b.q1).toFixed(2),
+              b.minWhisker,
+              b.maxWhisker,
+              `"${b.outliers.join('; ')}"`
+            ].join(',')).join('\n');
+        } else {
+          filename = 'flipkart_plotted_models.csv';
+          csvContent = 'Brand,Model,Selling_Price_INR,Rating\n' +
+            scatterPoints.map(p => [
+              displayBrandName(p.brand),
+              `"${p.model}"`,
+              p.x,
+              p.y
+            ].join(',')).join('\n');
+        }
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.setAttribute('download', filename);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      });
+    });
+  </script>
+</body>
+</html>
