@@ -1,0 +1,2 @@
+cd "c:\Users\HP\OneDrive\Desktop\ai_data_analyst"
+python -m streamlit run app.py

@@ -1,0 +1,1001 @@
+order_id,order_date,customer_id,region,product,category,quantity,unit_price,discount_pct,payment_method,revenue
+100001,2026-03-18,CUST-0264,South,Laptop,Electronics,4.0,21.77,0.3,Bank Transfer,60.96
+100002,2026-02-07,CUST-0019,North,Blender,N/A,9.0,343.09,0.1,Bank Transfer,2779.03
+100003,2025-11-01,CUST-0120,South,Coffee Maker,Kitchen,1.0,475.5,0.3,PayPal,332.85
+100004,2026-04-29,CUST-0138,South,Standing Desk,Furniture,5.0,415.43,0.15,PayPal,1765.58
+100005,2025-03-12,CUST-0240,North,Standing Desk,Furniture,9.0,142.21,0.1,Cash,1151.9
+100006,2026-05-18,CUST-0039,West,Notebook,Stationery,10.0,31.4,0.0,Cash,314.0
+100007,2026-04-10,CUST-0131,North,Laptop,Electronics,3.0,470.47,0.15,PayPal,1199.7
+100008,2025-10-02,CUST-0046,West,Coffee Maker,Kitchen,7.0,468.85,0.2,Credit Card,2625.56
+100009,2026-02-05,CUST-0237,North,Headphones,Electronics,2.0,268.55,0.3,PayPal,375.97
+100010,2025-10-12,CUST-0190,South,Laptop,Electronics,2.0,322.95,0.2,Bank Transfer,516.72
+100011,2025-05-27,CUST-0150,West,Bookshelf,Furniture,4.0,233.99,0.0,Bank Transfer,935.96
+100012,2026-03-13,CUST-0118,North,Pen Set,Stationery,9.0,212.78,0.15,Credit Card,1627.77
+100013,2025-05-15,CUST-0046,East,Blender,Kitchen,7.0,64.13,0.2,Credit Card,359.13
+100014,2025-06-21,CUST-0277,North,Blender,Kitchen,5.0,52.89,0.1,PayPal,238.0
+100015,2025-10-11,CUST-0195,West,Blender,Kitchen,3.0,120.2,0.1,Cash,324.54
+100016,2026-04-03,CUST-0096,West,Blender,Kitchen,2.0,419.14,0.25,Credit Card,628.71
+100017,2025-07-29,CUST-0125,North,Bookshelf,Furniture,3.0,77.19,0.15,PayPal,196.83
+100018,2025-09-27,CUST-0218,East,Monitor,Electronics,2.0,117.22,0.2,Credit Card,187.55
+100019,2025-01-23,,North,Notebook,Stationery,2.0,276.56,0.1,Credit Card,497.81
+100020,2025-03-05,CUST-0139,North,Standing Desk,Furniture,7.0,111.49,0.05,Bank Transfer,741.41
+100021,2025-01-31,CUST-0091,West,Bookshelf,Furniture,2.0,85.79,0.15,PayPal,145.84
+100022,2025-02-09,CUST-0198,East,Desk Chair,Furniture,1.0,283.84,0.3,PayPal,198.69
+100023,2026-04-20,CUST-0198,West,Monitor,Electronics,6.0,187.21,0.15,Cash,954.77
+100024,2026-04-05,CUST-0180,East,Pen Set,Stationery,3.0,314.95,0.2,Credit Card,755.88
+100025,2026-03-25,CUST-0022,West,Blender,Kitchen,-5.0,456.54,0.0,Credit Card,-2282.7
+100026,2025-01-31,CUST-0142,North,Coffee Maker,Kitchen,2.0,79.74,0.3,Cash,111.64
+100027,2025-02-12,CUST-0185,East,Standing Desk,Furniture,3.0,457.15,0.0,Bank Transfer,1371.45
+100028,2025-06-03,CUST-0286,North,Notebook,Stationery,5.0,451.73,0.3,Credit Card,1581.06
+100029,2025-11-05,CUST-0158,East,Bookshelf,Furniture,7.0,415.4,0.1,PayPal,2617.02
+100030,2025-07-02,CUST-0103,South,Standing Desk,Furniture,5.0,317.49,0.3,,1111.21
+100031,2025-09-24,CUST-0167,North,Standing Desk,Furniture,6.0,311.97,0.3,PayPal,1310.27
+100032,2025-04-05,CUST-0054,West,Headphones,Electronics,6.0,321.41,0.25,Bank Transfer,1446.34
+100033,2026-02-04,CUST-0028,North,Laptop,Electronics,3.0,346.8,0.3,Bank Transfer,728.28
+100034,2025-06-21,CUST-0204,East,Bookshelf,Furniture,3.0,13.16,0.15,PayPal,33.56
+100035,2025-02-06,CUST-0296,East,Notebook,Stationery,5.0,479.26,0.25,Cash,1797.22
+100036,2026-02-10,CUST-0254,South,Laptop,Electronics,1.0,294.87,0.0,PayPal,294.87
+100037,2026-05-08,CUST-0176,South,Notebook,Stationery,7.0,-36.74,0.0,Cash,-257.18
+100038,2025-01-09,CUST-0013,East,Notebook,Stationery,7.0,191.75,0.15,Credit Card,1140.91
+100039,2025-08-27,CUST-0297,West,Headphones,Electronics,4.0,11.14,0.25,PayPal,33.42
+100040,2026-03-28,CUST-0135,East,Coffee Maker,Kitchen,4.0,257.32,0.25,Bank Transfer,771.96
+100041,2026-01-21,CUST-0087,West,Monitor,Electronics,4.0,256.06,0.15,Cash,870.6
+100042,2026-04-13,CUST-0268,West,Blender,Kitchen,7.0,221.31,0.15,Credit Card,1316.79
+100043,2025-08-15,CUST-0224,West,Blender,Kitchen,8.0,173.16,0.15,Cash,1177.49
+100044,2025-07-23,CUST-0225,North,Desk Chair,Furniture,2.0,128.66,0.25,Credit Card,192.99
+100045,2026-01-23,CUST-0084,East,Laptop,Electronics,5.0,266.13,0.25,PayPal,997.99
+100046,2025-03-25,CUST-0298,South,Pen Set,Stationery,1.0,190.76,0.0,PayPal,190.76
+100047,2025-05-11,CUST-0136,North,Standing Desk,Furniture,5.0,485.12,0.15,PayPal,2061.76
+100048,2025-11-25,CUST-0160,South,Notebook,Stationery,3.0,90.6,0.1,Cash,244.62
+100049,2025-12-31,CUST-0226,East,Coffee Maker,Kitchen,4.0,163.23,0.25,,489.69
+100050,2025-03-07,CUST-0198,North,Blender,Kitchen,5.0,150.51,0.15,Cash,639.67
+100051,2025-10-05,CUST-0052,South,Blender,Kitchen,4.0,273.94,0.3,PayPal,767.03
+100052,2025-07-19,CUST-0091,East,Monitor,Electronics,4.0,252.14,0.1,Cash,907.7
+100053,2025-10-01,CUST-0109,South,Desk Chair,Furniture,8.0,323.65,0.2,PayPal,2071.36
+100054,2026-06-08,CUST-0285,West,Standing Desk,Furniture,9.0,475.25,0.0,Bank Transfer,4277.25
+100055,2025-02-11,CUST-0215,South,Standing Desk,Furniture,1.0,146.18,0.3,Bank Transfer,102.33
+100056,2026-06-28,CUST-0110,West,Laptop,Electronics,4.0,347.92,0.0,Bank Transfer,1391.68
+100057,2025-09-03,CUST-0221,South,Bookshelf,Furniture,9.0,17.39,0.1,Bank Transfer,140.86
+100058,2026-02-26,CUST-0222,East,Monitor,Electronics,6.0,134.88,0.25,PayPal,606.96
+100059,2025-08-20,CUST-0119,West,Blender,Kitchen,3.0,234.54,0.3,Bank Transfer,492.53
+100060,2025-06-19,CUST-0121,West,Coffee Maker,Kitchen,6.0,20.34,0.1,Cash,109.84
+100061,2026-02-25,CUST-0269,East,Pen Set,Stationery,2.0,310.75,0.1,PayPal,559.35
+100062,2026-01-11,CUST-0169,West,Blender,Kitchen,1.0,340.76,0.0,Bank Transfer,340.76
+100063,2025-03-20,CUST-0045,West,Desk Chair,Furniture,7.0,374.63,0.3,Credit Card,1835.69
+100064,2026-01-21,CUST-0216,East,Pen Set,Stationery,6.0,260.7,0.0,PayPal,1564.2
+100065,2026-02-16,CUST-0177,North,Standing Desk,Furniture,8.0,303.95,0.0,Cash,2431.6
+100066,2025-07-31,CUST-0153,North,Desk Chair,Furniture,4.0,201.05,0.1,Bank Transfer,723.78
+100067,2026-05-21,CUST-0218,South,Pen Set,Stationery,9.0,25.42,0.0,Credit Card,228.78
+100068,2025-12-16,CUST-0273,North,Desk Chair,Furniture,5.0,54.48,0.0,Bank Transfer,272.4
+100069,2025-07-02,CUST-0100,East,Laptop,Electronics,8.0,329.22,0.2,Cash,2107.01
+100070,2025-01-06,CUST-0126,East,Standing Desk,N/A,2.0,497.8,0.2,Credit Card,796.48
+100071,2026-01-04,CUST-0057,West,Blender,Kitchen,1.0,12.82,0.05,Credit Card,12.18
+100072,2025-04-25,CUST-0195,West,Monitor,Electronics,8.0,281.0,0.25,PayPal,1686.0
+100073,2026-02-18,CUST-0121,East,Standing Desk,Furniture,9.0,376.75,0.15,Bank Transfer,
+100074,2025-10-14,CUST-0103,South,Monitor,Electronics,10.0,414.25,0.0,PayPal,4142.5
+100075,2025-09-12,CUST-0209,North,Coffee Maker,Kitchen,4.0,274.88,0.2,Cash,879.62
+100076,2027-11-23,CUST-0123,North,Standing Desk,Furniture,1.0,311.86,0.15,Cash,265.08
+100077,2026-01-24,CUST-0140,East,Desk Chair,Furniture,10.0,349.88,0.25,Bank Transfer,2624.1
+100078,2025-04-01,CUST-0133,South,Headphones,Electronics,7.0,430.19,0.0,PayPal,3011.33
+100079,2025-08-17,CUST-0078,East,Bookshelf,Furniture,9999.0,65.53,0.0,Credit Card,655234.47
+100080,2026-04-02,CUST-0038,West,Coffee Maker,Kitchen,8.0,463.46,0.05,Cash,3522.3
+100081,2026-05-18,CUST-0249,West,Pen Set,Stationery,10.0,17.88,0.05,Cash,169.86
+100082,2026-06-25,CUST-0028,South,Standing Desk,Furniture,3.0,418.92,0.3,PayPal,879.73
+100083,2026-06-08,CUST-0098,West,Monitor,Electronics,8.0,42.99,0.2,Bank Transfer,275.14
+100084,2025-10-31,CUST-0201,East,Notebook,Stationery,8.0,101.34,0.15,Cash,689.11
+100085,2025-04-20,CUST-0040,,Coffee Maker,Kitchen,6.0,6.93,0.15,Bank Transfer,35.34
+100086,2026-04-04,CUST-0197,West,Blender,Kitchen,7.0,225.4,0.3,Credit Card,1104.46
+100087,2026-03-14,CUST-0220,East,Laptop,Electronics,3.0,170.51,0.1,Bank Transfer,460.38
+100088,2026-06-25,CUST-0199,East,Desk Chair,Furniture,10.0,87.17,0.0,Cash,871.7
+100089,2025-12-22,CUST-0092,East,Blender,Kitchen,10.0,228.29,0.0,Cash,2282.9
+100090,2025-03-19,CUST-0006,West,Notebook,Stationery,10.0,204.17,0.05,PayPal,1939.61
+100091,2025-10-02,CUST-0267,West,Standing Desk,Furniture,8.0,384.99,0.2,Bank Transfer,2463.94
+100092,2025-09-02,CUST-0098,West,Notebook,Stationery,1.0,447.1,0.1,PayPal,402.39
+100093,2026-04-06,CUST-0242,North,Notebook,Stationery,4.0,328.02,0.1,Bank Transfer,1180.87
+100094,2025-08-03,CUST-0060,East,Desk Chair,Furniture,5.0,66.58,0.1,Credit Card,299.61
+100095,2025-06-29,CUST-0049,South,Notebook,Stationery,10.0,151.22,0.3,PayPal,1058.54
+100096,2025-02-13,CUST-0234,South,Headphones,Electronics,6.0,457.09,0.3,PayPal,1919.78
+100097,2026-04-02,CUST-0282,East,Headphones,Electronics,6.0,48.92,0.0,PayPal,293.52
+100098,2026-02-17,CUST-0259,West,Coffee Maker,Kitchen,2.0,206.39,0.0,PayPal,412.78
+100099,2025-01-23,CUST-0226,East,Coffee Maker,Kitchen,8.0,471.54,0.0,Credit Card,3772.32
+100100,2025-08-25,CUST-0075,West,Monitor,Electronics,4.0,475.58,0.25,Bank Transfer,1426.74
+100101,2025-09-19,CUST-0274,West,Notebook,Stationery,1.0,208.55,0.1,PayPal,187.7
+100102,2025-09-14,CUST-0201,East,Monitor,Electronics,10.0,335.36,0.25,Cash,2515.2
+100103,2026-05-17,CUST-0052,East,Notebook,Stationery,2.0,231.09,0.2,Credit Card,369.74
+100104,2025-03-24,CUST-0039,West,Laptop,Electronics,1.0,377.96,0.15,Bank Transfer,321.27
+100105,2025-06-17,CUST-0262,North,Blender,Kitchen,1.0,20.63,0.05,Credit Card,19.6
+100106,2025-04-09,CUST-0083,West,Blender,Kitchen,5.0,76.36,0.05,Bank Transfer,362.71
+100107,2025-05-14,CUST-0230,South,Blender,Kitchen,2.0,309.03,0.0,PayPal,618.06
+100108,2026-05-11,CUST-0042,West,Coffee Maker,Kitchen,9.0,120.11,0.15,PayPal,918.84
+100109,2026-05-29,CUST-0085,South,Standing Desk,Furniture,6.0,334.7,0.05,Bank Transfer,1907.79
+100110,2025-01-25,CUST-0086,East,Blender,Kitchen,4.0,178.86,0.05,Cash,679.67
+100111,2025-12-12,CUST-0085,North,Headphones,Electronics,1.0,443.89,0.0,PayPal,443.89
+100112,2025-05-08,CUST-0203,South,Blender,Kitchen,5.0,410.53,0.25,Cash,1539.49
+100113,2025-04-16,CUST-0275,East,Bookshelf,Furniture,2.0,248.95,0.3,Credit Card,348.53
+100114,2025-06-09,CUST-0274,South,Standing Desk,Furniture,10.0,,0.1,PayPal,
+100115,2025-04-17,CUST-0223,West,Bookshelf,Furniture,3.0,139.21,0.15,PayPal,354.99
+100116,2025-09-25,CUST-0061,West,Bookshelf,Furniture,5.0,249.66,0.3,Cash,873.81
+100117,2026-06-28,CUST-0289,North,Laptop,Electronics,1.0,102.75,0.15,Credit Card,87.34
+100118,2025-11-17,CUST-0163,North,Monitor,Electronics,2.0,431.14,0.15,PayPal,732.94
+100119,2026-01-30,CUST-0164,East,Headphones,Electronics,3.0,412.42,0.1,PayPal,1113.53
+100120,2025-09-27,CUST-0211,South,Monitor,Electronics,1.0,451.56,0.15,Cash,383.83
+100121,2025-01-08,CUST-0231,North,Standing Desk,Furniture,8.0,439.35,0.15,PayPal,2987.58
+100122,2025-02-15,CUST-0286,South,Coffee Maker,Kitchen,10.0,,0.2,Cash,
+100123,2025-05-27,CUST-0175,West,Coffee Maker,Kitchen,10.0,118.03,0.15,Bank Transfer,1003.25
+100124,2025-05-14,CUST-0184,North,Standing Desk,Furniture,3.0,466.25,0.15,Bank Transfer,1188.94
+100125,2026-04-04,CUST-0224,West,Notebook,Stationery,,287.75,0.0,Cash,
+100126,2026-04-06,CUST-0077,South,Bookshelf,Furniture,6.0,214.14,0.3,Credit Card,899.39
+100127,2026-04-12,CUST-0093,South,Laptop,Electronics,1.0,282.39,0.3,PayPal,197.67
+100128,2025-12-15,CUST-0188,South,Blender,Kitchen,1.0,174.59,0.0,Bank Transfer,174.59
+100129,2025-10-31,CUST-0020,North,Bookshelf,Furniture,6.0,147.83,0.05,Credit Card,842.63
+100130,2025-12-21,CUST-0097,South,Coffee Maker,Kitchen,5.0,124.45,0.3,Credit Card,435.58
+100131,2025-08-11,CUST-0216,West,Bookshelf,Furniture,1.0,45.8,0.05,Credit Card,43.51
+100132,2026-01-01,CUST-0293,West,Bookshelf,Furniture,10.0,250.8,0.25,Cash,1881.0
+100133,2026-03-10,CUST-0156,South,Laptop,Electronics,8.0,444.44,0.25,Bank Transfer,2666.64
+100134,2026-02-21,CUST-0120,East,Bookshelf,Furniture,6.0,316.93,0.25,PayPal,1426.18
+100135,2025-12-02,CUST-0133,North,Blender,Kitchen,10.0,262.88,0.0,Bank Transfer,2628.8
+100136,2025-02-01,CUST-0206,East,Desk Chair,Furniture,10.0,217.15,0.1,Bank Transfer,1954.35
+100137,2026-01-31,CUST-0164,North,Coffee Maker,Kitchen,10.0,234.88,0.15,Cash,1996.48
+100138,2025-07-20,CUST-0007,West,Laptop,Electronics,3.0,108.59,0.25,Cash,244.33
+100139,2026-02-11,CUST-0162,West,Desk Chair,Furniture,9.0,412.35,0.0,Cash,3711.15
+100140,2025-10-22,CUST-0121,West,Standing Desk,Furniture,6.0,103.2,0.05,Credit Card,588.24
+100141,2026-04-27,CUST-0211,West,Pen Set,Stationery,8.0,359.73,0.0,Cash,2877.84
+100142,2025-07-04,CUST-0263,West,Headphones,Electronics,9.0,381.19,0.25,PayPal,2573.03
+100143,2026-05-24,CUST-0289,West,Headphones,Electronics,2.0,289.56,0.3,PayPal,405.38
+100144,2026-04-07,CUST-0184,North,Standing Desk,Furniture,5.0,432.15,0.0,Bank Transfer,2160.75
+100145,2025-06-30,CUST-0109,South,Pen Set,Stationery,2.0,149.07,0.0,Bank Transfer,298.14
+100146,2025-09-21,CUST-0134,North,Notebook,Stationery,3.0,441.4,0.05,PayPal,1257.99
+100147,2025-10-18,CUST-0053,North,Laptop,Electronics,5.0,366.06,0.3,Cash,1281.21
+100148,2026-02-24,CUST-0281,South,Headphones,Electronics,9.0,400.38,0.1,Credit Card,3243.08
+100149,2026-01-12,CUST-0255,South,Notebook,Stationery,9.0,333.97,0.05,Credit Card,2855.44
+100150,2026-04-11,CUST-0257,East,Laptop,Electronics,4.0,423.94,0.05,Credit Card,1610.97
+100151,2025-07-21,CUST-0099,North,Notebook,Stationery,4.0,496.58,0.15,Cash,1688.37
+100152,2025-10-03,CUST-0097,East,Headphones,Electronics,6.0,212.98,0.1,PayPal,1150.09
+100153,2025-08-24,CUST-0257,East,Pen Set,Stationery,10.0,407.89,0.0,PayPal,4078.9
+100154,2026-05-12,CUST-0164,South,Headphones,Electronics,10.0,373.57,0.25,Bank Transfer,2801.77
+100155,2025-06-16,CUST-0212,East,Standing Desk,Furniture,3.0,229.17,0.1,PayPal,618.76
+100156,2025-11-17,CUST-0147,South,Coffee Maker,Kitchen,2.0,463.84,0.05,?,881.3
+100157,2025-03-07,CUST-0133,South,Monitor,Electronics,8.0,200.24,0.2,Credit Card,1281.54
+100158,2026-04-10,CUST-0190,South,Bookshelf,Furniture,4.0,284.91,0.2,Credit Card,911.71
+100159,2025-07-29,CUST-0244,North,Bookshelf,Furniture,2.0,57.44,0.0,Cash,114.88
+100160,2025-07-05,CUST-0101,South,Blender,Kitchen,1.0,116.76,0.0,PayPal,116.76
+100161,2025-11-15,CUST-0243,East,Pen Set,Stationery,5.0,421.14,0.0,Credit Card,2105.7
+100162,2025-09-30,CUST-0074,South,Coffee Maker,Kitchen,4.0,201.29,0.25,PayPal,603.87
+100163,2026-04-08,CUST-0121,East,Standing Desk,Furniture,6.0,200.07,0.2,PayPal,960.34
+100164,2025-10-18,CUST-0274,West,Standing Desk,Furniture,3.0,126.76,0.25,PayPal,285.21
+100165,2025-10-10,CUST-0287,East,Standing Desk,Furniture,8.0,248.35,0.2,PayPal,1589.44
+100166,2025-02-27,CUST-0278,West,Notebook,Stationery,7.0,403.88,0.1,Bank Transfer,2544.44
+100167,2025-01-12,CUST-0095,North,Desk Chair,Furniture,5.0,448.11,0.15,Credit Card,1904.47
+100168,2025-08-06,CUST-0253,West,Monitor,Electronics,2.0,39.71,0.2,PayPal,63.54
+100169,2026-06-30,CUST-0281,South,Desk Chair,Furniture,6.0,289.54,0.1,PayPal,1563.52
+100170,2026-05-16,CUST-0294,North,Laptop,Electronics,7.0,236.3,0.3,Bank Transfer,1157.87
+100171,2025-12-10,CUST-0007,North,Monitor,Electronics,4.0,309.07,0.3,Cash,865.4
+100172,2025-12-11,CUST-0224,South,Laptop,Electronics,3.0,226.4,0.25,Cash,509.4
+100173,2025-08-02,CUST-0300,West,Blender,Kitchen,6.0,202.33,0.3,PayPal,849.79
+100174,2025-04-07,CUST-0230,West,Blender,Kitchen,4.0,238.58,0.1,Bank Transfer,858.89
+100175,2025-01-05,CUST-0070,South,Coffee Maker,Kitchen,5.0,293.09,0.0,Credit Card,1465.45
+100176,2025-07-05,CUST-0229,North,Standing Desk,Furniture,4.0,252.99,0.1,Bank Transfer,910.76
+100177,2025-06-22,CUST-0032,North,Blender,Kitchen,4.0,238.71,0.2,Credit Card,763.87
+100178,2025-04-15,CUST-0145,West,Monitor,Electronics,8.0,409.83,0.25,Credit Card,2458.98
+100179,2025-05-22,CUST-0188,East,Pen Set,Stationery,5.0,374.1,0.1,Bank Transfer,1683.45
+100180,2025-01-14,CUST-0137,East,Bookshelf,Furniture,5.0,173.98,0.05,Credit Card,826.4
+100181,2025-11-28,CUST-0210,East,Pen Set,Stationery,7.0,401.29,0.1,PayPal,2528.13
+100182,2026-05-22,CUST-0073,East,Monitor,Electronics,4.0,427.56,0.25,Credit Card,1282.68
+100183,2026-01-13,CUST-0182,North,Standing Desk,Furniture,2.0,80.98,0.0,Bank Transfer,161.96
+100184,2025-09-02,CUST-0194,East,Coffee Maker,Kitchen,9.0,293.43,0.05,Cash,
+100185,2025-08-18,CUST-0191,North,Standing Desk,Furniture,1.0,146.23,0.0,Bank Transfer,146.23
+100186,2025-06-17,CUST-0087,South,Standing Desk,Furniture,6.0,370.89,0.25,Cash,1669.0
+100187,2025-03-19,CUST-0092,South,Monitor,Electronics,3.0,123.2,0.1,,332.64
+100188,2025-11-23,CUST-0078,West,Desk Chair,Furniture,,337.34,0.0,Credit Card,
+100189,2025-11-06,CUST-0139,East,Headphones,Electronics,1.0,131.29,0.05,Credit Card,124.73
+100190,2025-01-04,CUST-0176,South,Desk Chair,Furniture,10.0,258.02,0.0,Credit Card,2580.2
+100191,2025-08-15,CUST-0109,East,Coffee Maker,Kitchen,5.0,474.58,0.1,Credit Card,2135.61
+100192,2025-06-01,CUST-0123,North,Coffee Maker,Kitchen,4.0,193.75,0.3,PayPal,542.5
+100193,2025-04-03,CUST-0086,North,Coffee Maker,Kitchen,8.0,438.49,0.15,Credit Card,2981.73
+100194,2026-01-19,CUST-0066,East,Desk Chair,Furniture,1.0,493.54,0.25,Bank Transfer,370.16
+100195,2025-10-15,CUST-0198,North,Pen Set,Stationery,6.0,438.05,0.2,Credit Card,2102.64
+100196,2025-12-13,CUST-0245,East,Laptop,Electronics,5.0,87.1,0.3,Bank Transfer,304.85
+100197,2026-01-25,CUST-0088,East,Desk Chair,Furniture,6.0,410.73,0.05,PayPal,2341.16
+100198,2026-06-21,CUST-0259,South,Monitor,Electronics,2.0,20.91,0.3,Bank Transfer,29.27
+100199,2026-03-15,CUST-0172,South,Desk Chair,Furniture,10.0,199.68,0.0,Bank Transfer,1996.8
+100200,2025-12-05,CUST-0051,West,Pen Set,Stationery,3.0,436.01,0.1,Cash,1177.23
+100201,2026-04-25,CUST-0110,South,Desk Chair,Furniture,7.0,345.93,0.2,PayPal,1937.21
+100202,2025-09-18,CUST-0003,South,Pen Set,Stationery,8.0,268.71,0.05,PayPal,2042.2
+100203,2026-06-22,CUST-0012,South,Standing Desk,Furniture,4.0,196.99,0.05,Bank Transfer,748.56
+100204,2026-02-20,CUST-0101,East,Coffee Maker,Kitchen,2.0,407.09,0.0,Bank Transfer,814.18
+100205,2025-12-22,CUST-0137,N/A,Standing Desk,Furniture,3.0,356.23,0.0,PayPal,1068.69
+100206,2026-05-09,CUST-0240,North,Headphones,Electronics,9.0,236.86,0.15,Bank Transfer,1811.98
+100207,2025-10-09,CUST-0041,South,Blender,Kitchen,10.0,446.78,0.3,PayPal,3127.46
+100208,2026-01-29,CUST-0252,South,Pen Set,Stationery,10.0,118.82,0.0,PayPal,1188.2
+100209,2025-06-05,CUST-0071,West,Headphones,Electronics,3.0,89.34,0.1,PayPal,241.22
+100210,2026-06-10,CUST-0042,East,Blender,Kitchen,7.0,323.19,0.3,Cash,1583.63
+100211,2025-12-07,CUST-0210,South,Headphones,Electronics,2.0,486.14,0.25,Bank Transfer,729.21
+100212,2026-03-03,CUST-0233,West,Blender,Kitchen,8.0,-170.49,0.0,Credit Card,-1363.92
+100213,2025-09-09,CUST-0182,West,Blender,Kitchen,5.0,128.59,0.15,Cash,546.51
+100214,2026-04-19,CUST-0035,South,Standing Desk,Furniture,8.0,74.05,0.0,Bank Transfer,592.4
+100429,2025-05-26,CUST-0227,South,Laptop,Electronics,8.0,185.77,0.3,Bank Transfer,1040.31
+100216,2025-03-04,CUST-0118,West,Headphones,Electronics,10.0,117.07,0.0,Bank Transfer,1170.7
+100217,2025-10-04,CUST-0136,East,Laptop,Electronics,5.0,254.07,0.15,Bank Transfer,1079.8
+100218,2026-02-04,CUST-0300,West,Laptop,Electronics,4.0,495.48,0.0,Cash,1981.92
+100219,2026-03-18,CUST-0086,South,Standing Desk,Furniture,6.0,11.01,0.05,PayPal,62.76
+100220,2025-08-29,CUST-0058,West,Pen Set,Stationery,2.0,280.46,0.0,Bank Transfer,560.92
+100221,2025-12-21,CUST-0284,North,Monitor,Electronics,2.0,258.58,0.05,PayPal,491.3
+100222,2025-10-29,CUST-0047,West,Standing Desk,Furniture,6.0,404.69,0.2,PayPal,1942.51
+100223,2026-06-09,CUST-0008,South,Blender,Kitchen,9.0,180.86,0.1,Bank Transfer,1464.97
+100224,2025-12-24,CUST-0127,South,Headphones,Electronics,6.0,208.12,0.05,Cash,1186.28
+100225,2025-08-16,CUST-0121,North,Blender,Kitchen,8.0,88.13,0.15,Cash,599.28
+100226,2026-06-14,CUST-0186,South,Desk Chair,Furniture,2.0,371.7,0.15,Cash,631.89
+100227,2025-02-28,CUST-0264,North,Notebook,Stationery,5.0,393.43,0.0,Bank Transfer,1967.15
+100228,2026-06-22,CUST-0280,West,Bookshelf,Furniture,7.0,72.65,0.3,Bank Transfer,355.98
+100229,2025-03-26,CUST-0087,North,Bookshelf,Furniture,4.0,,0.3,PayPal,
+100230,2025-06-07,CUST-0295,South,Monitor,Electronics,1.0,446.99,0.15,Cash,379.94
+100231,2026-03-25,CUST-0190,South,Standing Desk,Furniture,1.0,6.34,0.15,PayPal,5.39
+100232,2026-02-05,CUST-0021,East,Notebook,N/A,10.0,152.89,0.2,PayPal,1223.12
+100233,2026-06-14,CUST-0282,North,Laptop,Electronics,7.0,279.75,0.1,Cash,1762.42
+100234,2026-02-14,CUST-0042,East,Blender,Kitchen,3.0,170.38,0.05,Bank Transfer,485.58
+100235,2025-12-14,CUST-0177,North,Standing Desk,Furniture,3.0,139.66,0.05,PayPal,398.03
+100236,2025-07-09,CUST-0238,North,Blender,Kitchen,1.0,232.72,0.0,Cash,
+100237,2025-01-03,CUST-0075,West,Coffee Maker,Kitchen,10.0,94.85,0.25,Cash,711.38
+100238,2025-03-09,CUST-0082,South,Standing Desk,Furniture,2.0,267.16,0.05,PayPal,507.6
+100239,2025-06-12,CUST-0143,South,Desk Chair,Furniture,8.0,354.81,0.05,Bank Transfer,2696.56
+100240,2025-01-23,CUST-0266,East,Coffee Maker,Kitchen,3.0,289.77,0.3,PayPal,608.52
+100241,2025-10-05,CUST-0068,East,Monitor,Electronics,4.0,51.09,0.15,Bank Transfer,173.71
+100242,2026-03-01,CUST-0200,East,Bookshelf,Furniture,3.0,422.98,0.15,Cash,1078.6
+100243,2026-06-10,CUST-0136,South,Laptop,Electronics,9.0,91.61,0.0,Bank Transfer,824.49
+100244,2025-09-25,CUST-0034,,Coffee Maker,Kitchen,1.0,383.58,0.05,Cash,364.4
+100245,2026-04-23,CUST-0214,North,Coffee Maker,Kitchen,4.0,183.48,0.2,Bank Transfer,587.14
+100246,2026-06-23,CUST-0250,South,Laptop,Electronics,3.0,392.47,0.1,Cash,1059.67
+100247,2026-04-15,CUST-0173,South,Blender,Kitchen,3.0,107.11,0.0,PayPal,321.33
+100248,2025-09-11,CUST-0053,East,Standing Desk,Furniture,2.0,97.4,0.25,PayPal,146.1
+100249,2025-06-27,CUST-0047,East,Blender,Kitchen,10.0,251.03,0.1,PayPal,2259.27
+100250,2026-06-18,CUST-0128,West,Laptop,Electronics,4.0,21.3,0.2,Cash,68.16
+100251,2025-05-13,CUST-0152,West,Monitor,Electronics,5.0,116.52,0.05,Bank Transfer,553.47
+100252,2025-08-13,CUST-0166,N/A,Standing Desk,Furniture,4.0,363.39,0.15,Credit Card,1235.53
+100253,2025-02-10,CUST-0074,East,Monitor,Electronics,10.0,419.5,0.25,Credit Card,3146.25
+100254,2026-03-10,CUST-0151,West,Desk Chair,Furniture,4.0,44.99,0.3,Bank Transfer,125.97
+100255,2025-12-21,CUST-0089,East,Coffee Maker,Kitchen,4.0,441.63,0.0,Cash,1766.52
+100256,2025-02-16,CUST-0206,East,Monitor,Electronics,4.0,399.77,0.2,PayPal,1279.26
+100257,2025-05-02,CUST-0239,East,Coffee Maker,Kitchen,4.0,435.49,0.3,Bank Transfer,1219.37
+100258,2025-10-31,CUST-0196,East,Monitor,Electronics,1.0,350.72,0.2,Cash,280.58
+100259,2025-10-23,CUST-0001,North,Monitor,Electronics,7.0,338.71,0.0,Bank Transfer,2370.97
+100260,2026-03-14,CUST-0298,West,Bookshelf,Furniture,1.0,264.92,0.0,Cash,264.92
+100261,2025-05-26,CUST-0008,West,Blender,Kitchen,3.0,328.13,0.0,Bank Transfer,984.39
+100262,2026-05-20,CUST-0300,West,Monitor,Electronics,3.0,459.96,0.0,Bank Transfer,1379.88
+100263,2025-08-31,CUST-0010,North,Headphones,Electronics,3.0,54.76,0.25,Cash,123.21
+100264,2026-03-26,CUST-0155,South,Pen Set,Stationery,8.0,161.3,0.3,Bank Transfer,903.28
+100265,2025-05-11,CUST-0032,North,Pen Set,Stationery,6.0,40.87,0.15,Credit Card,208.44
+100266,2025-01-21,CUST-0029,North,Bookshelf,Furniture,10.0,472.68,0.15,PayPal,4017.78
+100267,2025-01-31,CUST-0206,North,Standing Desk,Furniture,4.0,225.41,0.25,Credit Card,676.23
+100268,2025-07-23,CUST-0219,North,Desk Chair,Furniture,10.0,339.3,0.1,Bank Transfer,3053.7
+100269,2026-06-05,CUST-0036,East,Coffee Maker,Kitchen,1.0,421.35,0.1,Credit Card,379.22
+100270,2025-01-27,CUST-0293,South,Bookshelf,Furniture,6.0,495.55,0.15,Bank Transfer,2527.31
+100271,2025-07-21,CUST-0097,East,Headphones,Electronics,8.0,85.08,0.05,PayPal,646.61
+100272,2025-03-01,CUST-0096,West,Laptop,Electronics,6.0,400.76,0.0,Credit Card,2404.56
+100273,2026-05-24,CUST-0090,North,Monitor,Electronics,10.0,444.27,0.15,Credit Card,3776.29
+100274,2026-01-04,CUST-0139,N/A,Pen Set,Stationery,4.0,29.19,0.25,Bank Transfer,87.57
+100275,2026-02-21,CUST-0054,East,Standing Desk,Furniture,1.0,378.27,0.0,Credit Card,378.27
+100276,2026-01-25,CUST-0128,South,Standing Desk,Furniture,8.0,180.59,0.0,Cash,1444.72
+100277,2025-12-25,CUST-0063,East,Standing Desk,Furniture,1.0,326.06,0.05,Cash,309.76
+100278,2026-02-27,CUST-0016,East,Blender,Kitchen,8.0,259.45,0.25,Bank Transfer,1556.7
+100279,2025-01-05,CUST-0111,South,Laptop,Electronics,8.0,133.57,0.15,Credit Card,908.28
+100280,2026-04-18,CUST-0202,North,Laptop,Electronics,9.0,71.93,0.15,Cash,550.26
+100281,2026-02-08,CUST-0229,East,Headphones,Electronics,5.0,62.89,0.2,Bank Transfer,251.56
+100074,2025-10-14,CUST-0103,South,Monitor,Electronics,10.0,414.25,0.0,PayPal,4142.5
+100283,2025-08-03,CUST-0098,South,Coffee Maker,Kitchen,2.0,320.71,0.2,Credit Card,513.14
+100284,2026-03-14,CUST-0237,East,Standing Desk,Furniture,5.0,178.95,0.0,Bank Transfer,894.75
+100285,2025-07-28,CUST-0205,West,Standing Desk,Furniture,2.0,112.23,0.0,Cash,224.46
+100286,2025-01-27,CUST-0250,West,Pen Set,Stationery,8.0,347.48,0.25,Credit Card,2084.88
+100287,2026-05-11,CUST-0272,East,Monitor,Electronics,8.0,344.99,0.2,Credit Card,2207.94
+100288,2025-05-09,CUST-0247,East,Bookshelf,Furniture,9.0,271.89,0.0,PayPal,2447.01
+100289,2025-02-25,CUST-0281,East,Bookshelf,Furniture,8.0,467.8,0.1,Bank Transfer,3368.16
+100290,2025-12-06,CUST-0125,East,Standing Desk,Furniture,4.0,195.78,0.0,PayPal,783.12
+100291,2025-05-08,CUST-0119,West,Notebook,Stationery,1.0,418.75,0.2,PayPal,335.0
+100292,2026-04-14,CUST-0097,West,Headphones,Electronics,10.0,42.19,0.25,PayPal,316.42
+100293,2025-08-31,CUST-0071,East,Pen Set,Stationery,5.0,371.22,0.05,Credit Card,1763.3
+100294,2025-01-03,CUST-0225,West,Desk Chair,Furniture,1.0,494.28,0.05,Credit Card,469.57
+100295,2026-06-04,CUST-0215,East,Bookshelf,Furniture,10.0,424.07,0.0,Credit Card,4240.7
+100296,2025-10-08,CUST-0241,South,Bookshelf,Furniture,10.0,291.93,0.1,Bank Transfer,2627.37
+100297,2025-05-24,CUST-0051,East,Notebook,Stationery,5.0,315.25,0.05,Cash,1497.44
+100298,2026-01-05,CUST-0148,South,Standing Desk,Furniture,8.0,179.88,0.0,PayPal,1439.04
+100299,2025-10-17,CUST-0067,North,Headphones,Electronics,1.0,341.35,0.1,Credit Card,307.22
+100300,2025-01-17,CUST-0268,South,Laptop,Electronics,1.0,386.35,0.25,PayPal,289.76
+100301,2026-02-19,CUST-0081,North,Desk Chair,Furniture,3.0,,0.25,Cash,
+100302,2025-08-08,CUST-0044,West,Notebook,Stationery,7.0,248.77,0.05,Credit Card,1654.32
+100303,2026-01-18,CUST-0171,North,Laptop,Electronics,2.0,35.35,0.3,PayPal,49.49
+100304,2026-05-05,CUST-0264,West,Notebook,Stationery,1.0,299.95,0.0,Bank Transfer,299.95
+100305,2025-11-30,CUST-0275,East,Bookshelf,Furniture,7.0,63.92,0.3,PayPal,313.21
+100306,2026-01-02,CUST-0029,West,Monitor,Electronics,8.0,126.16,0.05,PayPal,958.82
+100307,2025-05-20,CUST-0098,West,Desk Chair,Furniture,8.0,167.75,0.15,PayPal,1140.7
+100308,2025-05-10,CUST-0047,East,Bookshelf,Furniture,8.0,366.86,0.0,PayPal,2934.88
+100309,2025-08-15,CUST-0093,East,Desk Chair,Furniture,9.0,95.99,0.25,Bank Transfer,647.93
+100310,2026-04-11,CUST-0161,South,Monitor,Electronics,7.0,87.05,0.05,Bank Transfer,578.88
+100311,2025-10-14,CUST-0085,North,Coffee Maker,Kitchen,6.0,27.26,0.25,Credit Card,122.67
+100312,2025-07-10,CUST-0021,West,Coffee Maker,Kitchen,9.0,437.25,0.0,Credit Card,3935.25
+100313,2026-03-02,CUST-0154,South,Monitor,Electronics,4.0,348.29,0.15,PayPal,1184.19
+100314,2026-04-11,CUST-0016,East,Headphones,Electronics,1.0,24.77,0.0,Cash,24.77
+100315,2026-05-08,CUST-0069,West,Headphones,Electronics,8.0,19.0,0.3,Credit Card,106.4
+100316,2025-06-13,CUST-0001,South,Coffee Maker,,3.0,281.54,0.1,Credit Card,760.16
+100317,2026-01-23,CUST-0027,North,Blender,Kitchen,10.0,144.85,0.2,Bank Transfer,1158.8
+100318,2025-11-19,CUST-0131,West,Blender,Kitchen,5.0,300.38,0.3,PayPal,1051.33
+100319,2025-09-03,CUST-0256,West,Pen Set,Stationery,9.0,220.13,0.15,Credit Card,1683.99
+100320,2025-08-05,CUST-0233,East,Blender,Kitchen,1.0,462.04,0.0,Credit Card,462.04
+100321,2025-03-04,CUST-0030,East,Desk Chair,Furniture,7.0,147.47,0.0,Bank Transfer,1032.29
+100914,2025-05-31,CUST-0011,East,Monitor,Electronics,5.0,341.18,0.0,Bank Transfer,1705.9
+100323,2025-10-28,CUST-0102,South,Coffee Maker,Kitchen,5.0,31.76,0.3,Bank Transfer,111.16
+100324,2026-04-30,CUST-0196,North,Pen Set,Stationery,3.0,478.15,0.3,PayPal,1004.11
+100325,2026-04-19,CUST-0225,West,Pen Set,Stationery,10.0,490.47,0.1,Bank Transfer,4414.23
+100326,2025-04-13,CUST-0247,South,Headphones,Electronics,4.0,370.84,0.3,Cash,1038.35
+100327,2026-01-06,CUST-0103,East,Headphones,Electronics,9.0,235.28,0.0,PayPal,2117.52
+100328,2025-02-16,CUST-0051,East,Laptop,Electronics,5.0,113.9,0.2,PayPal,455.6
+100329,2026-01-04,CUST-0008,West,Monitor,Electronics,1.0,407.2,0.1,Credit Card,366.48
+100330,2025-07-06,CUST-0045,South,Bookshelf,Furniture,9.0,369.5,0.0,Bank Transfer,3325.5
+100331,2025-09-03,CUST-0020,North,Bookshelf,Furniture,2.0,114.87,0.05,Credit Card,218.25
+100332,2026-01-27,CUST-0259,South,Desk Chair,Furniture,3.0,228.35,0.1,Credit Card,616.54
+100333,2025-08-20,CUST-0081,East,Desk Chair,Furniture,9.0,234.09,0.05,Bank Transfer,2001.47
+100334,2026-03-17,CUST-0247,South,Notebook,Stationery,9.0,414.07,0.0,Credit Card,3726.63
+100335,2025-10-19,CUST-0166,East,Standing Desk,Furniture,10.0,343.5,0.05,Cash,3263.25
+100336,2026-06-30,CUST-0162,East,Notebook,Stationery,5.0,323.37,0.0,PayPal,1616.85
+100337,2025-12-15,CUST-0137,North,Pen Set,Stationery,8.0,326.66,0.3,PayPal,1829.3
+100338,2025-06-11,CUST-0246,East,Desk Chair,Furniture,4.0,138.88,0.1,Bank Transfer,499.97
+100339,2026-02-28,CUST-0014,South,Headphones,Electronics,8.0,189.0,0.0,Bank Transfer,1512.0
+100340,2025-08-11,CUST-0028,South,Pen Set,Stationery,6.0,27.6,0.15,PayPal,140.76
+100341,2025-10-19,CUST-0128,North,Coffee Maker,Kitchen,1.0,394.54,0.3,Cash,276.18
+100342,2025-03-16,CUST-0119,West,Headphones,Electronics,5.0,219.33,0.05,Cash,1041.82
+100343,2025-03-07,CUST-0164,East,Coffee Maker,Kitchen,5.0,221.93,0.25,Credit Card,832.24
+100344,2025-11-10,CUST-0222,North,Bookshelf,Furniture,3.0,126.45,0.15,Bank Transfer,322.45
+100345,2025-04-12,CUST-0177,North,Pen Set,Stationery,4.0,108.67,0.2,PayPal,347.74
+100346,2026-06-29,CUST-0078,South,Headphones,Electronics,6.0,295.97,0.05,Cash,1687.03
+100347,2026-04-13,CUST-0099,North,Pen Set,Stationery,1.0,120.11,0.0,PayPal,120.11
+100348,2026-01-18,CUST-0226,East,Pen Set,Stationery,2.0,36.78,0.05,PayPal,69.88
+100349,2026-02-06,CUST-0061,East,Monitor,Electronics,8.0,384.92,0.3,Bank Transfer,2155.55
+100350,2025-11-21,CUST-0152,South,Monitor,Electronics,4.0,191.35,0.25,Cash,574.05
+100351,2025-02-02,CUST-0162,East,Bookshelf,Furniture,7.0,193.22,0.25,Credit Card,1014.4
+100352,2025-08-03,CUST-0226,South,Laptop,Electronics,6.0,218.5,0.3,Bank Transfer,917.7
+100353,2025-09-28,CUST-0215,East,Headphones,Electronics,6.0,408.45,0.05,PayPal,2328.16
+100354,2026-05-15,CUST-0140,North,Standing Desk,Furniture,5.0,163.81,0.05,Bank Transfer,778.1
+100355,2025-04-30,CUST-0093,South,Pen Set,Stationery,5.0,380.23,0.3,Bank Transfer,1330.8
+100356,2025-09-29,CUST-0111,West,Pen Set,Stationery,9.0,470.07,0.15,Cash,3596.04
+100357,2025-07-07,CUST-0124,East,Monitor,Electronics,10.0,332.13,0.05,Cash,3155.24
+100358,2025-03-15,CUST-0066,South,Notebook,Stationery,3.0,218.68,0.05,Bank Transfer,623.24
+100359,2025-02-26,CUST-0188,East,Laptop,Electronics,7.0,375.16,0.3,Bank Transfer,1838.28
+100360,2025-07-19,CUST-0063,North,Blender,Kitchen,10.0,231.66,0.0,Cash,2316.6
+100361,2025-02-15,CUST-0195,South,Notebook,Stationery,1.0,210.14,0.0,Credit Card,210.14
+100362,2025-02-06,CUST-0226,North,Notebook,Stationery,8.0,265.02,0.2,Bank Transfer,1696.13
+100363,2025-07-11,CUST-0289,East,Headphones,Electronics,5.0,162.27,0.0,Cash,811.35
+100364,2025-04-21,CUST-0036,South,Notebook,Stationery,10.0,56.6,0.0,Credit Card,566.0
+100182,2025-10-30,CUST-0228,East,Monitor,Electronics,6.0,210.35,0.3,Cash,883.47
+100864,2025-01-10,CUST-0026,North,Bookshelf,Furniture,-4.0,66.31,0.1,Bank Transfer,-238.72
+100367,2025-06-14,CUST-0102,North,Standing Desk,Furniture,2.0,208.17,0.2,PayPal,333.07
+100368,2025-09-05,CUST-0053,West,Desk Chair,Furniture,2.0,280.68,0.1,PayPal,505.22
+100369,2026-06-10,CUST-0049,West,Laptop,Electronics,10.0,465.7,0.0,PayPal,4657.0
+100370,2025-12-13,CUST-0053,East,Blender,Kitchen,6.0,22.93,0.0,Cash,137.58
+100371,2026-04-26,CUST-0014,South,Desk Chair,Furniture,6.0,312.62,0.25,Cash,1406.79
+100372,2025-07-07,CUST-0247,East,Coffee Maker,Kitchen,2.0,231.58,0.0,Cash,463.16
+100373,2025-09-03,CUST-0019,West,Standing Desk,Furniture,3.0,15.03,0.15,Bank Transfer,38.33
+100374,2025-08-18,CUST-0120,North,Desk Chair,Furniture,9.0,128.53,0.05,Credit Card,1098.93
+100375,2026-04-30,CUST-0210,North,Notebook,Stationery,4.0,63.65,0.05,Cash,241.87
+100376,2026-06-08,CUST-0298,North,Laptop,Electronics,6.0,112.31,0.3,Credit Card,471.7
+100377,2026-06-10,CUST-0257,North,Blender,Kitchen,4.0,140.91,0.15,Credit Card,479.09
+100378,2026-02-15,CUST-0042,North,Blender,Kitchen,3.0,203.65,0.15,Credit Card,519.31
+100379,2025-10-02,CUST-0297,South,Desk Chair,Furniture,2.0,266.87,0.05,Cash,507.05
+100380,2025-10-23,CUST-0197,West,Headphones,Electronics,10.0,5.49,0.1,PayPal,49.41
+100381,2026-06-20,CUST-0054,South,Laptop,Electronics,10.0,85.13,0.2,Credit Card,681.04
+100382,2025-06-05,CUST-0135,South,Pen Set,Stationery,2.0,51.32,0.0,Credit Card,102.64
+100383,2025-07-09,CUST-0276,South,Pen Set,Stationery,4.0,277.09,0.0,PayPal,1108.36
+100384,2026-05-05,CUST-0118,South,Headphones,Electronics,6.0,167.89,0.15,Bank Transfer,856.24
+100385,2025-07-30,CUST-0056,South,Laptop,Electronics,,276.46,0.15,Cash,
+100386,2025-05-09,CUST-0263,East,Monitor,Electronics,8.0,114.8,0.0,Bank Transfer,918.4
+100387,2025-11-03,CUST-0286,South,Laptop,Electronics,3.0,16.99,0.25,Bank Transfer,38.23
+100388,2025-06-27,CUST-0293,North,Notebook,Stationery,1.0,470.98,0.15,Cash,400.33
+100389,2026-05-02,CUST-0287,West,Notebook,Stationery,4.0,58.61,0.0,Cash,234.44
+100390,2026-05-12,CUST-0262,North,Monitor,Electronics,6.0,67.8,0.25,PayPal,305.1
+100391,2025-06-17,CUST-0137,West,Blender,Kitchen,2.0,77.54,0.3,Cash,108.56
+100392,2025-10-17,CUST-0058,North,Monitor,Electronics,9.0,490.73,0.1,Bank Transfer,3974.91
+100393,2026-06-22,CUST-0186,South,Desk Chair,Furniture,1.0,310.74,0.05,Cash,295.2
+100394,2026-02-10,CUST-0067,East,Bookshelf,Furniture,1.0,307.09,0.05,Credit Card,291.74
+100395,2025-04-28,CUST-0142,West,Blender,Kitchen,,493.42,0.15,Credit Card,
+100396,2025-11-19,CUST-0197,South,Notebook,Stationery,6.0,48.78,0.0,Cash,292.68
+100397,2025-12-05,CUST-0284,West,Laptop,Electronics,3.0,487.38,0.1,Bank Transfer,1315.93
+100398,2025-12-23,CUST-0087,South,Monitor,Electronics,3.0,105.99,0.0,Credit Card,317.97
+100399,2025-01-14,CUST-0076,East,Headphones,Electronics,1.0,313.42,0.0,Cash,313.42
+100400,2025-06-13,CUST-0221,North,Desk Chair,Furniture,7.0,212.94,0.1,Credit Card,1341.52
+100401,2026-04-12,CUST-0002,South,Pen Set,Stationery,4.0,195.06,0.2,Bank Transfer,624.19
+100402,2025-05-12,CUST-0170,South,Blender,Kitchen,2.0,465.97,0.3,Credit Card,652.36
+100403,2025-06-13,CUST-0224,East,Desk Chair,Furniture,4.0,78.87,0.0,Credit Card,315.48
+100404,2025-06-26,CUST-0166,South,Pen Set,Stationery,10.0,498.55,0.0,Cash,4985.5
+100405,2025-04-07,CUST-0116,West,Standing Desk,Furniture,3.0,192.67,0.1,Cash,520.21
+100406,2025-03-26,CUST-0249,West,Bookshelf,Furniture,9.0,326.14,0.15,Credit Card,2494.97
+100407,2025-07-09,CUST-0112,West,Standing Desk,Furniture,3.0,484.11,0.3,Credit Card,1016.63
+100408,2026-04-23,CUST-0214,North,Monitor,Electronics,2.0,33.51,0.2,Bank Transfer,53.62
+100409,2025-01-01,CUST-0140,North,Pen Set,Stationery,3.0,461.82,0.15,Credit Card,1177.64
+100410,2025-06-04,CUST-0008,West,Laptop,Electronics,,286.07,0.0,Bank Transfer,
+100411,2025-02-03,CUST-0160,,Monitor,Electronics,2.0,353.68,0.0,Cash,707.36
+100412,2025-11-03,CUST-0015,,Headphones,Electronics,6.0,78.85,0.0,Cash,473.1
+100413,2025-05-17,CUST-0280,East,Headphones,Electronics,4.0,269.03,0.2,Credit Card,860.9
+100414,2026-03-09,CUST-0181,East,Monitor,Electronics,8.0,338.39,0.05,,2571.76
+100415,2025-11-16,CUST-0112,North,Laptop,Electronics,5.0,230.84,0.0,Bank Transfer,1154.2
+100416,2026-03-04,CUST-0146,West,Coffee Maker,Kitchen,5.0,81.72,0.2,Credit Card,326.88
+100417,2025-12-13,CUST-0186,North,Pen Set,Stationery,5.0,125.84,0.25,Bank Transfer,471.9
+100418,2025-08-28,CUST-0079,South,Monitor,Electronics,2.0,427.92,0.1,PayPal,770.26
+100419,2026-04-16,CUST-0087,East,Headphones,Electronics,8.0,22.06,0.3,Bank Transfer,123.54
+100420,2025-09-18,CUST-0126,West,Bookshelf,Furniture,2.0,355.89,0.2,Credit Card,569.42
+100421,2026-06-03,CUST-0078,North,Pen Set,Stationery,8.0,499.7,0.2,Cash,3198.08
+100422,2026-06-28,CUST-0228,South,Coffee Maker,Kitchen,10.0,8.7,0.25,Bank Transfer,
+100423,2025-11-18,CUST-0032,North,Blender,Kitchen,8.0,84.72,0.0,Credit Card,677.76
+100424,2026-01-04,CUST-0248,West,Bookshelf,Furniture,5.0,338.7,0.25,PayPal,1270.12
+100425,2025-05-20,CUST-0105,North,Standing Desk,Furniture,4.0,34.7,0.3,Credit Card,97.16
+100426,2026-03-21,CUST-0169,South,Monitor,Electronics,9.0,296.95,0.3,PayPal,1870.78
+100427,2026-01-02,CUST-0048,West,Notebook,Stationery,3.0,343.58,0.15,PayPal,876.13
+100428,2026-05-08,CUST-0116,South,Notebook,Stationery,5.0,296.13,0.25,Credit Card,1110.49
+100429,2025-05-26,CUST-0227,South,Laptop,Electronics,8.0,185.77,0.3,Bank Transfer,1040.31
+100430,2026-03-07,CUST-0082,West,Blender,Kitchen,10.0,350.15,0.25,Bank Transfer,2626.12
+100431,2025-09-14,CUST-0040,East,Laptop,Electronics,10.0,299.18,0.3,Credit Card,2094.26
+100432,2025-04-12,CUST-0157,South,Blender,Kitchen,1.0,107.78,0.25,Credit Card,80.84
+100433,2025-04-04,CUST-0049,East,Notebook,Stationery,9.0,283.75,0.1,Credit Card,2298.38
+100434,2025-11-03,CUST-0095,West,Monitor,Electronics,2.0,441.54,0.2,Bank Transfer,706.46
+100435,2025-06-24,CUST-0136,East,Standing Desk,Furniture,6.0,335.08,0.1,PayPal,1809.43
+100436,2025-02-25,CUST-0170,North,Monitor,Electronics,10.0,238.54,0.25,Credit Card,1789.05
+100437,2025-08-22,CUST-0192,West,Bookshelf,Furniture,7.0,164.18,0.25,Credit Card,861.94
+100438,2025-12-23,CUST-0203,North,Pen Set,Stationery,10.0,47.51,0.3,Cash,332.57
+100439,2025-06-24,CUST-0254,South,Laptop,Electronics,4.0,126.09,0.15,PayPal,428.71
+100440,2026-06-06,CUST-0020,South,Desk Chair,Furniture,4.0,10.54,0.1,Bank Transfer,37.94
+100441,2026-03-02,CUST-0109,South,Pen Set,Stationery,4.0,493.38,0.0,PayPal,1973.52
+100442,2025-10-07,CUST-0001,East,Desk Chair,Furniture,4.0,115.13,0.2,Credit Card,368.42
+100443,2026-05-26,CUST-0003,West,Monitor,Electronics,7.0,408.36,0.15,PayPal,2429.74
+100674,2026-02-19,CUST-0057,East,Laptop,Electronics,9.0,492.37,0.2,Credit Card,3545.06
+100445,2025-03-18,CUST-0180,South,Bookshelf,Furniture,8.0,145.38,0.2,Bank Transfer,930.43
+100446,2025-01-20,CUST-0269,North,Coffee Maker,Kitchen,5.0,212.05,0.25,PayPal,795.19
+100447,2026-05-28,CUST-0233,West,Desk Chair,Furniture,4.0,165.58,0.0,PayPal,662.32
+100448,2026-06-09,CUST-0194,North,Pen Set,Stationery,2.0,400.18,0.1,Credit Card,720.32
+100449,2026-02-08,CUST-0234,North,Bookshelf,Furniture,6.0,479.06,0.2,Cash,2299.49
+100450,2025-02-26,CUST-0052,West,Headphones,Electronics,9.0,438.27,0.25,Credit Card,2958.32
+100451,2025-06-10,CUST-0252,West,Pen Set,Stationery,9.0,81.02,0.25,Bank Transfer,546.88
+100452,2025-01-23,CUST-0268,East,Pen Set,Stationery,3.0,389.46,0.25,Cash,876.28
+100453,2025-01-28,CUST-0029,West,Standing Desk,Furniture,5.0,78.23,0.25,Bank Transfer,293.36
+100454,2025-05-15,CUST-0141,West,Laptop,Electronics,8.0,457.12,0.3,Bank Transfer,2559.87
+100455,2025-11-09,,South,Bookshelf,Furniture,7.0,261.35,0.15,Cash,1555.03
+100456,2025-02-05,CUST-0143,South,Bookshelf,Furniture,1.0,171.51,0.0,Credit Card,171.51
+100457,2026-06-22,CUST-0253,South,Monitor,Electronics,6.0,82.73,0.15,Cash,421.92
+100458,2025-09-06,CUST-0281,East,Coffee Maker,Kitchen,1.0,10.85,0.2,Bank Transfer,8.68
+100459,2025-05-25,CUST-0143,South,Notebook,Stationery,2.0,127.73,0.0,PayPal,255.46
+100460,2025-10-09,CUST-0018,West,Monitor,Electronics,7.0,457.44,0.25,PayPal,2401.56
+100461,2026-03-08,CUST-0103,West,Blender,Kitchen,2.0,399.64,0.15,Bank Transfer,679.39
+100462,2025-06-20,CUST-0065,South,Monitor,Electronics,4.0,485.05,0.3,Cash,1358.14
+100463,2025-01-26,CUST-0143,South,Blender,Kitchen,6.0,54.88,0.0,Bank Transfer,329.28
+100464,2025-01-28,CUST-0176,East,Standing Desk,Furniture,7.0,298.13,0.3,Credit Card,1460.84
+100465,2026-04-11,CUST-0140,West,Laptop,Electronics,5.0,132.29,0.1,PayPal,595.3
+100466,2025-03-02,CUST-0059,North,Pen Set,Stationery,1.0,273.76,0.15,Bank Transfer,232.7
+100467,2025-12-14,CUST-0091,North,Monitor,Electronics,8.0,163.63,0.2,PayPal,1047.23
+100468,2025-07-29,CUST-0204,West,Bookshelf,Furniture,10.0,145.32,0.15,Cash,1235.22
+100469,2026-03-01,CUST-0009,North,Monitor,Electronics,9.0,289.05,0.3,Bank Transfer,1821.02
+100470,2025-02-03,CUST-0065,South,Pen Set,Stationery,8.0,95.74,0.0,Credit Card,765.92
+100471,2026-05-06,CUST-0268,East,Blender,N/A,5.0,237.22,0.2,Bank Transfer,948.88
+100472,2026-01-17,CUST-0030,North,Notebook,Stationery,9.0,327.15,0.3,Credit Card,2061.04
+100473,2025-09-03,CUST-0125,North,Standing Desk,Furniture,5.0,68.45,0.0,PayPal,342.25
+100474,2025-04-24,CUST-0063,South,Standing Desk,Furniture,2.0,465.64,0.05,PayPal,884.72
+100475,2026-06-18,CUST-0032,West,Coffee Maker,Kitchen,9.0,255.33,0.1,Cash,2068.17
+100476,2025-06-14,CUST-0127,East,Blender,Kitchen,4.0,410.67,0.2,Cash,1314.14
+100477,2025-09-25,CUST-0157,North,Notebook,Stationery,10.0,328.68,0.3,PayPal,2300.76
+100478,2025-08-04,CUST-0053,North,Laptop,Electronics,4.0,356.45,0.25,Bank Transfer,1069.35
+100479,2025-05-06,CUST-0024,West,Coffee Maker,Kitchen,9.0,359.48,0.25,Bank Transfer,2426.49
+100480,2025-08-16,CUST-0041,South,Monitor,Electronics,6.0,438.17,0.1,Bank Transfer,2366.12
+100481,2025-03-24,CUST-0196,South,Headphones,,5.0,308.73,0.2,Bank Transfer,1234.92
+100482,2025-01-01,CUST-0259,East,Notebook,Stationery,3.0,142.72,0.0,Cash,428.16
+100483,2025-06-08,CUST-0055,South,Headphones,Electronics,9.0,54.26,0.1,Cash,439.51
+100484,2025-03-03,CUST-0097,East,Blender,Kitchen,1.0,305.09,0.0,Cash,305.09
+100485,2025-08-15,CUST-0104,West,Standing Desk,Furniture,5.0,37.84,0.0,Credit Card,189.2
+100486,2026-04-17,CUST-0109,East,Headphones,Electronics,4.0,124.44,0.25,PayPal,373.32
+100487,2025-03-30,CUST-0074,West,Desk Chair,Furniture,6.0,35.05,0.25,PayPal,157.72
+100488,2025-01-01,CUST-0017,South,Bookshelf,Furniture,3.0,276.7,0.15,Bank Transfer,705.58
+100489,2025-03-02,CUST-0158,West,Blender,Kitchen,7.0,84.37,0.0,Bank Transfer,590.59
+100490,2025-10-05,CUST-0108,North,Coffee Maker,Kitchen,4.0,307.15,0.0,Bank Transfer,1228.6
+100491,2025-05-31,CUST-0103,East,Pen Set,Stationery,2.0,396.48,0.0,PayPal,792.96
+100492,2025-09-25,CUST-0080,North,Notebook,Stationery,2.0,411.83,0.2,PayPal,658.93
+100493,2025-01-16,CUST-0279,West,Blender,Kitchen,7.0,158.22,0.0,PayPal,1107.54
+100494,2025-07-01,CUST-0184,North,Coffee Maker,Kitchen,3.0,276.73,0.05,Cash,788.68
+100495,2025-08-12,CUST-0126,South,Headphones,Electronics,4.0,283.69,0.25,PayPal,851.07
+100496,2025-08-24,CUST-0062,North,Standing Desk,Furniture,7.0,239.08,0.3,Credit Card,1171.49
+100497,2025-10-28,CUST-0241,East,Monitor,Electronics,4.0,329.28,0.25,Cash,987.84
+100498,2026-03-03,CUST-0267,West,Desk Chair,Furniture,4.0,108.99,0.05,Credit Card,414.16
+100499,2025-09-13,CUST-0010,East,Pen Set,Stationery,3.0,489.73,0.15,Bank Transfer,1248.81
+100500,2026-04-05,CUST-0279,West,Standing Desk,Furniture,4.0,53.55,0.0,Cash,214.2
+100501,2025-10-17,CUST-0210,East,Monitor,Electronics,7.0,415.46,0.25,PayPal,2181.16
+100502,2025-05-23,CUST-0030,North,Coffee Maker,,6.0,299.08,0.0,PayPal,1794.48
+100503,2025-05-06,CUST-0226,West,Pen Set,Stationery,10.0,126.2,0.2,PayPal,1009.6
+100504,2025-06-26,CUST-0033,East,Notebook,,8.0,374.11,0.15,Credit Card,2543.95
+100505,2025-11-23,CUST-0016,East,Headphones,Electronics,1.0,46.82,0.25,Credit Card,35.12
+100506,2025-05-13,CUST-0035,South,Standing Desk,Furniture,4.0,388.34,0.1,Credit Card,1398.02
+100507,2026-05-15,CUST-0138,South,Bookshelf,Furniture,3.0,297.04,0.0,PayPal,891.12
+100508,2025-09-20,CUST-0186,South,Headphones,Electronics,6.0,59.82,0.25,Bank Transfer,269.19
+100509,2026-04-17,CUST-0123,East,Headphones,Electronics,3.0,44.36,0.2,Credit Card,106.46
+100510,2026-01-09,CUST-0037,West,Headphones,Electronics,10.0,376.66,0.1,Cash,3389.94
+100467,2025-12-14,CUST-0091,North,Monitor,Electronics,8.0,163.63,0.2,PayPal,1047.23
+100512,2025-05-05,CUST-0256,North,Blender,Kitchen,6.0,445.2,0.05,Credit Card,2537.64
+100513,2026-02-11,CUST-0289,East,Notebook,Stationery,2.0,382.23,0.1,Cash,688.01
+100514,2025-06-30,CUST-0227,East,Notebook,Stationery,10.0,350.6,0.05,Credit Card,3330.7
+100515,2025-05-15,CUST-0032,West,Pen Set,Stationery,10.0,142.91,0.05,Bank Transfer,1357.64
+100516,2026-05-23,CUST-0246,South,Monitor,Electronics,8.0,355.93,0.05,PayPal,2705.07
+100517,2025-09-21,CUST-0208,East,Notebook,Stationery,4.0,474.33,0.0,Bank Transfer,1897.32
+100518,2025-01-27,CUST-0158,South,Laptop,Electronics,1.0,50.32,0.3,Cash,35.22
+100519,2025-09-28,CUST-0043,North,Standing Desk,Furniture,8.0,166.45,0.0,Cash,1331.6
+100520,2025-09-09,CUST-0300,South,Bookshelf,Furniture,5.0,121.16,0.0,PayPal,605.8
+100521,2026-04-17,CUST-0133,N/A,Desk Chair,Furniture,10.0,199.66,0.0,Bank Transfer,1996.6
+100522,2026-01-24,CUST-0014,West,Monitor,Electronics,7.0,372.45,0.3,Cash,1825.0
+100523,2025-04-15,CUST-0063,South,Monitor,Electronics,6.0,239.75,0.1,Bank Transfer,1294.65
+100524,2025-03-24,CUST-0121,East,Notebook,Stationery,10.0,287.51,0.05,Cash,2731.34
+100525,2025-11-26,CUST-0019,West,Desk Chair,Furniture,9.0,160.51,0.1,PayPal,1300.13
+100526,2025-01-26,CUST-0098,East,Desk Chair,Furniture,5.0,74.94,0.0,PayPal,374.7
+100527,2025-06-24,CUST-0141,East,Pen Set,Stationery,1.0,137.13,0.05,Bank Transfer,130.27
+100528,2025-03-17,CUST-0285,East,Monitor,Electronics,1.0,430.54,0.0,Cash,430.54
+100529,2025-01-12,CUST-0026,East,Pen Set,Stationery,5.0,303.2,0.25,Cash,1137.0
+100530,2026-05-17,CUST-0174,East,Pen Set,Stationery,6.0,192.1,0.0,Bank Transfer,1152.6
+100531,2025-02-19,CUST-0275,West,Bookshelf,Furniture,1.0,396.0,0.1,Bank Transfer,356.4
+100532,2025-01-06,CUST-0242,East,Monitor,Electronics,2.0,36.91,0.25,Bank Transfer,55.36
+100533,2026-05-25,CUST-0278,East,Monitor,Electronics,8.0,130.68,0.25,PayPal,784.08
+100534,2025-04-13,CUST-0052,South,Headphones,Electronics,8.0,118.9,0.15,PayPal,808.52
+100535,2026-03-22,CUST-0241,East,Bookshelf,Furniture,1.0,492.76,0.0,PayPal,492.76
+100536,2025-01-18,CUST-0294,East,Monitor,Electronics,6.0,354.52,0.05,Cash,2020.76
+100537,2025-03-25,CUST-0098,East,Standing Desk,Furniture,1.0,310.8,0.0,Bank Transfer,310.8
+100538,2025-03-02,CUST-0150,East,Monitor,Electronics,8.0,7.47,0.2,Cash,47.81
+100539,2026-01-21,CUST-0160,North,Bookshelf,Furniture,9.0,96.23,0.05,Credit Card,822.77
+100540,2025-12-05,CUST-0149,South,Laptop,Electronics,9.0,319.59,0.2,Cash,2301.05
+100541,2026-02-30,CUST-0087,,Blender,Kitchen,6.0,192.96,0.2,Bank Transfer,926.21
+100542,2025-05-12,CUST-0292,North,Laptop,Electronics,7.0,462.52,0.3,Cash,2266.35
+100543,2025-02-18,CUST-0287,East,Monitor,Electronics,10.0,383.54,0.05,PayPal,3643.63
+100544,2025-11-07,CUST-0115,South,Monitor,Electronics,7.0,226.46,0.3,PayPal,1109.65
+100545,2025-05-06,CUST-0242,East,Notebook,Stationery,5.0,376.01,0.1,Credit Card,1692.04
+100546,2025-11-19,CUST-0120,North,Laptop,,8.0,487.83,0.2,Cash,3122.11
+100547,2026-01-11,CUST-0239,West,Standing Desk,Furniture,6.0,233.19,0.2,Bank Transfer,1119.31
+100548,2026-04-09,CUST-0176,South,Bookshelf,Furniture,9.0,323.05,0.25,Cash,2180.59
+100549,2025-09-27,CUST-0142,West,Bookshelf,Furniture,6.0,459.74,0.1,Credit Card,2482.6
+100550,2025-01-03,CUST-0039,North,Coffee Maker,Kitchen,9.0,128.09,0.25,Credit Card,864.61
+100551,2025-06-03,CUST-0197,West,Notebook,Stationery,1.0,443.85,0.05,Cash,421.66
+100552,2026-04-11,CUST-0097,North,Desk Chair,Furniture,1.0,53.28,0.1,Credit Card,47.95
+100720,2025-10-10,CUST-0050,West,Bookshelf,Furniture,2.0,168.65,0.0,Bank Transfer,337.3
+100554,2025-12-05,CUST-0058,North,Desk Chair,Furniture,6.0,-76.02,0.2,PayPal,-364.9
+100555,2025-09-07,CUST-0295,West,Pen Set,Stationery,8.0,309.23,0.15,Cash,2102.76
+100556,2025-03-30,CUST-0031,West,Bookshelf,Furniture,3.0,250.29,0.0,Cash,750.87
+100557,2026-05-05,CUST-0240,North,Blender,Kitchen,2.0,310.59,0.25,Cash,465.88
+100558,2026-02-27,CUST-0260,West,Notebook,Stationery,9.0,80.07,0.25,PayPal,540.47
+100559,2026-06-28,CUST-0010,East,Blender,Kitchen,8.0,111.71,0.0,Bank Transfer,893.68
+100560,2026-04-13,CUST-0177,West,Notebook,Stationery,7.0,138.6,0.3,Bank Transfer,679.14
+100561,2025-06-08,CUST-0174,East,Bookshelf,Furniture,5.0,300.9,0.2,Cash,1203.6
+100562,2025-05-19,CUST-0108,East,Laptop,Electronics,5.0,223.74,0.0,Credit Card,1118.7
+100563,2025-05-16,CUST-0201,West,Standing Desk,Furniture,1.0,126.02,0.1,Cash,113.42
+100564,2026-05-17,CUST-0123,South,Monitor,Electronics,2.0,441.99,0.25,PayPal,662.98
+100565,2025-11-01,CUST-0132,South,Notebook,Stationery,9.0,190.09,0.05,Credit Card,1625.27
+100566,2025-09-06,CUST-0130,West,Headphones,Electronics,4.0,225.79,0.3,Bank Transfer,632.21
+100567,2026-06-13,CUST-0241,West,Headphones,Electronics,8.0,207.8,0.1,Cash,1496.16
+100568,2025-11-26,CUST-0190,East,Headphones,Electronics,8.0,95.06,0.0,Credit Card,760.48
+100569,2026-05-12,CUST-0114,South,Coffee Maker,Kitchen,4.0,367.16,0.05,Credit Card,1395.21
+100570,2026-06-22,CUST-0279,East,Bookshelf,Furniture,3.0,226.99,0.15,Cash,578.82
+100571,2025-02-13,CUST-0241,South,Pen Set,Stationery,7.0,13.05,0.2,Cash,73.08
+100572,2025-07-17,CUST-0280,South,Standing Desk,Furniture,1.0,482.19,0.3,Credit Card,337.53
+100573,2026-02-05,CUST-0220,North,Headphones,Electronics,5.0,408.8,0.0,Cash,2044.0
+100574,2026-03-20,CUST-0118,West,Laptop,Electronics,9.0,363.16,0.3,Cash,2287.91
+100575,2025-03-23,CUST-0232,South,Laptop,Electronics,8.0,435.2,0.15,Cash,2959.36
+100576,2025-06-23,CUST-0099,North,Desk Chair,Furniture,8.0,453.87,0.0,Credit Card,3630.96
+100577,2025-10-27,CUST-0082,North,Pen Set,Stationery,1.0,172.06,0.3,Bank Transfer,120.44
+100578,2026-03-13,CUST-0136,South,Bookshelf,Furniture,2.0,307.42,0.05,Cash,584.1
+100579,2025-03-03,CUST-0291,South,Notebook,Stationery,3.0,306.36,0.15,Cash,781.22
+100580,2025-11-25,CUST-0171,East,Monitor,Electronics,3.0,137.31,0.2,Bank Transfer,329.54
+100581,2025-06-11,CUST-0116,South,Laptop,Electronics,2.0,114.87,0.0,Credit Card,229.74
+100582,2025-04-29,CUST-0139,South,Notebook,Stationery,10.0,61.38,0.0,Credit Card,613.8
+100583,2025-10-09,CUST-0088,East,Monitor,Electronics,2.0,331.36,0.2,PayPal,530.18
+100584,2025-08-15,CUST-0198,West,Laptop,Electronics,8.0,391.55,0.05,Credit Card,2975.78
+100585,2025-12-14,CUST-0106,South,Standing Desk,Furniture,6.0,381.67,0.0,Credit Card,2290.02
+100586,2025-06-23,CUST-0167,East,Pen Set,Stationery,7.0,161.56,0.0,Credit Card,1130.92
+100587,2026-03-26,CUST-0111,West,Coffee Maker,Kitchen,3.0,106.6,0.25,Cash,239.85
+100588,2025-02-12,CUST-0097,North,Laptop,Electronics,4.0,229.54,0.0,Bank Transfer,918.16
+100589,2027-12-14,CUST-0292,North,Notebook,Stationery,7.0,,0.0,Bank Transfer,
+100590,2025-01-17,CUST-0104,South,Notebook,Stationery,3.0,459.95,0.15,Cash,1172.87
+100591,2026-02-06,CUST-0022,East,Notebook,Stationery,7.0,438.04,0.0,PayPal,3066.28
+100592,2025-07-09,CUST-0114,West,Pen Set,Stationery,1.0,458.45,0.2,PayPal,366.76
+100593,2025-07-29,CUST-0160,South,Headphones,Electronics,1.0,425.88,0.15,Credit Card,362.0
+100594,2025-01-11,CUST-0029,North,Pen Set,Stationery,8.0,482.47,0.2,PayPal,3087.81
+100595,2026-01-19,CUST-0092,East,Desk Chair,Furniture,7.0,235.42,0.1,Credit Card,1483.15
+100596,2025-04-01,CUST-0050,West,Notebook,Stationery,1.0,28.5,0.25,Bank Transfer,21.38
+100597,2025-12-26,CUST-0151,West,Bookshelf,Furniture,9.0,46.36,0.2,Cash,333.79
+100598,2026-01-31,CUST-0217,North,Blender,Kitchen,1.0,198.19,0.1,Bank Transfer,178.37
+100599,2026-04-07,CUST-0291,West,Coffee Maker,Kitchen,10.0,132.56,0.0,PayPal,1325.6
+100600,2026-01-22,CUST-0117,North,Coffee Maker,Kitchen,8.0,89.12,0.05,Bank Transfer,677.31
+100601,2025-06-14,CUST-0259,West,Coffee Maker,Kitchen,10.0,476.84,0.0,Cash,4768.4
+100602,2026-02-08,CUST-0065,North,Blender,Kitchen,10.0,101.73,0.0,PayPal,1017.3
+100603,2026-03-27,CUST-0235,East,Blender,Kitchen,4.0,479.89,0.05,PayPal,1823.58
+100604,2025-06-23,CUST-0169,North,Monitor,Electronics,8.0,381.62,0.0,Bank Transfer,3052.96
+100605,2025-03-09,CUST-0228,South,Notebook,Stationery,3.0,322.27,0.0,Credit Card,966.81
+100606,2026-05-01,CUST-0227,East,Bookshelf,Furniture,5.0,339.63,0.05,Cash,1613.24
+100607,2025-03-22,CUST-0160,West,Desk Chair,Furniture,3.0,169.08,0.15,PayPal,431.15
+100608,2025-11-21,CUST-0078,North,Bookshelf,Furniture,5.0,324.98,0.0,PayPal,1624.9
+100609,2025-05-10,CUST-0158,North,Pen Set,,9.0,97.41,0.05,Bank Transfer,832.86
+100610,2025-03-10,CUST-0249,North,Notebook,Stationery,5.0,469.16,0.0,Credit Card,2345.8
+100611,2026-02-28,CUST-0292,North,Notebook,Stationery,1.0,154.39,0.0,Credit Card,154.39
+100612,2025-03-20,CUST-0279,North,Standing Desk,Furniture,4.0,131.32,0.0,Credit Card,525.28
+100613,2026-01-01,CUST-0055,North,Blender,Kitchen,8.0,357.03,0.1,PayPal,2570.62
+100614,2026-01-14,CUST-0180,East,Desk Chair,Furniture,6.0,329.94,0.2,Bank Transfer,1583.71
+100615,2025-02-02,CUST-0032,South,Coffee Maker,Kitchen,6.0,228.39,0.25,Credit Card,1027.75
+100616,2025-04-05,CUST-0201,West,Coffee Maker,Kitchen,5.0,318.06,0.2,PayPal,1272.24
+100617,2026-03-10,CUST-0298,East,Headphones,Electronics,3.0,83.95,0.15,Cash,214.07
+100618,2025-10-04,CUST-0016,West,Headphones,Electronics,6.0,338.3,0.3,Cash,1420.86
+100619,2025-03-08,,West,Laptop,Electronics,7.0,138.95,0.05,Credit Card,924.02
+100620,2026-06-26,CUST-0284,East,Monitor,Electronics,9.0,140.05,0.25,Bank Transfer,945.34
+100621,2025-05-25,CUST-0255,South,Standing Desk,Furniture,7.0,85.28,0.3,Credit Card,417.87
+100622,2025-01-03,CUST-0118,East,Standing Desk,Furniture,10.0,169.53,0.15,Bank Transfer,1441.0
+100623,2026-05-20,CUST-0032,West,Monitor,Electronics,9.0,168.97,0.25,Cash,1140.55
+100624,2025-01-10,CUST-0278,West,Standing Desk,Furniture,1.0,229.82,0.0,Cash,229.82
+100625,2025-10-30,CUST-0277,South,Coffee Maker,Kitchen,4.0,99.26,0.3,Credit Card,277.93
+100626,2026-06-27,CUST-0174,North,Headphones,Electronics,4.0,100.54,0.15,PayPal,341.84
+100627,2025-11-12,CUST-0294,South,Desk Chair,Furniture,1.0,273.16,0.0,Cash,273.16
+100628,2025-11-16,CUST-0002,East,Desk Chair,Furniture,2.0,68.79,0.0,Cash,137.58
+100629,2025-07-31,CUST-0185,South,Bookshelf,Furniture,8.0,346.0,0.2,PayPal,2214.4
+100630,2025-03-11,CUST-0012,South,Desk Chair,Furniture,4.0,472.25,0.1,Credit Card,1700.1
+100631,2025-11-09,CUST-0281,West,Blender,Kitchen,2.0,216.26,0.05,PayPal,410.89
+100632,2026-05-05,CUST-0205,North,Desk Chair,Furniture,3.0,451.05,0.1,Bank Transfer,1217.84
+100633,2025-02-19,CUST-0275,East,Standing Desk,Furniture,3.0,-165.17,0.3,PayPal,-346.86
+100634,2026-04-26,CUST-0169,South,Desk Chair,Furniture,2.0,26.26,0.1,Cash,47.27
+100635,2025-08-15,CUST-0025,South,Monitor,Electronics,2.0,362.08,0.0,Cash,724.16
+100636,2025-10-20,CUST-0008,West,Coffee Maker,,8.0,381.71,0.05,Cash,2901.0
+100637,2025-04-01,CUST-0101,North,Headphones,Electronics,9.0,422.31,0.0,Credit Card,3800.79
+100638,2025-12-06,CUST-0224,West,Headphones,Electronics,5.0,33.12,0.2,Cash,132.48
+100639,2025-04-10,CUST-0046,East,Blender,Kitchen,7.0,389.57,0.25,Cash,2045.24
+100859,2025-10-14,CUST-0218,West,Coffee Maker,Kitchen,3.0,340.58,0.0,PayPal,1021.74
+100641,2026-01-30,CUST-0072,North,Coffee Maker,Kitchen,9.0,155.15,0.2,Bank Transfer,
+100642,2025-01-28,CUST-0149,South,Pen Set,Stationery,1.0,90.65,0.25,Cash,67.99
+100643,2025-09-02,CUST-0061,South,Notebook,Stationery,10.0,498.03,0.1,Cash,4482.27
+100644,2025-11-21,CUST-0140,West,Standing Desk,Furniture,1.0,36.51,0.2,Bank Transfer,29.21
+100645,2025-03-14,CUST-0136,South,Blender,Kitchen,1.0,414.37,0.0,Credit Card,414.37
+100303,2026-01-18,CUST-0171,North,Laptop,Electronics,2.0,35.35,0.3,PayPal,49.49
+100647,2025-07-07,CUST-0171,North,Standing Desk,Furniture,8.0,,0.15,Bank Transfer,
+100013,2025-12-29,CUST-0236,North,Bookshelf,Furniture,1.0,357.3,0.0,Credit Card,357.3
+100649,2026-06-18,CUST-0281,South,Pen Set,Stationery,3.0,429.93,0.15,Cash,1096.32
+100650,2026-04-02,CUST-0100,North,Notebook,Stationery,3.0,95.98,0.2,Credit Card,230.35
+100651,2025-04-14,CUST-0265,East,Standing Desk,Furniture,4.0,5.41,0.05,Cash,20.56
+100652,2025-01-10,CUST-0264,East,Coffee Maker,,10.0,301.27,0.15,Bank Transfer,2560.79
+100653,2025-01-29,CUST-0297,West,Headphones,Electronics,4.0,180.16,0.05,PayPal,684.61
+100654,2025-11-22,CUST-0112,North,Notebook,Stationery,3.0,66.27,0.05,Credit Card,188.87
+100655,2025-03-27,CUST-0256,North,Bookshelf,Furniture,2.0,97.14,0.0,Credit Card,194.28
+100656,2025-05-07,CUST-0170,West,Bookshelf,Furniture,2.0,169.22,0.05,Bank Transfer,321.52
+100657,2026-04-08,CUST-0018,North,Blender,Kitchen,2.0,39.77,0.25,PayPal,59.66
+100658,2026-04-23,CUST-0082,South,Coffee Maker,Kitchen,6.0,33.17,0.3,Cash,139.31
+100659,2026-04-04,CUST-0202,West,Laptop,Electronics,5.0,458.43,0.2,Credit Card,1833.72
+100660,2025-05-19,CUST-0049,West,Headphones,Electronics,5.0,159.49,0.15,Cash,677.83
+100661,2025-12-05,CUST-0131,North,Monitor,Electronics,9.0,491.2,0.15,Cash,3757.68
+100662,2025-11-30,CUST-0233,West,Blender,Kitchen,6.0,482.36,0.1,Credit Card,2604.74
+100663,2025-04-12,CUST-0045,South,Laptop,Electronics,2.0,75.57,0.1,Bank Transfer,136.03
+100664,2025-10-30,CUST-0149,South,Headphones,Electronics,4.0,358.89,0.15,Cash,1220.23
+100665,2025-10-14,CUST-0065,North,Bookshelf,Furniture,4.0,302.4,0.25,PayPal,907.2
+100666,2025-08-05,CUST-0161,West,Coffee Maker,Kitchen,9.0,346.87,0.1,Credit Card,2809.65
+100667,2026-02-15,CUST-0073,North,Bookshelf,Furniture,4.0,52.61,0.15,Cash,178.87
+100668,2026-01-05,CUST-0290,East,Notebook,Stationery,2.0,98.34,0.1,PayPal,177.01
+100669,2025-10-18,CUST-0024,West,Pen Set,,8.0,42.94,0.05,Credit Card,326.34
+100670,13/45/2026,CUST-0290,East,Monitor,Electronics,5.0,304.05,0.05,Cash,1444.24
+100671,2026-02-21,CUST-0238,East,Pen Set,Stationery,1.0,493.36,0.0,Bank Transfer,493.36
+100672,2025-11-06,,East,Coffee Maker,Kitchen,7.0,337.63,0.1,Credit Card,2127.07
+100673,2025-05-27,CUST-0256,North,Coffee Maker,Kitchen,3.0,356.83,0.2,PayPal,856.39
+100674,2026-02-19,CUST-0057,East,Laptop,Electronics,9.0,492.37,0.2,Credit Card,3545.06
+100675,2026-01-27,CUST-0280,North,Coffee Maker,Kitchen,9.0,340.62,0.3,Cash,2145.91
+100676,2026-06-21,CUST-0179,West,Blender,Kitchen,4.0,24.89,0.0,Credit Card,99.56
+100677,2025-03-23,CUST-0289,West,Bookshelf,Furniture,6.0,434.17,0.25,Cash,1953.76
+100678,2028-01-10,CUST-0264,South,Laptop,Electronics,6.0,185.52,0.25,Bank Transfer,834.84
+100679,2026-05-20,CUST-0174,North,Bookshelf,Furniture,7.0,7.16,0.1,Bank Transfer,45.11
+100680,2027-11-09,CUST-0113,North,Pen Set,Stationery,1.0,256.08,0.05,Cash,243.28
+100681,2026-05-30,CUST-0036,North,Blender,Kitchen,4.0,468.82,0.05,Cash,1781.52
+100682,2025-01-07,CUST-0031,East,Monitor,Electronics,2.0,132.38,0.2,Credit Card,211.81
+100683,2025-01-20,CUST-0117,East,Pen Set,N/A,7.0,248.3,0.25,Credit Card,1303.58
+100684,2026-03-11,CUST-0244,North,Pen Set,Stationery,1.0,91.02,0.2,Credit Card,72.82
+100685,2025-07-15,CUST-0152,South,Monitor,Electronics,6.0,33.56,0.15,Bank Transfer,171.16
+100686,2025-10-12,CUST-0145,East,Notebook,Stationery,8.0,44.87,0.2,Bank Transfer,287.17
+100687,2025-08-22,CUST-0074,East,Standing Desk,Furniture,10.0,364.87,0.0,Credit Card,3648.7
+100688,2025-08-11,CUST-0170,South,Bookshelf,Furniture,3.0,432.72,0.15,Credit Card,1103.44
+100689,2026-05-28,CUST-0192,South,Standing Desk,Furniture,1.0,75.93,0.0,Bank Transfer,75.93
+100690,2025-02-21,CUST-0295,East,Blender,Kitchen,8.0,147.72,0.3,Bank Transfer,827.23
+100691,2026-02-26,CUST-0219,West,Pen Set,Stationery,1.0,101.54,0.3,PayPal,71.08
+100692,2026-05-01,CUST-0183,North,Blender,Kitchen,1.0,18.29,0.15,Cash,15.55
+100693,2025-12-25,CUST-0274,East,Pen Set,Stationery,10.0,278.95,0.05,Cash,2650.02
+100694,2025-08-04,CUST-0128,West,Pen Set,Stationery,9.0,351.46,0.2,Cash,2530.51
+100695,2025-03-29,CUST-0281,West,Laptop,Electronics,8.0,325.7,0.2,PayPal,2084.48
+100696,2026-01-08,CUST-0111,North,Headphones,Electronics,9.0,197.09,0.2,Cash,1419.05
+100433,2025-09-13,CUST-0039,West,Blender,Kitchen,1.0,279.73,0.15,Bank Transfer,237.77
+100698,2025-03-23,CUST-0126,West,Bookshelf,Furniture,1.0,51.58,0.0,Bank Transfer,51.58
+100699,2025-07-16,CUST-0039,West,Laptop,Electronics,4.0,81.38,0.0,PayPal,325.52
+100700,2026-06-10,CUST-0036,South,Laptop,Electronics,1.0,466.24,0.05,Cash,442.93
+100701,2025-05-25,CUST-0265,N/A,Bookshelf,Furniture,-3.0,381.95,0.15,Bank Transfer,-973.97
+100702,2025-04-08,CUST-0239,East,Coffee Maker,Kitchen,1.0,461.76,0.1,Credit Card,415.58
+100703,2026-01-08,CUST-0067,East,Monitor,Electronics,6.0,458.76,0.15,Cash,2339.68
+100704,2025-04-19,CUST-0252,South,Monitor,Electronics,9.0,326.45,0.05,Credit Card,2791.15
+100705,2026-05-18,CUST-0021,South,Monitor,Electronics,8.0,464.48,0.3,Bank Transfer,2601.09
+100706,2026-04-15,CUST-0086,North,Bookshelf,Furniture,3.0,211.27,0.05,Bank Transfer,602.12
+100707,2026-06-22,CUST-0212,East,Laptop,Electronics,5.0,6.79,0.25,Bank Transfer,25.46
+100708,2026-05-14,CUST-0092,South,Bookshelf,Furniture,6.0,35.97,0.1,Credit Card,194.24
+100709,2025-05-14,CUST-0220,West,Standing Desk,Furniture,8.0,59.2,0.1,PayPal,426.24
+100710,2025-04-26,CUST-0263,South,Standing Desk,Furniture,5.0,52.2,0.15,Cash,221.85
+100711,2025-07-07,CUST-0020,West,Coffee Maker,Kitchen,3.0,179.09,0.05,Credit Card,510.41
+100712,2025-09-14,CUST-0008,South,Bookshelf,Furniture,8.0,352.13,0.0,Bank Transfer,2817.04
+100713,2026-04-26,CUST-0283,South,Blender,Kitchen,9.0,396.37,0.1,Cash,3210.6
+100714,2026-02-05,CUST-0157,East,Blender,Kitchen,5.0,297.16,0.25,Cash,1114.35
+100715,2025-12-18,CUST-0152,North,Pen Set,Stationery,1.0,77.49,0.0,Bank Transfer,77.49
+100716,2026-04-25,CUST-0140,West,Blender,Kitchen,6.0,375.21,0.1,PayPal,2026.13
+100717,2025-12-19,CUST-0131,West,Bookshelf,Furniture,9.0,180.63,0.2,Bank Transfer,1300.54
+100718,2025-07-26,CUST-0208,West,Standing Desk,Furniture,10.0,11.43,0.2,PayPal,91.44
+100719,2025-08-14,CUST-0174,North,Headphones,Electronics,5.0,143.89,0.1,Bank Transfer,647.5
+100720,2025-10-10,CUST-0050,West,Bookshelf,Furniture,2.0,168.65,0.0,Bank Transfer,337.3
+100721,2025-02-18,CUST-0188,North,Monitor,Electronics,6.0,140.75,0.0,Bank Transfer,844.5
+100722,2026-02-09,CUST-0201,North,Pen Set,Stationery,9.0,406.88,0.1,Credit Card,3295.73
+100723,2025-12-23,CUST-0035,South,Notebook,Stationery,10.0,381.16,0.25,Cash,2858.7
+100724,2026-02-04,CUST-0114,South,Monitor,Electronics,1.0,349.3,0.0,Bank Transfer,349.3
+100725,2025-10-19,CUST-0238,East,Blender,Kitchen,3.0,73.81,0.3,Cash,155.0
+100726,2026-03-04,CUST-0186,South,Monitor,Electronics,5.0,404.88,0.2,Bank Transfer,1619.52
+100727,2026-06-03,CUST-0041,East,Blender,Kitchen,1.0,340.2,0.0,Cash,340.2
+100728,2025-11-08,CUST-0013,,Laptop,Electronics,9.0,101.44,0.05,Cash,867.31
+100729,2025-08-31,CUST-0175,West,Standing Desk,Furniture,2.0,325.81,0.0,Cash,651.62
+100730,2025-02-27,CUST-0139,North,Coffee Maker,Kitchen,7.0,244.34,0.3,Bank Transfer,1197.27
+100731,2026-03-02,CUST-0289,North,Blender,Kitchen,10.0,222.48,0.15,Bank Transfer,1891.08
+100732,2026-05-09,CUST-0157,South,Standing Desk,Furniture,7.0,60.5,0.05,Credit Card,402.32
+100733,2026-01-17,CUST-0280,West,Pen Set,Stationery,8.0,261.56,0.05,PayPal,1987.86
+100734,2026-04-18,CUST-0065,South,Blender,Kitchen,3.0,54.47,0.15,PayPal,138.9
+100735,2026-04-16,CUST-0135,West,Headphones,Electronics,9.0,86.31,0.0,Cash,776.79
+100736,2026-03-12,CUST-0042,East,Coffee Maker,Kitchen,5.0,70.61,0.05,Bank Transfer,335.4
+100737,2025-10-02,CUST-0173,West,Blender,Kitchen,1.0,477.28,0.0,PayPal,477.28
+100738,2025-02-24,CUST-0057,North,Desk Chair,Furniture,4.0,146.01,0.15,Credit Card,496.43
+100739,2025-01-02,CUST-0148,North,Blender,Kitchen,4.0,180.83,0.2,Bank Transfer,578.66
+100740,2025-04-22,CUST-0104,South,Notebook,Stationery,6.0,164.43,0.1,PayPal,887.92
+100741,2025-08-24,CUST-0056,East,Notebook,Stationery,3.0,449.63,0.0,Credit Card,1348.89
+100742,2026-02-11,CUST-0030,West,Blender,Kitchen,5.0,283.67,0.05,PayPal,1347.43
+100332,2025-09-06,CUST-0154,South,Coffee Maker,Kitchen,5.0,459.98,0.25,Cash,1724.93
+100744,2025-01-13,CUST-0285,West,Headphones,Electronics,4.0,153.46,0.0,Credit Card,613.84
+100745,2025-04-25,CUST-0060,East,Blender,Kitchen,7.0,61.84,0.0,?,432.88
+100746,2026-06-19,CUST-0122,South,Desk Chair,Furniture,4.0,280.33,0.0,Bank Transfer,1121.32
+100747,2026-06-24,CUST-0068,West,Bookshelf,Furniture,8.0,176.04,0.25,Credit Card,1056.24
+100748,2025-07-25,CUST-0243,South,Desk Chair,Furniture,3.0,401.94,0.0,Credit Card,1205.82
+100749,2026-03-16,CUST-0125,South,Desk Chair,Furniture,9.0,440.31,0.15,Cash,3368.37
+100750,2026-01-28,CUST-0293,South,Monitor,Electronics,4.0,238.92,0.3,Bank Transfer,668.98
+100751,2026-05-24,CUST-0074,North,Pen Set,Stationery,1.0,485.82,0.2,Credit Card,388.66
+100752,2026-04-30,CUST-0025,South,Monitor,Electronics,2.0,278.74,0.1,Credit Card,501.73
+100753,2025-12-10,CUST-0175,South,Laptop,Electronics,9.0,139.11,0.0,PayPal,1251.99
+100754,2025-08-04,CUST-0196,West,Pen Set,Stationery,9.0,247.04,0.0,Bank Transfer,2223.36
+100755,2025-12-09,CUST-0298,East,Bookshelf,Furniture,3.0,23.47,0.0,Bank Transfer,70.41
+100756,2025-06-24,CUST-0262,West,Standing Desk,Furniture,,402.98,0.3,Credit Card,
+100757,2025-07-10,CUST-0266,North,Blender,Kitchen,6.0,55.21,0.0,Bank Transfer,331.26
+100758,2025-11-29,CUST-0191,North,Desk Chair,Furniture,2.0,157.83,0.0,Cash,315.66
+100759,2025-11-08,CUST-0108,East,Monitor,Electronics,5.0,284.83,0.25,Credit Card,1068.11
+100760,2025-11-14,CUST-0129,North,Blender,Kitchen,7.0,26.27,0.1,Credit Card,165.5
+100761,2025-07-30,CUST-0041,East,Monitor,Electronics,10.0,44.26,0.05,Cash,420.47
+100762,2025-08-12,CUST-0130,North,Bookshelf,Furniture,9.0,349.58,0.2,Bank Transfer,2516.98
+100763,2025-01-06,CUST-0110,North,Pen Set,Stationery,1.0,40.53,0.15,Cash,34.45
+100764,2025-11-25,CUST-0011,North,Pen Set,Stationery,3.0,241.16,0.3,PayPal,506.44
+100765,2025-11-11,CUST-0062,West,Desk Chair,,5.0,172.65,0.1,PayPal,776.92
+100766,2026-05-26,CUST-0161,West,Blender,Kitchen,2.0,117.9,0.2,Credit Card,188.64
+100767,2025-10-03,CUST-0111,North,Coffee Maker,Kitchen,6.0,98.45,0.3,Credit Card,413.49
+100768,2025-09-13,CUST-0299,North,Standing Desk,Furniture,1.0,382.89,0.1,PayPal,344.6
+100769,2025-02-06,CUST-0144,South,Monitor,Electronics,2.0,476.01,0.05,Credit Card,904.42
+100770,not-a-date,CUST-0288,West,Desk Chair,Furniture,1.0,74.39,0.3,?,52.07
+100771,2025-07-04,,West,Coffee Maker,Kitchen,3.0,480.04,0.0,Bank Transfer,1440.12
+100772,2025-07-25,CUST-0013,,Pen Set,Stationery,8.0,299.41,0.0,Cash,2395.28
+100773,2025-07-18,CUST-0062,North,Laptop,Electronics,2.0,322.62,0.15,Bank Transfer,548.45
+100774,2025-08-04,CUST-0212,East,Blender,Kitchen,10.0,356.41,0.3,PayPal,2494.87
+100775,2026-02-24,CUST-0164,West,Notebook,Stationery,3.0,353.54,0.0,Bank Transfer,1060.62
+100776,2025-03-13,CUST-0091,East,Pen Set,Stationery,1.0,410.81,0.25,Credit Card,308.11
+100777,2025-07-01,CUST-0157,North,Standing Desk,Furniture,4.0,244.32,0.25,Cash,732.96
+100778,2025-03-30,CUST-0271,South,Monitor,Electronics,8.0,269.01,0.3,Bank Transfer,1506.46
+100779,2025-06-18,CUST-0117,South,Headphones,Electronics,2.0,165.29,0.1,Credit Card,297.52
+100780,2026-01-09,CUST-0014,West,Notebook,Stationery,1.0,57.1,0.05,Bank Transfer,54.24
+100781,2025-01-26,CUST-0094,East,Notebook,Stationery,9.0,334.0,0.15,Bank Transfer,2555.1
+100782,2025-07-05,CUST-0281,East,Coffee Maker,Kitchen,6.0,21.64,0.0,Credit Card,129.84
+100783,2025-01-13,CUST-0229,East,Monitor,Electronics,4.0,141.44,0.25,Credit Card,424.32
+100784,2026-06-06,CUST-0252,South,Monitor,Electronics,8.0,51.64,0.2,Cash,330.5
+100785,2026-02-02,CUST-0274,South,Standing Desk,Furniture,9.0,99.41,0.1,PayPal,805.22
+100786,2025-05-14,CUST-0036,North,Bookshelf,Furniture,4.0,321.17,0.15,Bank Transfer,1091.98
+100787,2025-04-19,CUST-0085,East,Laptop,Electronics,6.0,316.1,0.2,Credit Card,1517.28
+100788,2025-02-24,CUST-0018,East,Coffee Maker,Kitchen,1.0,213.42,0.15,Bank Transfer,181.41
+100789,2025-09-16,CUST-0002,South,Bookshelf,Furniture,4.0,49.64,0.25,Credit Card,148.92
+100790,2026-02-16,CUST-0251,West,Laptop,Electronics,,219.52,0.3,PayPal,
+100791,2025-11-15,CUST-0282,East,Laptop,Electronics,2.0,179.61,0.3,Bank Transfer,251.45
+100792,2026-04-27,CUST-0047,East,Standing Desk,Furniture,10.0,361.63,0.15,PayPal,3073.86
+100793,2025-07-07,CUST-0217,West,Blender,Kitchen,10.0,291.62,0.2,Bank Transfer,2332.96
+100794,2025-06-01,CUST-0161,North,Notebook,Stationery,3.0,248.33,0.05,Credit Card,707.74
+100795,2025-09-19,CUST-0021,South,Standing Desk,Furniture,4.0,246.06,0.0,PayPal,984.24
+100796,2025-04-21,CUST-0275,West,Headphones,Electronics,2.0,483.32,0.1,Cash,869.98
+100797,2026-06-17,CUST-0262,North,Pen Set,Stationery,6.0,379.37,0.25,PayPal,1707.17
+100798,2025-04-12,CUST-0171,East,Standing Desk,Furniture,2.0,251.0,0.0,Credit Card,502.0
+100799,2025-09-19,CUST-0213,East,Desk Chair,Furniture,4.0,242.22,0.15,Cash,823.55
+100800,2025-10-13,CUST-0120,East,Standing Desk,Furniture,6.0,18.11,0.0,Cash,108.66
+100801,2025-02-01,CUST-0238,South,Laptop,Electronics,7.0,471.54,0.1,Bank Transfer,2970.7
+100802,2025-09-13,CUST-0134,North,Desk Chair,Furniture,6.0,162.99,0.0,Cash,977.94
+100803,2025-09-06,CUST-0297,South,Bookshelf,Furniture,3.0,131.69,0.2,Cash,316.06
+100804,2025-05-22,CUST-0019,East,Pen Set,Stationery,8.0,499.71,0.25,Bank Transfer,2998.26
+100805,2025-03-11,CUST-0052,East,Blender,Kitchen,7.0,360.75,0.25,Bank Transfer,1893.94
+100806,2025-01-25,CUST-0291,South,Blender,Kitchen,8.0,28.45,0.2,Credit Card,182.08
+100807,2025-01-05,CUST-0087,East,Bookshelf,Furniture,5.0,35.63,0.0,Bank Transfer,178.15
+100808,2025-09-20,CUST-0094,East,Monitor,Electronics,9.0,17.62,0.15,PayPal,134.79
+100809,2025-02-19,CUST-0238,North,Desk Chair,Furniture,4.0,301.81,0.0,Cash,1207.24
+100810,2026-06-08,CUST-0057,North,Pen Set,Stationery,9.0,40.42,0.05,PayPal,345.59
+100811,2025-05-14,CUST-0155,East,Laptop,Electronics,3.0,467.03,0.15,Cash,1190.93
+100812,2025-12-23,CUST-0086,West,Notebook,Stationery,3.0,468.77,0.2,Bank Transfer,1125.05
+100813,2026-01-03,CUST-0060,North,Coffee Maker,Kitchen,6.0,275.3,0.0,Bank Transfer,1651.8
+100814,2025-09-28,CUST-0290,West,Headphones,Electronics,6.0,310.24,0.25,Cash,1396.08
+100815,2026-04-28,CUST-0060,West,Blender,Kitchen,8.0,149.49,0.1,PayPal,1076.33
+100816,2025-03-02,CUST-0029,East,Notebook,Stationery,3.0,36.67,0.3,PayPal,77.01
+100817,2025-05-08,CUST-0203,West,Laptop,Electronics,9.0,370.04,0.15,PayPal,2830.81
+100818,2025-05-18,CUST-0261,South,Monitor,Electronics,4.0,55.38,0.15,Cash,188.29
+100819,2025-03-15,CUST-0039,North,Coffee Maker,Kitchen,6.0,47.35,0.2,Cash,227.28
+100820,2025-06-10,CUST-0213,South,Pen Set,Stationery,10.0,159.06,0.25,Credit Card,1192.95
+100821,2025-06-20,CUST-0163,East,Laptop,Electronics,6.0,11.17,0.0,PayPal,67.02
+100822,2026-02-22,CUST-0250,East,Coffee Maker,Kitchen,7.0,219.85,0.15,PayPal,1308.11
+100823,2025-06-14,CUST-0039,North,Monitor,Electronics,10.0,355.3,0.0,Bank Transfer,3553.0
+100824,2026-04-24,CUST-0293,East,Coffee Maker,Kitchen,10.0,401.67,0.1,Credit Card,3615.03
+100825,2026-02-26,CUST-0186,North,Coffee Maker,Kitchen,5.0,304.13,0.25,Bank Transfer,1140.49
+100826,2026-05-08,CUST-0253,South,Laptop,Electronics,5.0,424.2,0.25,Bank Transfer,1590.75
+100827,2025-02-27,CUST-0109,West,Coffee Maker,Kitchen,2.0,206.22,0.05,Credit Card,391.82
+100828,2026-06-22,CUST-0284,North,Notebook,Stationery,6.0,425.14,0.1,Credit Card,2295.76
+100829,2025-12-02,CUST-0188,North,Notebook,Stationery,10.0,255.7,0.15,Bank Transfer,2173.45
+100830,2026-06-21,CUST-0039,East,Laptop,Electronics,5.0,115.4,0.1,PayPal,519.3
+100831,2025-07-13,CUST-0277,South,Headphones,Electronics,4.0,472.35,0.0,Cash,1889.4
+100832,2026-06-05,CUST-0239,East,Headphones,Electronics,2.0,141.11,0.05,Cash,268.11
+100833,2025-11-18,CUST-0091,South,Standing Desk,Furniture,4.0,17.97,0.1,Cash,64.69
+100834,2025-02-09,CUST-0164,North,Monitor,Electronics,3.0,125.12,0.15,Bank Transfer,319.06
+100835,2025-08-12,CUST-0117,East,Notebook,Stationery,10.0,186.51,0.3,Cash,1305.57
+100836,2025-03-17,CUST-0164,North,Blender,Kitchen,6.0,178.92,0.15,Credit Card,912.49
+100837,2026-05-29,CUST-0290,East,Notebook,Stationery,2.0,264.71,0.1,PayPal,476.48
+100838,2025-06-16,CUST-0270,North,Monitor,Electronics,1.0,442.15,0.2,Credit Card,353.72
+100839,2025-05-02,CUST-0065,South,Laptop,Electronics,9.0,149.71,0.25,Bank Transfer,1010.54
+100840,2025-10-29,CUST-0292,South,Pen Set,Stationery,10.0,262.78,0.1,Bank Transfer,2365.02
+100841,2025-08-21,CUST-0132,South,Headphones,Electronics,8.0,173.37,0.1,PayPal,1248.26
+100842,2025-02-22,CUST-0212,West,Coffee Maker,Kitchen,2.0,411.78,0.0,PayPal,823.56
+100843,2026-03-22,CUST-0230,North,Pen Set,Stationery,1.0,83.01,0.25,Bank Transfer,62.26
+100844,2026-04-07,CUST-0145,West,Laptop,Electronics,2.0,56.24,0.25,Credit Card,84.36
+100845,2026-02-10,CUST-0137,South,Laptop,Electronics,8.0,253.98,0.0,Bank Transfer,2031.84
+100846,2025-12-03,CUST-0137,West,Laptop,Electronics,8.0,337.58,0.05,Bank Transfer,2565.61
+100847,2025-08-08,CUST-0259,South,Monitor,Electronics,9.0,398.78,0.05,Credit Card,3409.57
+100848,2025-10-24,CUST-0116,West,Laptop,Electronics,1.0,296.86,0.3,Credit Card,207.8
+100849,2025-10-12,CUST-0084,North,Notebook,Stationery,2.0,388.06,0.0,PayPal,776.12
+100850,2025-04-01,CUST-0109,,Coffee Maker,Kitchen,10.0,199.39,0.0,Bank Transfer,1993.9
+100851,2025-02-14,CUST-0059,North,Pen Set,Stationery,10.0,21.27,0.05,PayPal,
+100852,2025-05-19,CUST-0118,East,Notebook,Stationery,8.0,62.47,0.15,PayPal,424.8
+100853,2025-09-06,CUST-0035,East,Pen Set,Stationery,2.0,24.17,0.0,Bank Transfer,48.34
+100854,2025-03-29,CUST-0027,West,Headphones,Electronics,1.0,167.83,0.15,Credit Card,142.66
+100855,2025-02-28,CUST-0218,West,Headphones,,1.0,250.27,0.2,Bank Transfer,200.22
+100215,2026-04-11,CUST-0024,North,Notebook,Stationery,7.0,181.38,0.25,Credit Card,952.24
+100857,2025-07-24,CUST-0171,West,Headphones,Electronics,,282.5,0.0,Credit Card,
+100858,2025-11-15,CUST-0234,East,Laptop,Electronics,7.0,242.9,0.0,Credit Card,1700.3
+100859,2025-10-14,CUST-0218,West,Coffee Maker,Kitchen,3.0,340.58,0.0,PayPal,1021.74
+100860,2026-02-06,CUST-0134,West,Notebook,Stationery,8.0,335.15,0.3,Credit Card,1876.84
+100861,2026-02-08,CUST-0059,North,Pen Set,Stationery,1.0,162.44,0.2,?,129.95
+100862,2025-06-11,CUST-0280,North,Pen Set,Stationery,9.0,176.38,0.15,PayPal,1349.31
+100863,2026-04-08,CUST-0251,East,Monitor,Electronics,9.0,294.65,0.25,Cash,1988.89
+100864,2025-07-22,CUST-0184,North,Blender,Kitchen,8.0,300.23,0.15,Cash,2041.56
+100865,2026-04-02,CUST-0027,North,Notebook,Stationery,9.0,160.78,0.0,Cash,1447.02
+100866,2025-08-10,CUST-0011,South,Coffee Maker,Kitchen,6.0,168.51,0.15,Cash,859.4
+100867,2025-03-02,CUST-0095,North,Notebook,Stationery,5.0,348.55,0.2,Credit Card,1394.2
+100868,2026-02-19,CUST-0048,South,Notebook,Stationery,4.0,325.47,0.0,PayPal,1301.88
+100869,2025-01-17,CUST-0259,East,Standing Desk,Furniture,10.0,71.85,0.15,Bank Transfer,610.72
+100870,2026-02-26,CUST-0062,North,Laptop,Electronics,7.0,223.32,0.1,Bank Transfer,1406.92
+100871,2025-01-24,CUST-0085,East,Standing Desk,Furniture,2.0,446.89,0.0,Credit Card,893.78
+100872,2025-04-23,CUST-0293,East,Headphones,Electronics,10.0,22.97,0.05,Bank Transfer,
+100873,2025-11-26,CUST-0246,South,Monitor,Electronics,1.0,428.31,0.1,Cash,385.48
+100874,2026-05-30,CUST-0066,West,Monitor,Electronics,6.0,85.77,0.05,Cash,488.89
+100875,2025-08-12,CUST-0116,North,Coffee Maker,Kitchen,9999.0,256.09,0.05,PayPal,2432611.71
+100876,2025-03-07,CUST-0155,North,Bookshelf,Furniture,7.0,215.05,0.2,Credit Card,1204.28
+100877,2025-05-08,CUST-0200,North,Bookshelf,Furniture,5.0,10.01,0.1,PayPal,45.04
+100878,2026-05-05,CUST-0281,East,Blender,Kitchen,5.0,458.12,0.1,PayPal,2061.54
+100879,2026-02-01,CUST-0262,East,Bookshelf,Furniture,7.0,230.19,0.25,PayPal,1208.5
+100880,2025-02-24,CUST-0294,East,Coffee Maker,Kitchen,8.0,477.36,0.0,PayPal,3818.88
+100881,2025-07-30,CUST-0013,South,Laptop,Electronics,4.0,146.94,0.05,PayPal,
+100882,2025-05-25,CUST-0071,East,Notebook,Stationery,10.0,433.81,0.0,Credit Card,4338.1
+100883,2025-04-08,CUST-0169,North,Standing Desk,Furniture,5.0,461.58,0.3,PayPal,1615.53
+100884,2026-04-08,CUST-0015,West,Monitor,Electronics,2.0,280.63,0.0,PayPal,561.26
+100885,2025-12-04,CUST-0107,East,Notebook,Stationery,1.0,105.33,0.25,Credit Card,79.0
+100886,2025-04-09,CUST-0047,West,Blender,Kitchen,3.0,344.2,0.0,Cash,1032.6
+100887,2025-12-22,CUST-0280,East,Laptop,Electronics,7.0,276.74,0.05,Bank Transfer,1840.32
+100888,2025-08-14,CUST-0019,East,Monitor,Electronics,6.0,472.54,0.15,Cash,2409.95
+100889,2025-02-03,CUST-0045,East,Laptop,Electronics,4.0,222.44,0.25,Bank Transfer,667.32
+100890,2025-09-03,CUST-0059,South,Headphones,Electronics,5.0,137.91,0.0,Credit Card,689.55
+100891,2025-04-12,CUST-0045,North,Laptop,Electronics,9.0,73.45,0.0,Cash,661.05
+100892,2025-05-14,CUST-0171,South,Blender,Kitchen,6.0,350.82,0.3,PayPal,1473.44
+100893,2026-04-25,CUST-0110,West,Bookshelf,Furniture,1.0,487.18,0.05,Bank Transfer,462.82
+100894,2026-01-23,CUST-0274,East,Pen Set,Stationery,1.0,19.03,0.0,PayPal,19.03
+100895,2025-03-15,CUST-0079,North,Blender,Kitchen,5.0,371.52,0.2,PayPal,1486.08
+100896,2026-04-10,CUST-0162,South,Coffee Maker,Kitchen,5.0,463.83,0.0,PayPal,2319.15
+100897,2025-11-10,CUST-0199,North,Bookshelf,Furniture,9.0,42.02,0.25,PayPal,283.64
+100898,2026-04-23,CUST-0188,East,Laptop,Electronics,6.0,59.53,0.3,Bank Transfer,250.03
+100899,2026-02-12,CUST-0239,West,Laptop,Electronics,8.0,347.52,0.25,Bank Transfer,2085.12
+100900,2025-07-05,CUST-0061,South,Coffee Maker,Kitchen,6.0,325.74,0.05,Credit Card,1856.72
+100901,2025-10-20,CUST-0153,North,Laptop,Electronics,4.0,39.07,0.0,Credit Card,156.28
+100902,2025-10-17,CUST-0241,South,Laptop,Electronics,7.0,418.04,0.1,Cash,2633.65
+100903,2026-01-29,CUST-0259,North,Headphones,Electronics,7.0,264.09,0.05,Bank Transfer,1756.2
+100904,2025-05-16,CUST-0186,East,Notebook,Stationery,8.0,454.06,0.3,Cash,2542.74
+100905,2025-07-01,CUST-0196,South,Standing Desk,Furniture,2.0,439.61,0.2,Bank Transfer,703.38
+100906,2025-05-14,CUST-0260,South,Blender,Kitchen,7.0,407.19,0.3,Bank Transfer,1995.23
+100907,2025-06-11,CUST-0188,North,Standing Desk,Furniture,3.0,260.37,0.25,Cash,
+100908,2025-03-30,CUST-0285,South,Monitor,Electronics,8.0,129.6,0.2,Bank Transfer,829.44
+100909,2025-01-20,CUST-0039,East,Desk Chair,Furniture,8.0,255.46,0.0,PayPal,2043.68
+100910,2026-05-29,CUST-0105,South,Laptop,Electronics,7.0,54.9,0.0,Bank Transfer,384.3
+100911,2025-02-10,CUST-0034,East,Blender,Kitchen,10.0,331.13,0.0,Credit Card,3311.3
+100912,2026-04-30,CUST-0028,South,Monitor,Electronics,6.0,71.32,0.15,PayPal,363.73
+100913,2025-01-02,CUST-0142,East,Desk Chair,Furniture,1.0,258.03,0.0,Bank Transfer,258.03
+100914,2026-03-01,CUST-0068,North,Pen Set,Stationery,7.0,31.92,0.3,Credit Card,156.41
+100915,2025-06-29,CUST-0123,South,Bookshelf,Furniture,8.0,153.26,0.0,Bank Transfer,1226.08
+100916,2025-10-10,CUST-0132,East,Standing Desk,Furniture,9999.0,119.88,0.3,Bank Transfer,839076.08
+100917,2025-06-04,CUST-0187,East,Bookshelf,Furniture,2.0,311.92,0.2,PayPal,499.07
+100918,2025-09-25,CUST-0284,South,Blender,Kitchen,3.0,394.46,0.0,Credit Card,1183.38
+100919,2025-09-04,CUST-0255,East,Headphones,Electronics,9.0,33.36,0.0,Bank Transfer,300.24
+100920,2025-10-17,CUST-0114,North,Coffee Maker,Kitchen,6.0,425.89,0.1,Cash,2299.81
+100921,2025-08-03,CUST-0098,South,Notebook,Stationery,10.0,431.08,0.05,Bank Transfer,4095.26
+100922,2025-10-20,CUST-0232,North,Bookshelf,Furniture,9.0,-42.18,0.05,PayPal,-360.64
+100923,2026-03-27,CUST-0038,West,Standing Desk,Furniture,6.0,331.21,0.15,Bank Transfer,1689.17
+100924,2025-08-26,CUST-0163,West,Monitor,Electronics,7.0,204.29,0.0,PayPal,1430.03
+100925,2025-07-17,CUST-0127,North,Headphones,Electronics,4.0,81.32,0.0,PayPal,325.28
+100926,2025-03-13,CUST-0055,,Pen Set,Stationery,1.0,266.69,0.2,PayPal,213.35
+100927,2025-07-16,CUST-0185,North,Bookshelf,Furniture,4.0,47.75,0.3,Credit Card,133.7
+100928,2025-03-10,CUST-0097,East,Desk Chair,Furniture,6.0,439.84,0.05,Cash,2507.09
+100929,2025-04-10,CUST-0056,North,Standing Desk,Furniture,2.0,462.52,0.3,Bank Transfer,647.53
+100930,2026-06-04,CUST-0196,North,Bookshelf,Furniture,3.0,411.7,0.05,Credit Card,1173.34
+100931,2025-02-18,CUST-0053,North,Bookshelf,Furniture,1.0,283.45,0.05,Cash,269.28
+100932,2025-09-21,CUST-0202,East,Coffee Maker,Kitchen,8.0,281.01,0.0,Credit Card,2248.08
+100933,2026-04-01,CUST-0049,North,Headphones,Electronics,9.0,492.38,0.1,Bank Transfer,3988.28
+100934,2026-06-05,CUST-0131,North,Coffee Maker,Kitchen,9.0,127.71,0.1,Credit Card,1034.45
+100935,2025-03-22,CUST-0243,East,Standing Desk,Furniture,4.0,42.59,0.2,PayPal,136.29
+100936,2025-03-31,CUST-0069,South,Pen Set,Stationery,6.0,283.16,0.0,Bank Transfer,1698.96
+100972,2025-07-23,CUST-0231,North,Monitor,Electronics,10.0,167.75,0.0,Cash,1677.5
+100938,2025-10-30,CUST-0217,West,Monitor,Electronics,6.0,164.56,0.1,Cash,888.62
+100939,2026-06-09,CUST-0271,North,Standing Desk,Furniture,3.0,8.51,0.0,Cash,25.53
+100810,2026-06-08,CUST-0057,North,Pen Set,Stationery,9.0,40.42,0.05,PayPal,345.59
+100941,2025-03-31,CUST-0215,North,Coffee Maker,Kitchen,8.0,135.7,0.2,Credit Card,868.48
+100942,2025-05-19,CUST-0282,West,Standing Desk,Furniture,5.0,97.99,0.3,Cash,342.96
+100943,2026-04-23,CUST-0229,South,Pen Set,Stationery,9.0,25.01,0.15,Cash,191.33
+100944,2025-01-17,CUST-0057,South,Standing Desk,Furniture,9.0,185.36,0.0,PayPal,1668.24
+100945,2025-07-27,CUST-0247,East,Monitor,Electronics,1.0,440.09,0.3,Credit Card,308.06
+100946,2025-03-06,CUST-0033,North,Monitor,Electronics,8.0,171.65,0.15,Bank Transfer,1167.22
+100947,2025-03-27,CUST-0177,East,Pen Set,Stationery,4.0,341.14,0.2,Credit Card,1091.65
+100948,2026-05-16,CUST-0150,West,Monitor,Electronics,6.0,379.49,0.0,Credit Card,2276.94
+100949,2025-01-01,CUST-0160,South,Pen Set,Stationery,3.0,167.41,0.15,Cash,426.9
+100950,2025-06-25,CUST-0156,East,Headphones,Electronics,4.0,411.71,0.0,PayPal,1646.84
+100951,2026-05-15,CUST-0010,West,Laptop,Electronics,4.0,347.48,0.2,Credit Card,1111.94
+100952,2025-11-29,CUST-0153,East,Desk Chair,Furniture,1.0,281.82,0.0,Bank Transfer,281.82
+100953,2025-02-09,CUST-0282,North,Coffee Maker,Kitchen,8.0,5.49,0.3,PayPal,30.74
+100954,2025-09-11,CUST-0132,West,Standing Desk,Furniture,2.0,22.37,0.0,Bank Transfer,44.74
+100955,2026-06-15,CUST-0084,,Blender,Kitchen,4.0,495.48,0.2,Cash,1585.54
+100956,2025-08-07,CUST-0299,South,Coffee Maker,Kitchen,2.0,392.23,0.0,Credit Card,784.46
+100957,2025-10-16,CUST-0030,North,Standing Desk,Furniture,2.0,469.09,0.2,Bank Transfer,750.54
+100958,2025-10-18,CUST-0146,North,Coffee Maker,Kitchen,4.0,451.64,0.1,Cash,1625.9
+100959,2025-12-27,CUST-0154,East,Pen Set,Stationery,10.0,15.12,0.3,PayPal,105.84
+100960,2025-04-13,CUST-0144,East,Standing Desk,Furniture,10.0,396.96,0.2,Cash,3175.68
+100961,2026-04-04,CUST-0277,South,Monitor,Electronics,4.0,228.32,0.05,PayPal,867.62
+100962,2026-06-24,CUST-0127,South,Standing Desk,Furniture,6.0,395.83,0.0,PayPal,2374.98
+100963,2025-03-19,CUST-0292,North,Notebook,Stationery,10.0,8.32,0.15,Cash,70.72
+100964,2026-03-23,CUST-0021,West,Headphones,Electronics,3.0,147.66,0.1,Bank Transfer,398.68
+100965,2026-03-23,CUST-0221,East,Pen Set,Stationery,10.0,376.91,0.0,Cash,3769.1
+100966,2026-02-09,CUST-0178,South,Bookshelf,Furniture,2.0,397.55,0.15,Cash,675.84
+100967,2025-07-22,CUST-0073,South,Coffee Maker,Kitchen,3.0,311.76,0.0,Bank Transfer,935.28
+100968,2025-09-13,CUST-0069,East,Desk Chair,Furniture,4.0,154.12,0.0,Credit Card,616.48
+100969,2026-04-04,CUST-0216,North,Pen Set,Stationery,1.0,,0.0,PayPal,
+100970,2025-03-25,CUST-0192,North,Laptop,Electronics,9.0,483.55,0.05,Cash,4134.35
+100971,2026-03-29,CUST-0184,West,Headphones,Electronics,9.0,222.41,0.0,Bank Transfer,2001.69
+100972,2026-05-18,CUST-0016,South,Standing Desk,Furniture,4.0,226.33,0.0,PayPal,905.32
+100973,2026-01-08,CUST-0180,East,Standing Desk,Furniture,9.0,278.4,0.1,PayPal,2255.04
+100974,2025-07-06,CUST-0295,West,Standing Desk,Furniture,8.0,207.7,0.0,Cash,1661.6
+100975,2025-11-02,CUST-0006,East,Monitor,Electronics,9.0,278.57,0.0,Credit Card,2507.13
+100976,2025-01-28,CUST-0141,North,Headphones,Electronics,9.0,219.01,0.1,Credit Card,1773.98
+100977,2026-05-24,CUST-0149,North,Laptop,Electronics,6.0,414.22,0.0,Cash,2485.32
+100978,2025-07-06,CUST-0270,South,Bookshelf,Furniture,2.0,454.98,0.3,PayPal,636.97
+100979,2025-02-01,CUST-0085,N/A,Desk Chair,Furniture,10.0,466.39,0.1,Cash,4197.51
+100980,2026-03-10,CUST-0143,East,Bookshelf,Furniture,7.0,284.33,0.3,Bank Transfer,1393.22
+100981,2025-12-26,CUST-0216,West,Bookshelf,Furniture,10.0,223.86,0.3,Cash,1567.02
+100982,2025-12-06,CUST-0019,East,Blender,Kitchen,10.0,354.09,0.3,Bank Transfer,2478.63
+100983,2025-01-30,CUST-0241,North,Bookshelf,,2.0,419.97,0.15,Cash,713.95
+100984,2026-02-14,CUST-0247,North,Coffee Maker,Kitchen,5.0,283.68,0.1,Cash,1276.56
+100985,2025-12-14,CUST-0216,South,Bookshelf,Furniture,2.0,351.49,0.2,Credit Card,562.38
+100986,2026-03-10,CUST-0195,West,Coffee Maker,Kitchen,1.0,376.12,0.0,Cash,376.12
+100987,2026-03-28,CUST-0225,West,Coffee Maker,Kitchen,10.0,339.81,0.25,Bank Transfer,2548.57
+100988,2025-04-26,CUST-0235,East,Desk Chair,Furniture,10.0,374.34,0.05,Credit Card,3556.23
+100989,2025-04-26,CUST-0272,West,Headphones,Electronics,10.0,108.28,0.0,Credit Card,1082.8
+100990,2026-05-20,CUST-0129,West,Blender,Kitchen,-1.0,251.7,0.0,,-251.7
+100991,2025-10-17,CUST-0137,South,Desk Chair,Furniture,7.0,296.19,0.0,Credit Card,2073.33
+100992,2025-08-28,CUST-0192,South,Bookshelf,Furniture,6.0,6.23,0.0,PayPal,37.38
+100993,2025-06-06,CUST-0058,East,Monitor,Electronics,10.0,428.7,0.2,Cash,3429.6
+100994,2025-12-15,CUST-0257,West,Standing Desk,Furniture,6.0,306.96,0.0,PayPal,1841.76
+100995,2026-02-16,CUST-0232,North,Bookshelf,Furniture,7.0,68.92,0.25,Credit Card,361.83
+100996,2025-01-02,CUST-0190,West,Coffee Maker,Kitchen,3.0,409.1,0.1,PayPal,1104.57
+100997,2025-10-29,CUST-0091,East,Bookshelf,Furniture,8.0,359.94,0.2,Credit Card,2303.62
+100998,2026-06-27,CUST-0105,South,Desk Chair,Furniture,-4.0,380.36,0.05,Cash,-1445.37
+100999,2025-06-03,CUST-0131,North,Pen Set,Stationery,7.0,199.06,0.0,Credit Card,1393.42
+101000,2025-06-03,CUST-0199,North,Bookshelf,Furniture,5.0,427.83,0.0,Cash,2139.15

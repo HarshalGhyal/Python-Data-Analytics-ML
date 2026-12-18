@@ -1,0 +1,74 @@
+{
+  "generated_on": "2026-12-09",
+  "seed": 42,
+  "n_rows": 1000,
+  "columns": [
+    "order_id",
+    "order_date",
+    "customer_id",
+    "region",
+    "product",
+    "category",
+    "quantity",
+    "unit_price",
+    "discount_pct",
+    "payment_method",
+    "revenue"
+  ],
+  "null_counts": {
+    "order_id": 0,
+    "order_date": 0,
+    "customer_id": 5,
+    "region": 10,
+    "product": 0,
+    "category": 12,
+    "quantity": 8,
+    "unit_price": 7,
+    "discount_pct": 0,
+    "payment_method": 5,
+    "revenue": 24
+  },
+  "placeholder_counts": {
+    "region": {
+      "N/A": 6
+    },
+    "category": {
+      "N/A": 5
+    },
+    "payment_method": {
+      "?": 4
+    }
+  },
+  "exact_duplicate_rows": 8,
+  "key_duplicate_rows": 15,
+  "negative_quantity_rows": [
+    24,
+    365,
+    700,
+    989,
+    997
+  ],
+  "negative_price_rows": [
+    36,
+    211,
+    553,
+    632,
+    921
+  ],
+  "quantity_outlier_rows": [
+    78,
+    874,
+    915
+  ],
+  "future_date_rows": [
+    75,
+    588,
+    677,
+    679
+  ],
+  "invalid_date_rows": [
+    540,
+    669,
+    769
+  ]
+}
